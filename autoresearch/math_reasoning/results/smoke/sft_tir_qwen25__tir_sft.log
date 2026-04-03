@@ -1,0 +1,43 @@
+{
+  "variation": "sft_tir_qwen25",
+  "description": "Tool-integrated reasoning SFT using OpenMathInstruct code traces for harder algebra and computation-heavy prompts.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "total_unique_dataset_footprint_mb": 178,
+  "requires_gemini": true,
+  "extras": [
+    "judge",
+    "train"
+  ],
+  "manual_steps": [
+    "Install Unsloth manually for live fine-tuning: pip install \"unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git\""
+  ],
+  "search_notes": [
+    "Single deterministic decode."
+  ],
+  "search_cost": {
+    "parallel_generations": 1,
+    "search_budget": 1
+  },
+  "warnings": [],
+  "phase_plans": [
+    {
+      "name": "tir_sft",
+      "objective": "sft",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": [
+        "gsm8k_train",
+        "openmathinstruct_tir_50k"
+      ],
+      "dataset_footprint_mb": 178,
+      "prompt_template": "math_tir_boxed",
+      "command_preview": [
+        "uv sync --extra train",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/sft_tir_qwen25/experiment.json --phase tir_sft --dry-run",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/sft_tir_qwen25/experiment.json --phase tir_sft"
+      ],
+      "warnings": []
+    }
+  ]
+}

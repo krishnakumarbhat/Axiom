@@ -1,0 +1,12 @@
+[
+  {
+    "name": "prm_step_labels",
+    "source": "generated/prm_step_labels.jsonl",
+    "split": "local",
+    "kind": "prm_labels",
+    "estimated_rows": 25000,
+    "footprint_mb": 95,
+    "schema": "step_scores",
+    "notes": "Per-step positive/negative labels for a small process reward model."
+  }
+]

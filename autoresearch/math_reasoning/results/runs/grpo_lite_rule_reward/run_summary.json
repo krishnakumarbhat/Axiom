@@ -1,0 +1,88 @@
+{
+  "variation": "grpo_lite_rule_reward",
+  "output_dir": "results/runs/grpo_lite_rule_reward",
+  "plan_path": "results/runs/grpo_lite_rule_reward/plan.json",
+  "phase_results": [
+    {
+      "name": "bootstrap_sft",
+      "objective": "sft",
+      "runtime": "implemented",
+      "status": "completed",
+      "output_dir": "results/runs/grpo_lite_rule_reward/phases/bootstrap_sft",
+      "dataset_manifest": "results/runs/grpo_lite_rule_reward/phases/bootstrap_sft/dataset_manifest.json",
+      "preview_dataset": "results/runs/grpo_lite_rule_reward/phases/bootstrap_sft/train_preview.jsonl",
+      "model_artifact": "results/runs/grpo_lite_rule_reward/phases/bootstrap_sft/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 8,
+        "estimated_steps": 450,
+        "estimated_training_tokens": 2764800,
+        "dataset_count": 2,
+        "dataset_footprint_mb": 98,
+        "hardware_compatible": true,
+        "blueprint_stub": false
+      },
+      "notes": "Creates a stable policy checkpoint before RL-style exploration."
+    },
+    {
+      "name": "grpo_rule_reward",
+      "objective": "grpo",
+      "runtime": "blueprint",
+      "status": "completed_scaffold",
+      "output_dir": "results/runs/grpo_lite_rule_reward/phases/grpo_rule_reward",
+      "dataset_manifest": "results/runs/grpo_lite_rule_reward/phases/grpo_rule_reward/dataset_manifest.json",
+      "preview_dataset": "results/runs/grpo_lite_rule_reward/phases/grpo_rule_reward/train_preview.jsonl",
+      "model_artifact": "results/runs/grpo_lite_rule_reward/phases/grpo_rule_reward/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 4,
+        "estimated_steps": 180,
+        "estimated_training_tokens": 368640,
+        "dataset_count": 1,
+        "dataset_footprint_mb": 18,
+        "hardware_compatible": true,
+        "blueprint_stub": true
+      },
+      "notes": "Rule reward is exact boxed-answer match with tight rollout limits."
+    }
+  ],
+  "evaluation_results": [
+    {
+      "name": "gsm8k_test",
+      "sample_count": 2,
+      "predictions_path": "results/runs/grpo_lite_rule_reward/evaluation/gsm8k_test/predictions.jsonl",
+      "metrics_path": "results/runs/grpo_lite_rule_reward/evaluation/gsm8k_test/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.162,
+        "peak_vram_gb": 1.9875,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "aime24",
+      "sample_count": 2,
+      "predictions_path": "results/runs/grpo_lite_rule_reward/evaluation/aime24/predictions.jsonl",
+      "metrics_path": "results/runs/grpo_lite_rule_reward/evaluation/aime24/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.162,
+        "peak_vram_gb": 1.9875,
+        "gemini_judge_score": 1.0
+      }
+    }
+  ],
+  "aggregate_metrics": {
+    "boxed_exact": 1.0,
+    "format_adherence": 1.0,
+    "gemini_judge_score": 1.0,
+    "latency_seconds": 1.162,
+    "peak_vram_gb": 1.9875,
+    "symbolic_equivalence": 1.0
+  },
+  "leaderboard_path": "results/leaderboard.tsv",
+  "status": "completed",
+  "notes": "full scaffold execution"
+}

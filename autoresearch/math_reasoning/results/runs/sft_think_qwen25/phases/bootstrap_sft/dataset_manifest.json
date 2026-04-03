@@ -1,0 +1,22 @@
+[
+  {
+    "name": "metamathqa_50k",
+    "source": "meta-math/MetaMathQA",
+    "split": "train[:50000]",
+    "kind": "huggingface",
+    "estimated_rows": 50000,
+    "footprint_mb": 40,
+    "schema": "cot_boxed",
+    "notes": "Low-footprint subset for quick SFT runs."
+  },
+  {
+    "name": "gemini_verified_gsm8k",
+    "source": "generated/gemini_verified_gsm8k.jsonl",
+    "split": "local",
+    "kind": "synthetic_gemini",
+    "estimated_rows": 15000,
+    "footprint_mb": 80,
+    "schema": "think_boxed",
+    "notes": "Teacher-generated trajectories filtered by code verification."
+  }
+]

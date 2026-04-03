@@ -1,0 +1,50 @@
+{
+  "name": "sft_cot_qwen25",
+  "description": "QLoRA SFT baseline on MetaMathQA and GSM8K with standard chain-of-thought plus boxed answers.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "phases": [
+    {
+      "name": "bootstrap_sft",
+      "objective": "sft",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": ["metamathqa_50k", "gsm8k_train"],
+      "prompt_template": "math_cot_boxed",
+      "max_seq_length": 1024,
+      "per_device_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "learning_rate": 0.0002,
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "epochs": 1.0,
+      "max_steps": 650,
+      "packing": true,
+      "notes": "Strong low-risk baseline for regression tracking."
+    }
+  ],
+  "inference": {
+    "strategy": "greedy",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 512,
+    "num_samples": 1,
+    "search_budget": 1
+  },
+  "evaluation": {
+    "benchmark_refs": ["gsm8k_test", "math500"],
+    "metrics": [
+      "boxed_exact",
+      "symbolic_equivalence",
+      "format_adherence",
+      "latency_seconds",
+      "peak_vram_gb"
+    ],
+    "llm_judge": {
+      "enabled": true,
+      "provider": "gemini",
+      "mode": "ambiguous_only",
+      "model": "gemini-2.5-flash"
+    }
+  }
+}

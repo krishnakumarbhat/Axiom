@@ -1,0 +1,22 @@
+[
+  {
+    "name": "gsm8k_train",
+    "source": "openai/gsm8k",
+    "split": "train",
+    "kind": "huggingface",
+    "estimated_rows": 7473,
+    "footprint_mb": 18,
+    "schema": "cot_boxed",
+    "notes": "Stable arithmetic baseline and teacher seed set."
+  },
+  {
+    "name": "openmathinstruct_tir_50k",
+    "source": "nvidia/OpenMathInstruct-1",
+    "split": "train[:50000]",
+    "kind": "huggingface",
+    "estimated_rows": 50000,
+    "footprint_mb": 160,
+    "schema": "tir_boxed",
+    "notes": "Tool-integrated reasoning subset with code blocks."
+  }
+]

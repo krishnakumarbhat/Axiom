@@ -1,0 +1,43 @@
+{
+  "variation": "orpo_qwen25_math",
+  "description": "Warm-start Qwen2.5-Math with SFT and then apply ORPO to explicit chosen/rejected mathematical traces.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "total_unique_dataset_footprint_mb": 128,
+  "requires_gemini": true,
+  "extras": [
+    "judge",
+    "train"
+  ],
+  "manual_steps": [
+    "Install Unsloth manually for live fine-tuning: pip install \"unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git\""
+  ],
+  "search_notes": [
+    "Sample 5 reasoning traces.",
+    "Use majority vote over normalized final answers."
+  ],
+  "search_cost": {
+    "parallel_generations": 5,
+    "search_budget": 5
+  },
+  "warnings": [],
+  "phase_plans": [
+    {
+      "name": "orpo_align",
+      "objective": "orpo",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": [
+        "student_failure_pairs"
+      ],
+      "dataset_footprint_mb": 70,
+      "prompt_template": "math_think_boxed",
+      "command_preview": [
+        "uv sync --extra train",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/orpo_qwen25_math/experiment.json --phase orpo_align --dry-run",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/orpo_qwen25_math/experiment.json --phase orpo_align"
+      ],
+      "warnings": []
+    }
+  ]
+}

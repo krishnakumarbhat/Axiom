@@ -1,0 +1,69 @@
+{
+  "name": "grpo_lite_rule_reward",
+  "description": "Lightweight GRPO plan with rule-based rewards and a very small search group to stay within the edge budget.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "phases": [
+    {
+      "name": "bootstrap_sft",
+      "objective": "sft",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": ["gsm8k_train", "gemini_verified_gsm8k"],
+      "prompt_template": "math_think_boxed",
+      "max_seq_length": 768,
+      "per_device_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "learning_rate": 0.00018,
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "epochs": 1.0,
+      "max_steps": 450,
+      "packing": true,
+      "notes": "Creates a stable policy checkpoint before RL-style exploration."
+    },
+    {
+      "name": "grpo_rule_reward",
+      "objective": "grpo",
+      "backend": "trl",
+      "runtime": "blueprint",
+      "dataset_refs": ["gsm8k_train"],
+      "prompt_template": "math_think_boxed",
+      "max_seq_length": 512,
+      "per_device_batch_size": 1,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 0.00001,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "epochs": 1.0,
+      "max_steps": 180,
+      "packing": false,
+      "notes": "Rule reward is exact boxed-answer match with tight rollout limits."
+    }
+  ],
+  "inference": {
+    "strategy": "self_consistency",
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_new_tokens": 640,
+    "num_samples": 6,
+    "search_budget": 6
+  },
+  "evaluation": {
+    "benchmark_refs": ["gsm8k_test", "aime24"],
+    "metrics": [
+      "boxed_exact",
+      "symbolic_equivalence",
+      "format_adherence",
+      "latency_seconds",
+      "peak_vram_gb",
+      "gemini_judge_score"
+    ],
+    "llm_judge": {
+      "enabled": true,
+      "provider": "gemini",
+      "mode": "ambiguous_only",
+      "model": "gemini-2.5-flash"
+    }
+  }
+}

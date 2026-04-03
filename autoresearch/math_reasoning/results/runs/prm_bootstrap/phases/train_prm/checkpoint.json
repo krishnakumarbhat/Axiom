@@ -1,0 +1,18 @@
+{
+  "variation": "prm_bootstrap",
+  "phase": "train_prm",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "objective": "prm",
+  "backend": "trl",
+  "runtime": "blueprint",
+  "prompt_template": "teacher_distillation",
+  "hyperparameters": {
+    "max_seq_length": 512,
+    "per_device_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 2e-05,
+    "epochs": 1.0,
+    "max_steps": 240,
+    "packing": false
+  }
+}

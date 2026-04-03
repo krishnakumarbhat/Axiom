@@ -1,0 +1,22 @@
+[
+  {
+    "name": "self_refine_pairs",
+    "source": "generated/self_refine_pairs.jsonl",
+    "split": "local",
+    "kind": "synthetic_gemini",
+    "estimated_rows": 12000,
+    "footprint_mb": 65,
+    "schema": "critique_rewrite",
+    "notes": "Teacher critiques and rewrites student traces."
+  },
+  {
+    "name": "student_failure_pairs",
+    "source": "generated/student_failure_pairs.jsonl",
+    "split": "local",
+    "kind": "preference_pairs",
+    "estimated_rows": 12000,
+    "footprint_mb": 70,
+    "schema": "chosen_rejected",
+    "notes": "Chosen/rejected traces mined from student failures for ORPO."
+  }
+]

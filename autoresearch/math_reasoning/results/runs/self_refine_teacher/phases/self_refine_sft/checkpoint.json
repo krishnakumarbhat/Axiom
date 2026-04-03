@@ -1,0 +1,18 @@
+{
+  "variation": "self_refine_teacher",
+  "phase": "self_refine_sft",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "objective": "sft",
+  "backend": "unsloth",
+  "runtime": "implemented",
+  "prompt_template": "self_refine",
+  "hyperparameters": {
+    "max_seq_length": 1024,
+    "per_device_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.00016,
+    "epochs": 1.0,
+    "max_steps": 650,
+    "packing": true
+  }
+}

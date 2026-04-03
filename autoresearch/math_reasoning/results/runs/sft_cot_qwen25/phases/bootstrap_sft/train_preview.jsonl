@@ -1,0 +1,2 @@
+{"dataset": "metamathqa_50k", "schema": "cot_boxed", "prompt_template": "math_cot_boxed", "system_prompt": "You are a concise mathematical reasoner. Solve step by step and end with a single final answer inside \\boxed{} .", "problem": "Compute 2 + 2.", "response": "\\boxed{4}"}
+{"dataset": "gsm8k_train", "schema": "cot_boxed", "prompt_template": "math_cot_boxed", "system_prompt": "You are a concise mathematical reasoner. Solve step by step and end with a single final answer inside \\boxed{} .", "problem": "Compute 2 + 2.", "response": "\\boxed{4}"}

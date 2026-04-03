@@ -1,0 +1,65 @@
+{
+  "variation": "sft_cot_qwen25",
+  "output_dir": "results/runs/sft_cot_qwen25",
+  "plan_path": "results/runs/sft_cot_qwen25/plan.json",
+  "phase_results": [
+    {
+      "name": "bootstrap_sft",
+      "objective": "sft",
+      "runtime": "implemented",
+      "status": "completed",
+      "output_dir": "results/runs/sft_cot_qwen25/phases/bootstrap_sft",
+      "dataset_manifest": "results/runs/sft_cot_qwen25/phases/bootstrap_sft/dataset_manifest.json",
+      "preview_dataset": "results/runs/sft_cot_qwen25/phases/bootstrap_sft/train_preview.jsonl",
+      "model_artifact": "results/runs/sft_cot_qwen25/phases/bootstrap_sft/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 8,
+        "estimated_steps": 650,
+        "estimated_training_tokens": 5324800,
+        "dataset_count": 2,
+        "dataset_footprint_mb": 58,
+        "hardware_compatible": true,
+        "blueprint_stub": false
+      },
+      "notes": "Strong low-risk baseline for regression tracking."
+    }
+  ],
+  "evaluation_results": [
+    {
+      "name": "gsm8k_test",
+      "sample_count": 2,
+      "predictions_path": "results/runs/sft_cot_qwen25/evaluation/gsm8k_test/predictions.jsonl",
+      "metrics_path": "results/runs/sft_cot_qwen25/evaluation/gsm8k_test/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 0.885,
+        "peak_vram_gb": 1.55
+      }
+    },
+    {
+      "name": "math500",
+      "sample_count": 2,
+      "predictions_path": "results/runs/sft_cot_qwen25/evaluation/math500/predictions.jsonl",
+      "metrics_path": "results/runs/sft_cot_qwen25/evaluation/math500/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 0.885,
+        "peak_vram_gb": 1.55
+      }
+    }
+  ],
+  "aggregate_metrics": {
+    "boxed_exact": 1.0,
+    "format_adherence": 1.0,
+    "latency_seconds": 0.885,
+    "peak_vram_gb": 1.55,
+    "symbolic_equivalence": 1.0
+  },
+  "leaderboard_path": "results/leaderboard.tsv",
+  "status": "completed",
+  "notes": "full scaffold execution"
+}

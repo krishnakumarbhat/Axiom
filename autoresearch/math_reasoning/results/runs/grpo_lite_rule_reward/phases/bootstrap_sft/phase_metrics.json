@@ -1,0 +1,9 @@
+{
+  "effective_batch_size": 8,
+  "estimated_steps": 450,
+  "estimated_training_tokens": 2764800,
+  "dataset_count": 2,
+  "dataset_footprint_mb": 98,
+  "hardware_compatible": true,
+  "blueprint_stub": false
+}

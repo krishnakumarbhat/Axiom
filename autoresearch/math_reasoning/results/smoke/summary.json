@@ -1,0 +1,149 @@
+[
+  {
+    "variation": "best_of_n_search",
+    "target": "plan-only",
+    "returncode": 0,
+    "log": "results/smoke/best_of_n_search.log",
+    "notes": "inference-only variation"
+  },
+  {
+    "variation": "grpo_lite_rule_reward",
+    "target": "bootstrap_sft",
+    "returncode": 0,
+    "log": "results/smoke/grpo_lite_rule_reward__bootstrap_sft.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "grpo_lite_rule_reward",
+    "target": "grpo_rule_reward",
+    "returncode": 0,
+    "log": "results/smoke/grpo_lite_rule_reward__grpo_rule_reward.log",
+    "notes": "blueprint"
+  },
+  {
+    "variation": "mcts_prm_guided",
+    "target": "bootstrap_sft",
+    "returncode": 0,
+    "log": "results/smoke/mcts_prm_guided__bootstrap_sft.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "mcts_prm_guided",
+    "target": "train_prm",
+    "returncode": 0,
+    "log": "results/smoke/mcts_prm_guided__train_prm.log",
+    "notes": "blueprint"
+  },
+  {
+    "variation": "mix_sft_orpo",
+    "target": "bootstrap_sft",
+    "returncode": 0,
+    "log": "results/smoke/mix_sft_orpo__bootstrap_sft.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "mix_sft_orpo",
+    "target": "orpo_align",
+    "returncode": 0,
+    "log": "results/smoke/mix_sft_orpo__orpo_align.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "mix_tir_orpo_mcts",
+    "target": "tir_sft",
+    "returncode": 0,
+    "log": "results/smoke/mix_tir_orpo_mcts__tir_sft.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "mix_tir_orpo_mcts",
+    "target": "orpo_align",
+    "returncode": 0,
+    "log": "results/smoke/mix_tir_orpo_mcts__orpo_align.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "mix_tir_orpo_mcts",
+    "target": "train_prm",
+    "returncode": 0,
+    "log": "results/smoke/mix_tir_orpo_mcts__train_prm.log",
+    "notes": "blueprint"
+  },
+  {
+    "variation": "orpo_qwen25_math",
+    "target": "bootstrap_sft",
+    "returncode": 0,
+    "log": "results/smoke/orpo_qwen25_math__bootstrap_sft.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "orpo_qwen25_math",
+    "target": "orpo_align",
+    "returncode": 0,
+    "log": "results/smoke/orpo_qwen25_math__orpo_align.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "orpo_r1_self_correct",
+    "target": "bootstrap_sft",
+    "returncode": 0,
+    "log": "results/smoke/orpo_r1_self_correct__bootstrap_sft.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "orpo_r1_self_correct",
+    "target": "orpo_self_correct",
+    "returncode": 0,
+    "log": "results/smoke/orpo_r1_self_correct__orpo_self_correct.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "prm_bootstrap",
+    "target": "bootstrap_sft",
+    "returncode": 0,
+    "log": "results/smoke/prm_bootstrap__bootstrap_sft.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "prm_bootstrap",
+    "target": "train_prm",
+    "returncode": 0,
+    "log": "results/smoke/prm_bootstrap__train_prm.log",
+    "notes": "blueprint"
+  },
+  {
+    "variation": "self_refine_teacher",
+    "target": "self_refine_sft",
+    "returncode": 0,
+    "log": "results/smoke/self_refine_teacher__self_refine_sft.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "sft_cot_qwen25",
+    "target": "bootstrap_sft",
+    "returncode": 0,
+    "log": "results/smoke/sft_cot_qwen25__bootstrap_sft.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "sft_r1_distill_bootstrap",
+    "target": "bootstrap_sft",
+    "returncode": 0,
+    "log": "results/smoke/sft_r1_distill_bootstrap__bootstrap_sft.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "sft_think_qwen25",
+    "target": "bootstrap_sft",
+    "returncode": 0,
+    "log": "results/smoke/sft_think_qwen25__bootstrap_sft.log",
+    "notes": "implemented"
+  },
+  {
+    "variation": "sft_tir_qwen25",
+    "target": "tir_sft",
+    "returncode": 0,
+    "log": "results/smoke/sft_tir_qwen25__tir_sft.log",
+    "notes": "implemented"
+  }
+]

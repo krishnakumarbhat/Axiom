@@ -1,0 +1,47 @@
+{
+  "variation": "mcts_prm_guided",
+  "description": "Search-heavy variant that combines a small policy with a PRM-guided MCTS plan at inference time.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "total_unique_dataset_footprint_mb": 215,
+  "requires_gemini": true,
+  "extras": [
+    "judge",
+    "train"
+  ],
+  "manual_steps": [
+    "Install Unsloth manually for live fine-tuning: pip install \"unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git\""
+  ],
+  "search_notes": [
+    "Allocate a search budget of 64 node expansions.",
+    "Expand candidate next steps with the policy model.",
+    "Use a PRM or heuristic step scorer to guide rollouts.",
+    "Offload the tree bookkeeping to CPU RAM when possible."
+  ],
+  "search_cost": {
+    "parallel_generations": 4,
+    "search_budget": 64
+  },
+  "warnings": [],
+  "phase_plans": [
+    {
+      "name": "train_prm",
+      "objective": "prm",
+      "backend": "trl",
+      "runtime": "blueprint",
+      "dataset_refs": [
+        "prm_step_labels"
+      ],
+      "dataset_footprint_mb": 95,
+      "prompt_template": "teacher_distillation",
+      "command_preview": [
+        "uv sync",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/mcts_prm_guided/experiment.json --phase train_prm --dry-run",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/mcts_prm_guided/experiment.json --phase train_prm"
+      ],
+      "warnings": [
+        "This phase is a scaffold and likely needs CPU offload or custom trainer glue."
+      ]
+    }
+  ]
+}

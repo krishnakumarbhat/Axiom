@@ -1,0 +1,32 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+worktrees/
+results/
+queue/
+!math_reasoning/results/
+!math_reasoning/results/leaderboard.tsv
+math_reasoning/outputs/
+math_reasoning/generated/
+
+# Agent prompt files (generated per-session by launchers)
+CLAUDE.md
+AGENTS.md
+
+# Experimental code/artifacts
+dev/
+
+# Results file
+results.tsv
+
+# Nested math autoresearch caches
+math_reasoning/.venv/
+math_reasoning/__pycache__/
+math_reasoning/.pytest_cache/

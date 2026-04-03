@@ -1,0 +1,44 @@
+{
+  "variation": "grpo_lite_rule_reward",
+  "description": "Lightweight GRPO plan with rule-based rewards and a very small search group to stay within the edge budget.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "total_unique_dataset_footprint_mb": 98,
+  "requires_gemini": true,
+  "extras": [
+    "judge",
+    "train"
+  ],
+  "manual_steps": [
+    "Install Unsloth manually for live fine-tuning: pip install \"unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git\""
+  ],
+  "search_notes": [
+    "Sample 6 reasoning traces.",
+    "Use majority vote over normalized final answers."
+  ],
+  "search_cost": {
+    "parallel_generations": 6,
+    "search_budget": 6
+  },
+  "warnings": [],
+  "phase_plans": [
+    {
+      "name": "bootstrap_sft",
+      "objective": "sft",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": [
+        "gsm8k_train",
+        "gemini_verified_gsm8k"
+      ],
+      "dataset_footprint_mb": 98,
+      "prompt_template": "math_think_boxed",
+      "command_preview": [
+        "uv sync --extra train",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/grpo_lite_rule_reward/experiment.json --phase bootstrap_sft --dry-run",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/grpo_lite_rule_reward/experiment.json --phase bootstrap_sft"
+      ],
+      "warnings": []
+    }
+  ]
+}

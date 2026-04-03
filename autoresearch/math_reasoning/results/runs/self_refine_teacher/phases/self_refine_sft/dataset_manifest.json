@@ -1,0 +1,22 @@
+[
+  {
+    "name": "self_refine_pairs",
+    "source": "generated/self_refine_pairs.jsonl",
+    "split": "local",
+    "kind": "synthetic_gemini",
+    "estimated_rows": 12000,
+    "footprint_mb": 65,
+    "schema": "critique_rewrite",
+    "notes": "Teacher critiques and rewrites student traces."
+  },
+  {
+    "name": "gsm8k_train",
+    "source": "openai/gsm8k",
+    "split": "train",
+    "kind": "huggingface",
+    "estimated_rows": 7473,
+    "footprint_mb": 18,
+    "schema": "cot_boxed",
+    "notes": "Stable arithmetic baseline and teacher seed set."
+  }
+]
