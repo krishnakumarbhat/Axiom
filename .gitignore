@@ -1,35 +1,5 @@
-# Large model files (>100MB)
-*.safetensors
-*.bin
-*.pt
-*.pth
-*.gguf
-
-# HuggingFace cache (downloaded model blobs)
-.hf_cache/
-
-# Virtual environments
-.venv/
-.venv
-
-# Python cache
+model.safetensors
+outputs/
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
-*.egg-info/
-dist/
-build/
-
-# IDE
-.vscode/
-.idea/
-
-# OS
 .DS_Store
-Thumbs.db
-
-# Environment files
-.env
-.env.*
-!.env.example
