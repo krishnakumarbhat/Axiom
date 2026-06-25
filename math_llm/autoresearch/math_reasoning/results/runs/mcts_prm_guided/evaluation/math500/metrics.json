@@ -1,0 +1,8 @@
+{
+  "boxed_exact": 0.0,
+  "symbolic_equivalence": 1.0,
+  "format_adherence": 1.0,
+  "latency_seconds": 1.44,
+  "peak_vram_gb": 1.8875,
+  "gemini_judge_score": 1.0
+}

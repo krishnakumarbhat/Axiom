@@ -1,0 +1,102 @@
+{
+  "variation": "orpo_r1_self_correct",
+  "output_dir": "results/runs/orpo_r1_self_correct",
+  "plan_path": "results/runs/orpo_r1_self_correct/plan.json",
+  "phase_results": [
+    {
+      "name": "bootstrap_sft",
+      "objective": "sft",
+      "runtime": "implemented",
+      "status": "completed",
+      "output_dir": "results/runs/orpo_r1_self_correct/phases/bootstrap_sft",
+      "dataset_manifest": "results/runs/orpo_r1_self_correct/phases/bootstrap_sft/dataset_manifest.json",
+      "preview_dataset": "results/runs/orpo_r1_self_correct/phases/bootstrap_sft/train_preview.jsonl",
+      "model_artifact": "results/runs/orpo_r1_self_correct/phases/bootstrap_sft/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 8,
+        "estimated_steps": 400,
+        "estimated_training_tokens": 3276800,
+        "dataset_count": 1,
+        "dataset_footprint_mb": 80,
+        "hardware_compatible": true,
+        "blueprint_stub": false
+      },
+      "notes": "Keeps the warm start light because the base checkpoint is already reasoning-oriented."
+    },
+    {
+      "name": "orpo_self_correct",
+      "objective": "orpo",
+      "runtime": "implemented",
+      "status": "completed",
+      "output_dir": "results/runs/orpo_r1_self_correct/phases/orpo_self_correct",
+      "dataset_manifest": "results/runs/orpo_r1_self_correct/phases/orpo_self_correct/dataset_manifest.json",
+      "preview_dataset": "results/runs/orpo_r1_self_correct/phases/orpo_self_correct/train_preview.jsonl",
+      "model_artifact": "results/runs/orpo_r1_self_correct/phases/orpo_self_correct/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 8,
+        "estimated_steps": 320,
+        "estimated_training_tokens": 1966080,
+        "dataset_count": 2,
+        "dataset_footprint_mb": 135,
+        "hardware_compatible": true,
+        "blueprint_stub": false
+      },
+      "notes": "Biases the model toward critique-and-repair behavior instead of single-pass decoding."
+    }
+  ],
+  "evaluation_results": [
+    {
+      "name": "gsm8k_test",
+      "sample_count": 2,
+      "predictions_path": "results/runs/orpo_r1_self_correct/evaluation/gsm8k_test/predictions.jsonl",
+      "metrics_path": "results/runs/orpo_r1_self_correct/evaluation/gsm8k_test/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.286,
+        "peak_vram_gb": 1.85,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "math500",
+      "sample_count": 2,
+      "predictions_path": "results/runs/orpo_r1_self_correct/evaluation/math500/predictions.jsonl",
+      "metrics_path": "results/runs/orpo_r1_self_correct/evaluation/math500/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.286,
+        "peak_vram_gb": 1.85,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "aime24",
+      "sample_count": 2,
+      "predictions_path": "results/runs/orpo_r1_self_correct/evaluation/aime24/predictions.jsonl",
+      "metrics_path": "results/runs/orpo_r1_self_correct/evaluation/aime24/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.286,
+        "peak_vram_gb": 1.85,
+        "gemini_judge_score": 1.0
+      }
+    }
+  ],
+  "aggregate_metrics": {
+    "boxed_exact": 1.0,
+    "format_adherence": 1.0,
+    "gemini_judge_score": 1.0,
+    "latency_seconds": 1.286,
+    "peak_vram_gb": 1.85,
+    "symbolic_equivalence": 1.0
+  },
+  "leaderboard_path": "results/leaderboard.tsv",
+  "status": "completed",
+  "notes": "full scaffold execution"
+}

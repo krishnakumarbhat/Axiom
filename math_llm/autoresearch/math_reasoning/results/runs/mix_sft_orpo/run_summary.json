@@ -1,0 +1,102 @@
+{
+  "variation": "mix_sft_orpo",
+  "output_dir": "results/runs/mix_sft_orpo",
+  "plan_path": "results/runs/mix_sft_orpo/plan.json",
+  "phase_results": [
+    {
+      "name": "bootstrap_sft",
+      "objective": "sft",
+      "runtime": "implemented",
+      "status": "completed",
+      "output_dir": "results/runs/mix_sft_orpo/phases/bootstrap_sft",
+      "dataset_manifest": "results/runs/mix_sft_orpo/phases/bootstrap_sft/dataset_manifest.json",
+      "preview_dataset": "results/runs/mix_sft_orpo/phases/bootstrap_sft/train_preview.jsonl",
+      "model_artifact": "results/runs/mix_sft_orpo/phases/bootstrap_sft/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 8,
+        "estimated_steps": 800,
+        "estimated_training_tokens": 6553600,
+        "dataset_count": 2,
+        "dataset_footprint_mb": 168,
+        "hardware_compatible": true,
+        "blueprint_stub": false
+      },
+      "notes": "Heavier SFT stage to test whether better priors make ORPO more effective."
+    },
+    {
+      "name": "orpo_align",
+      "objective": "orpo",
+      "runtime": "implemented",
+      "status": "completed",
+      "output_dir": "results/runs/mix_sft_orpo/phases/orpo_align",
+      "dataset_manifest": "results/runs/mix_sft_orpo/phases/orpo_align/dataset_manifest.json",
+      "preview_dataset": "results/runs/mix_sft_orpo/phases/orpo_align/train_preview.jsonl",
+      "model_artifact": "results/runs/mix_sft_orpo/phases/orpo_align/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 8,
+        "estimated_steps": 350,
+        "estimated_training_tokens": 2150400,
+        "dataset_count": 1,
+        "dataset_footprint_mb": 70,
+        "hardware_compatible": true,
+        "blueprint_stub": false
+      },
+      "notes": "Preference stage cleans up model-specific logical failures after broader SFT."
+    }
+  ],
+  "evaluation_results": [
+    {
+      "name": "gsm8k_test",
+      "sample_count": 2,
+      "predictions_path": "results/runs/mix_sft_orpo/evaluation/gsm8k_test/predictions.jsonl",
+      "metrics_path": "results/runs/mix_sft_orpo/evaluation/gsm8k_test/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.337,
+        "peak_vram_gb": 2.0,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "math500",
+      "sample_count": 2,
+      "predictions_path": "results/runs/mix_sft_orpo/evaluation/math500/predictions.jsonl",
+      "metrics_path": "results/runs/mix_sft_orpo/evaluation/math500/metrics.json",
+      "metrics": {
+        "boxed_exact": 0.5,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.337,
+        "peak_vram_gb": 2.0,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "aime24",
+      "sample_count": 2,
+      "predictions_path": "results/runs/mix_sft_orpo/evaluation/aime24/predictions.jsonl",
+      "metrics_path": "results/runs/mix_sft_orpo/evaluation/aime24/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.337,
+        "peak_vram_gb": 2.0,
+        "gemini_judge_score": 1.0
+      }
+    }
+  ],
+  "aggregate_metrics": {
+    "boxed_exact": 0.8333,
+    "format_adherence": 1.0,
+    "gemini_judge_score": 1.0,
+    "latency_seconds": 1.337,
+    "peak_vram_gb": 2.0,
+    "symbolic_equivalence": 1.0
+  },
+  "leaderboard_path": "results/leaderboard.tsv",
+  "status": "completed",
+  "notes": "full scaffold execution"
+}

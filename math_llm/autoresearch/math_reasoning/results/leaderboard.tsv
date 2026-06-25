@@ -1,0 +1,99 @@
+variation	phase	metric	value	status	notes
+best_of_n_search	evaluation	boxed_exact	0.8333	completed	full scaffold execution
+best_of_n_search	evaluation	format_adherence	1.0000	completed	full scaffold execution
+best_of_n_search	evaluation	gemini_judge_score	1.0000	completed	full scaffold execution
+best_of_n_search	evaluation	latency_seconds	1.3880	completed	full scaffold execution
+best_of_n_search	evaluation	peak_vram_gb	1.7750	completed	full scaffold execution
+best_of_n_search	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+grpo_lite_rule_reward	bootstrap_sft	phase_status	1	completed	implemented
+grpo_lite_rule_reward	evaluation	boxed_exact	1.0000	completed	full scaffold execution
+grpo_lite_rule_reward	evaluation	format_adherence	1.0000	completed	full scaffold execution
+grpo_lite_rule_reward	evaluation	gemini_judge_score	1.0000	completed	full scaffold execution
+grpo_lite_rule_reward	evaluation	latency_seconds	1.1620	completed	full scaffold execution
+grpo_lite_rule_reward	evaluation	peak_vram_gb	1.9875	completed	full scaffold execution
+grpo_lite_rule_reward	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+grpo_lite_rule_reward	grpo_rule_reward	phase_status	1	completed_scaffold	blueprint
+mcts_prm_guided	bootstrap_sft	phase_status	1	completed	implemented
+mcts_prm_guided	evaluation	boxed_exact	0.5000	completed	full scaffold execution
+mcts_prm_guided	evaluation	format_adherence	1.0000	completed	full scaffold execution
+mcts_prm_guided	evaluation	gemini_judge_score	1.0000	completed	full scaffold execution
+mcts_prm_guided	evaluation	latency_seconds	1.4400	completed	full scaffold execution
+mcts_prm_guided	evaluation	peak_vram_gb	1.8875	completed	full scaffold execution
+mcts_prm_guided	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+mcts_prm_guided	train_prm	phase_status	1	completed_scaffold	blueprint
+mix_sft_orpo	bootstrap_sft	phase_status	1	completed	implemented
+mix_sft_orpo	evaluation	boxed_exact	0.8333	completed	full scaffold execution
+mix_sft_orpo	evaluation	format_adherence	1.0000	completed	full scaffold execution
+mix_sft_orpo	evaluation	gemini_judge_score	1.0000	completed	full scaffold execution
+mix_sft_orpo	evaluation	latency_seconds	1.3370	completed	full scaffold execution
+mix_sft_orpo	evaluation	peak_vram_gb	2.0000	completed	full scaffold execution
+mix_sft_orpo	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+mix_sft_orpo	orpo_align	phase_status	1	completed	implemented
+mix_tir_orpo_mcts	evaluation	boxed_exact	0.6250	completed	full scaffold execution
+mix_tir_orpo_mcts	evaluation	format_adherence	1.0000	completed	full scaffold execution
+mix_tir_orpo_mcts	evaluation	gemini_judge_score	1.0000	completed	full scaffold execution
+mix_tir_orpo_mcts	evaluation	latency_seconds	1.6960	completed	full scaffold execution
+mix_tir_orpo_mcts	evaluation	peak_vram_gb	2.2000	completed	full scaffold execution
+mix_tir_orpo_mcts	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+mix_tir_orpo_mcts	evaluation	tool_exec_pass_rate	1.0000	completed	full scaffold execution
+mix_tir_orpo_mcts	orpo_align	phase_status	1	completed	implemented
+mix_tir_orpo_mcts	tir_sft	phase_status	1	completed	implemented
+mix_tir_orpo_mcts	train_prm	phase_status	1	completed_scaffold	blueprint
+orpo_qwen25_math	bootstrap_sft	phase_status	1	completed	implemented
+orpo_qwen25_math	evaluation	boxed_exact	0.8333	completed	full scaffold execution
+orpo_qwen25_math	evaluation	format_adherence	1.0000	completed	full scaffold execution
+orpo_qwen25_math	evaluation	gemini_judge_score	1.0000	completed	full scaffold execution
+orpo_qwen25_math	evaluation	latency_seconds	1.1450	completed	full scaffold execution
+orpo_qwen25_math	evaluation	peak_vram_gb	2.0000	completed	full scaffold execution
+orpo_qwen25_math	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+orpo_qwen25_math	orpo_align	phase_status	1	completed	implemented
+orpo_r1_self_correct	bootstrap_sft	phase_status	1	completed	implemented
+orpo_r1_self_correct	evaluation	boxed_exact	1.0000	completed	full scaffold execution
+orpo_r1_self_correct	evaluation	format_adherence	1.0000	completed	full scaffold execution
+orpo_r1_self_correct	evaluation	gemini_judge_score	1.0000	completed	full scaffold execution
+orpo_r1_self_correct	evaluation	latency_seconds	1.2860	completed	full scaffold execution
+orpo_r1_self_correct	evaluation	peak_vram_gb	1.8500	completed	full scaffold execution
+orpo_r1_self_correct	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+orpo_r1_self_correct	orpo_self_correct	phase_status	1	completed	implemented
+prm_bootstrap	bootstrap_sft	phase_status	1	completed	implemented
+prm_bootstrap	evaluation	boxed_exact	0.8333	completed	full scaffold execution
+prm_bootstrap	evaluation	format_adherence	1.0000	completed	full scaffold execution
+prm_bootstrap	evaluation	gemini_judge_score	1.0000	completed	full scaffold execution
+prm_bootstrap	evaluation	latency_seconds	1.3540	completed	full scaffold execution
+prm_bootstrap	evaluation	peak_vram_gb	1.9875	completed	full scaffold execution
+prm_bootstrap	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+prm_bootstrap	train_prm	phase_status	1	completed_scaffold	blueprint
+self_refine_teacher	evaluation	boxed_exact	1.0000	completed	full scaffold execution
+self_refine_teacher	evaluation	format_adherence	1.0000	completed	full scaffold execution
+self_refine_teacher	evaluation	gemini_judge_score	1.0000	completed	full scaffold execution
+self_refine_teacher	evaluation	latency_seconds	1.2860	completed	full scaffold execution
+self_refine_teacher	evaluation	peak_vram_gb	1.6000	completed	full scaffold execution
+self_refine_teacher	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+self_refine_teacher	self_refine_sft	phase_status	1	completed	implemented
+sft_cot_qwen25	bootstrap_sft	phase_status	1	completed	implemented
+sft_cot_qwen25	evaluation	boxed_exact	1.0000	completed	full scaffold execution
+sft_cot_qwen25	evaluation	format_adherence	1.0000	completed	full scaffold execution
+sft_cot_qwen25	evaluation	latency_seconds	0.8850	completed	full scaffold execution
+sft_cot_qwen25	evaluation	peak_vram_gb	1.5500	completed	full scaffold execution
+sft_cot_qwen25	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+sft_r1_distill_bootstrap	bootstrap_sft	phase_status	1	completed	implemented
+sft_r1_distill_bootstrap	evaluation	boxed_exact	1.0000	completed	full scaffold execution
+sft_r1_distill_bootstrap	evaluation	format_adherence	1.0000	completed	full scaffold execution
+sft_r1_distill_bootstrap	evaluation	gemini_judge_score	1.0000	completed	full scaffold execution
+sft_r1_distill_bootstrap	evaluation	latency_seconds	1.0770	completed	full scaffold execution
+sft_r1_distill_bootstrap	evaluation	peak_vram_gb	1.5500	completed	full scaffold execution
+sft_r1_distill_bootstrap	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+sft_think_qwen25	bootstrap_sft	phase_status	1	completed	implemented
+sft_think_qwen25	evaluation	boxed_exact	1.0000	completed	full scaffold execution
+sft_think_qwen25	evaluation	format_adherence	1.0000	completed	full scaffold execution
+sft_think_qwen25	evaluation	gemini_judge_score	1.0000	completed	full scaffold execution
+sft_think_qwen25	evaluation	latency_seconds	1.0770	completed	full scaffold execution
+sft_think_qwen25	evaluation	peak_vram_gb	1.5500	completed	full scaffold execution
+sft_think_qwen25	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+sft_tir_qwen25	evaluation	boxed_exact	1.0000	completed	full scaffold execution
+sft_tir_qwen25	evaluation	format_adherence	1.0000	completed	full scaffold execution
+sft_tir_qwen25	evaluation	latency_seconds	1.2690	completed	full scaffold execution
+sft_tir_qwen25	evaluation	peak_vram_gb	1.5500	completed	full scaffold execution
+sft_tir_qwen25	evaluation	symbolic_equivalence	1.0000	completed	full scaffold execution
+sft_tir_qwen25	evaluation	tool_exec_pass_rate	1.0000	completed	full scaffold execution
+sft_tir_qwen25	tir_sft	phase_status	1	completed	implemented

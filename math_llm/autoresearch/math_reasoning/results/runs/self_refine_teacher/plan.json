@@ -1,0 +1,45 @@
+{
+  "variation": "self_refine_teacher",
+  "description": "Teacher-generated critique-and-rewrite trajectories to teach a small model to repair its own math solutions.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "total_unique_dataset_footprint_mb": 83,
+  "requires_gemini": true,
+  "extras": [
+    "judge",
+    "train"
+  ],
+  "manual_steps": [
+    "Install Unsloth manually for live fine-tuning: pip install \"unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git\""
+  ],
+  "search_notes": [
+    "Generate an initial solution.",
+    "Ask the model or teacher to critique the solution.",
+    "Rewrite and rescore the final answer."
+  ],
+  "search_cost": {
+    "parallel_generations": 2,
+    "search_budget": 2
+  },
+  "warnings": [],
+  "phase_plans": [
+    {
+      "name": "self_refine_sft",
+      "objective": "sft",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": [
+        "self_refine_pairs",
+        "gsm8k_train"
+      ],
+      "dataset_footprint_mb": 83,
+      "prompt_template": "self_refine",
+      "command_preview": [
+        "uv sync --extra train",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/self_refine_teacher/experiment.json --phase self_refine_sft --dry-run",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/self_refine_teacher/experiment.json --phase self_refine_sft"
+      ],
+      "warnings": []
+    }
+  ]
+}

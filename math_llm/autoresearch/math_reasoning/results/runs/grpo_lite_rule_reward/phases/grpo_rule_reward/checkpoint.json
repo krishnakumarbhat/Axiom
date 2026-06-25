@@ -1,0 +1,18 @@
+{
+  "variation": "grpo_lite_rule_reward",
+  "phase": "grpo_rule_reward",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "objective": "grpo",
+  "backend": "trl",
+  "runtime": "blueprint",
+  "prompt_template": "math_think_boxed",
+  "hyperparameters": {
+    "max_seq_length": 512,
+    "per_device_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "learning_rate": 1e-05,
+    "epochs": 1.0,
+    "max_steps": 180,
+    "packing": false
+  }
+}

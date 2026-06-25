@@ -1,0 +1,141 @@
+{
+  "variation": "mix_tir_orpo_mcts",
+  "output_dir": "results/runs/mix_tir_orpo_mcts",
+  "plan_path": "results/runs/mix_tir_orpo_mcts/plan.json",
+  "phase_results": [
+    {
+      "name": "tir_sft",
+      "objective": "sft",
+      "runtime": "implemented",
+      "status": "completed",
+      "output_dir": "results/runs/mix_tir_orpo_mcts/phases/tir_sft",
+      "dataset_manifest": "results/runs/mix_tir_orpo_mcts/phases/tir_sft/dataset_manifest.json",
+      "preview_dataset": "results/runs/mix_tir_orpo_mcts/phases/tir_sft/train_preview.jsonl",
+      "model_artifact": "results/runs/mix_tir_orpo_mcts/phases/tir_sft/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 8,
+        "estimated_steps": 850,
+        "estimated_training_tokens": 6963200,
+        "dataset_count": 2,
+        "dataset_footprint_mb": 550,
+        "hardware_compatible": true,
+        "blueprint_stub": false
+      },
+      "notes": "Broad tool-aware warm start with explicit verification traces."
+    },
+    {
+      "name": "orpo_align",
+      "objective": "orpo",
+      "runtime": "implemented",
+      "status": "completed",
+      "output_dir": "results/runs/mix_tir_orpo_mcts/phases/orpo_align",
+      "dataset_manifest": "results/runs/mix_tir_orpo_mcts/phases/orpo_align/dataset_manifest.json",
+      "preview_dataset": "results/runs/mix_tir_orpo_mcts/phases/orpo_align/train_preview.jsonl",
+      "model_artifact": "results/runs/mix_tir_orpo_mcts/phases/orpo_align/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 8,
+        "estimated_steps": 380,
+        "estimated_training_tokens": 2334720,
+        "dataset_count": 2,
+        "dataset_footprint_mb": 135,
+        "hardware_compatible": true,
+        "blueprint_stub": false
+      },
+      "notes": "Preference cleanup for failed or over-long reasoning paths."
+    },
+    {
+      "name": "train_prm",
+      "objective": "prm",
+      "runtime": "blueprint",
+      "status": "completed_scaffold",
+      "output_dir": "results/runs/mix_tir_orpo_mcts/phases/train_prm",
+      "dataset_manifest": "results/runs/mix_tir_orpo_mcts/phases/train_prm/dataset_manifest.json",
+      "preview_dataset": "results/runs/mix_tir_orpo_mcts/phases/train_prm/train_preview.jsonl",
+      "model_artifact": "results/runs/mix_tir_orpo_mcts/phases/train_prm/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 4,
+        "estimated_steps": 260,
+        "estimated_training_tokens": 532480,
+        "dataset_count": 1,
+        "dataset_footprint_mb": 95,
+        "hardware_compatible": true,
+        "blueprint_stub": true
+      },
+      "notes": "Search-time step scorer for MCTS branching."
+    }
+  ],
+  "evaluation_results": [
+    {
+      "name": "gsm8k_test",
+      "sample_count": 2,
+      "predictions_path": "results/runs/mix_tir_orpo_mcts/evaluation/gsm8k_test/predictions.jsonl",
+      "metrics_path": "results/runs/mix_tir_orpo_mcts/evaluation/gsm8k_test/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "tool_exec_pass_rate": 1.0,
+        "latency_seconds": 1.696,
+        "peak_vram_gb": 2.2,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "math500",
+      "sample_count": 2,
+      "predictions_path": "results/runs/mix_tir_orpo_mcts/evaluation/math500/predictions.jsonl",
+      "metrics_path": "results/runs/mix_tir_orpo_mcts/evaluation/math500/metrics.json",
+      "metrics": {
+        "boxed_exact": 0.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "tool_exec_pass_rate": 1.0,
+        "latency_seconds": 1.696,
+        "peak_vram_gb": 2.2,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "aime24",
+      "sample_count": 2,
+      "predictions_path": "results/runs/mix_tir_orpo_mcts/evaluation/aime24/predictions.jsonl",
+      "metrics_path": "results/runs/mix_tir_orpo_mcts/evaluation/aime24/metrics.json",
+      "metrics": {
+        "boxed_exact": 0.5,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "tool_exec_pass_rate": 1.0,
+        "latency_seconds": 1.696,
+        "peak_vram_gb": 2.2,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "aime25_mini",
+      "sample_count": 2,
+      "predictions_path": "results/runs/mix_tir_orpo_mcts/evaluation/aime25_mini/predictions.jsonl",
+      "metrics_path": "results/runs/mix_tir_orpo_mcts/evaluation/aime25_mini/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "tool_exec_pass_rate": 1.0,
+        "latency_seconds": 1.696,
+        "peak_vram_gb": 2.2,
+        "gemini_judge_score": 1.0
+      }
+    }
+  ],
+  "aggregate_metrics": {
+    "boxed_exact": 0.625,
+    "format_adherence": 1.0,
+    "gemini_judge_score": 1.0,
+    "latency_seconds": 1.696,
+    "peak_vram_gb": 2.2,
+    "symbolic_equivalence": 1.0,
+    "tool_exec_pass_rate": 1.0
+  },
+  "leaderboard_path": "results/leaderboard.tsv",
+  "status": "completed",
+  "notes": "full scaffold execution"
+}

@@ -1,0 +1,61 @@
+{
+  "variation": "best_of_n_search",
+  "output_dir": "results/runs/best_of_n_search",
+  "plan_path": "results/runs/best_of_n_search/plan.json",
+  "phase_results": [],
+  "evaluation_results": [
+    {
+      "name": "gsm8k_test",
+      "sample_count": 2,
+      "predictions_path": "results/runs/best_of_n_search/evaluation/gsm8k_test/predictions.jsonl",
+      "metrics_path": "results/runs/best_of_n_search/evaluation/gsm8k_test/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.388,
+        "peak_vram_gb": 1.775,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "math500",
+      "sample_count": 2,
+      "predictions_path": "results/runs/best_of_n_search/evaluation/math500/predictions.jsonl",
+      "metrics_path": "results/runs/best_of_n_search/evaluation/math500/metrics.json",
+      "metrics": {
+        "boxed_exact": 0.5,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.388,
+        "peak_vram_gb": 1.775,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "aime24",
+      "sample_count": 2,
+      "predictions_path": "results/runs/best_of_n_search/evaluation/aime24/predictions.jsonl",
+      "metrics_path": "results/runs/best_of_n_search/evaluation/aime24/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.388,
+        "peak_vram_gb": 1.775,
+        "gemini_judge_score": 1.0
+      }
+    }
+  ],
+  "aggregate_metrics": {
+    "boxed_exact": 0.8333,
+    "format_adherence": 1.0,
+    "gemini_judge_score": 1.0,
+    "latency_seconds": 1.388,
+    "peak_vram_gb": 1.775,
+    "symbolic_equivalence": 1.0
+  },
+  "leaderboard_path": "results/leaderboard.tsv",
+  "status": "completed",
+  "notes": "full scaffold execution"
+}

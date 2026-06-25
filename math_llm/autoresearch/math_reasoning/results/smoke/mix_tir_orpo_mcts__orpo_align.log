@@ -1,0 +1,46 @@
+{
+  "variation": "mix_tir_orpo_mcts",
+  "description": "Most aggressive hybrid: tool-integrated SFT, ORPO cleanup, then PRM-guided MCTS at inference.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "total_unique_dataset_footprint_mb": 780,
+  "requires_gemini": true,
+  "extras": [
+    "judge",
+    "train"
+  ],
+  "manual_steps": [
+    "Install Unsloth manually for live fine-tuning: pip install \"unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git\""
+  ],
+  "search_notes": [
+    "Allocate a search budget of 96 node expansions.",
+    "Expand candidate next steps with the policy model.",
+    "Use a PRM or heuristic step scorer to guide rollouts.",
+    "Offload the tree bookkeeping to CPU RAM when possible."
+  ],
+  "search_cost": {
+    "parallel_generations": 4,
+    "search_budget": 96
+  },
+  "warnings": [],
+  "phase_plans": [
+    {
+      "name": "orpo_align",
+      "objective": "orpo",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": [
+        "student_failure_pairs",
+        "self_refine_pairs"
+      ],
+      "dataset_footprint_mb": 135,
+      "prompt_template": "math_think_boxed",
+      "command_preview": [
+        "uv sync --extra train",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/mix_tir_orpo_mcts/experiment.json --phase orpo_align --dry-run",
+        "env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_autoresearch.train --config variations/mix_tir_orpo_mcts/experiment.json --phase orpo_align"
+      ],
+      "warnings": []
+    }
+  ]
+}

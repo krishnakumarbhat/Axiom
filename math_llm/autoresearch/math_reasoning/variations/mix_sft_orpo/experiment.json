@@ -1,0 +1,69 @@
+{
+  "name": "mix_sft_orpo",
+  "description": "Two-stage hybrid that uses a larger SFT subset before ORPO alignment and self-consistency inference.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "phases": [
+    {
+      "name": "bootstrap_sft",
+      "objective": "sft",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": ["metamathqa_200k", "gsm8k_train"],
+      "prompt_template": "math_think_boxed",
+      "max_seq_length": 1024,
+      "per_device_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "learning_rate": 0.00018,
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "epochs": 1.0,
+      "max_steps": 800,
+      "packing": true,
+      "notes": "Heavier SFT stage to test whether better priors make ORPO more effective."
+    },
+    {
+      "name": "orpo_align",
+      "objective": "orpo",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": ["student_failure_pairs"],
+      "prompt_template": "math_think_boxed",
+      "max_seq_length": 768,
+      "per_device_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "learning_rate": 0.00004,
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "epochs": 1.0,
+      "max_steps": 350,
+      "packing": false,
+      "notes": "Preference stage cleans up model-specific logical failures after broader SFT."
+    }
+  ],
+  "inference": {
+    "strategy": "self_consistency",
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "max_new_tokens": 768,
+    "num_samples": 5,
+    "search_budget": 5
+  },
+  "evaluation": {
+    "benchmark_refs": ["gsm8k_test", "math500", "aime24"],
+    "metrics": [
+      "boxed_exact",
+      "symbolic_equivalence",
+      "format_adherence",
+      "latency_seconds",
+      "peak_vram_gb",
+      "gemini_judge_score"
+    ],
+    "llm_judge": {
+      "enabled": true,
+      "provider": "gemini",
+      "mode": "ambiguous_only",
+      "model": "gemini-2.5-flash"
+    }
+  }
+}

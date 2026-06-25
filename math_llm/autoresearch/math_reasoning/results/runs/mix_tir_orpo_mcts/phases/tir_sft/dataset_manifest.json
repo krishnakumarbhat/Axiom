@@ -1,0 +1,22 @@
+[
+  {
+    "name": "openmathinstruct_tir_200k",
+    "source": "nvidia/OpenMathInstruct-1",
+    "split": "train[:200000]",
+    "kind": "huggingface",
+    "estimated_rows": 200000,
+    "footprint_mb": 470,
+    "schema": "tir_boxed",
+    "notes": "Large streamed TIR subset for hybrid runs."
+  },
+  {
+    "name": "gemini_verified_gsm8k",
+    "source": "generated/gemini_verified_gsm8k.jsonl",
+    "split": "local",
+    "kind": "synthetic_gemini",
+    "estimated_rows": 15000,
+    "footprint_mb": 80,
+    "schema": "think_boxed",
+    "notes": "Teacher-generated trajectories filtered by code verification."
+  }
+]

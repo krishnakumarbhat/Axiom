@@ -1,0 +1,22 @@
+[
+  {
+    "name": "gsm8k_train",
+    "source": "openai/gsm8k",
+    "split": "train",
+    "kind": "huggingface",
+    "estimated_rows": 7473,
+    "footprint_mb": 18,
+    "schema": "cot_boxed",
+    "notes": "Stable arithmetic baseline and teacher seed set."
+  },
+  {
+    "name": "gemini_verified_gsm8k",
+    "source": "generated/gemini_verified_gsm8k.jsonl",
+    "split": "local",
+    "kind": "synthetic_gemini",
+    "estimated_rows": 15000,
+    "footprint_mb": 80,
+    "schema": "think_boxed",
+    "notes": "Teacher-generated trajectories filtered by code verification."
+  }
+]

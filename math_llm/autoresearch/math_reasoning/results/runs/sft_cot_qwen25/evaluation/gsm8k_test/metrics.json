@@ -1,0 +1,7 @@
+{
+  "boxed_exact": 1.0,
+  "symbolic_equivalence": 1.0,
+  "format_adherence": 1.0,
+  "latency_seconds": 0.885,
+  "peak_vram_gb": 1.55
+}

@@ -1,0 +1,1 @@
+{"dataset": "gsm8k_train", "schema": "cot_boxed", "prompt_template": "math_think_boxed", "system_prompt": "You are an expert mathematical logician. Put all intermediate reasoning inside <think> and </think> tags, then output the final answer in LaTeX inside \\boxed{} .", "problem": "Compute 2 + 2.", "response": "\\boxed{4}"}

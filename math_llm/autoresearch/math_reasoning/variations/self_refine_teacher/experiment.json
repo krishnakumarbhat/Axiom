@@ -1,0 +1,51 @@
+{
+  "name": "self_refine_teacher",
+  "description": "Teacher-generated critique-and-rewrite trajectories to teach a small model to repair its own math solutions.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "phases": [
+    {
+      "name": "self_refine_sft",
+      "objective": "sft",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": ["self_refine_pairs", "gsm8k_train"],
+      "prompt_template": "self_refine",
+      "max_seq_length": 1024,
+      "per_device_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "learning_rate": 0.00016,
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "epochs": 1.0,
+      "max_steps": 650,
+      "packing": true,
+      "notes": "Uses teacher critiques because sub-2B models are weak self-critics without supervision."
+    }
+  ],
+  "inference": {
+    "strategy": "critique_rewrite",
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "max_new_tokens": 768,
+    "num_samples": 2,
+    "search_budget": 2
+  },
+  "evaluation": {
+    "benchmark_refs": ["gsm8k_test", "math500"],
+    "metrics": [
+      "boxed_exact",
+      "symbolic_equivalence",
+      "format_adherence",
+      "latency_seconds",
+      "peak_vram_gb",
+      "gemini_judge_score"
+    ],
+    "llm_judge": {
+      "enabled": true,
+      "provider": "gemini",
+      "mode": "ambiguous_only",
+      "model": "gemini-2.5-flash"
+    }
+  }
+}

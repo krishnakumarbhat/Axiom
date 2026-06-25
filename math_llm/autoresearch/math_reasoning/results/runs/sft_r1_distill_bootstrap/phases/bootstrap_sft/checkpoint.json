@@ -1,0 +1,18 @@
+{
+  "variation": "sft_r1_distill_bootstrap",
+  "phase": "bootstrap_sft",
+  "base_model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "objective": "sft",
+  "backend": "unsloth",
+  "runtime": "implemented",
+  "prompt_template": "math_think_boxed",
+  "hyperparameters": {
+    "max_seq_length": 1024,
+    "per_device_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 0.00015,
+    "epochs": 1.0,
+    "max_steps": 550,
+    "packing": true
+  }
+}

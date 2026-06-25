@@ -1,0 +1,22 @@
+{
+  "variation": "best_of_n_search",
+  "description": "Inference-only variation that relies on multiple sampled traces and reranking instead of extra training phases.",
+  "base_model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "total_unique_dataset_footprint_mb": 0,
+  "requires_gemini": true,
+  "extras": [
+    "judge"
+  ],
+  "manual_steps": [],
+  "search_notes": [
+    "Generate 8 candidates.",
+    "Pick the highest-scoring candidate with symbolic or judge-based reranking."
+  ],
+  "search_cost": {
+    "parallel_generations": 8,
+    "search_budget": 8
+  },
+  "warnings": [],
+  "phase_plans": []
+}

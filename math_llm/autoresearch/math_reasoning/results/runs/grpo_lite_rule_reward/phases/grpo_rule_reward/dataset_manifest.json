@@ -1,0 +1,12 @@
+[
+  {
+    "name": "gsm8k_train",
+    "source": "openai/gsm8k",
+    "split": "train",
+    "kind": "huggingface",
+    "estimated_rows": 7473,
+    "footprint_mb": 18,
+    "schema": "cot_boxed",
+    "notes": "Stable arithmetic baseline and teacher seed set."
+  }
+]

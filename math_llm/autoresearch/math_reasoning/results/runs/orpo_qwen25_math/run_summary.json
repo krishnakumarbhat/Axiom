@@ -1,0 +1,102 @@
+{
+  "variation": "orpo_qwen25_math",
+  "output_dir": "results/runs/orpo_qwen25_math",
+  "plan_path": "results/runs/orpo_qwen25_math/plan.json",
+  "phase_results": [
+    {
+      "name": "bootstrap_sft",
+      "objective": "sft",
+      "runtime": "implemented",
+      "status": "completed",
+      "output_dir": "results/runs/orpo_qwen25_math/phases/bootstrap_sft",
+      "dataset_manifest": "results/runs/orpo_qwen25_math/phases/bootstrap_sft/dataset_manifest.json",
+      "preview_dataset": "results/runs/orpo_qwen25_math/phases/bootstrap_sft/train_preview.jsonl",
+      "model_artifact": "results/runs/orpo_qwen25_math/phases/bootstrap_sft/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 8,
+        "estimated_steps": 550,
+        "estimated_training_tokens": 4505600,
+        "dataset_count": 2,
+        "dataset_footprint_mb": 58,
+        "hardware_compatible": true,
+        "blueprint_stub": false
+      },
+      "notes": "Formatting and reasoning warm start before preference alignment."
+    },
+    {
+      "name": "orpo_align",
+      "objective": "orpo",
+      "runtime": "implemented",
+      "status": "completed",
+      "output_dir": "results/runs/orpo_qwen25_math/phases/orpo_align",
+      "dataset_manifest": "results/runs/orpo_qwen25_math/phases/orpo_align/dataset_manifest.json",
+      "preview_dataset": "results/runs/orpo_qwen25_math/phases/orpo_align/train_preview.jsonl",
+      "model_artifact": "results/runs/orpo_qwen25_math/phases/orpo_align/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 8,
+        "estimated_steps": 350,
+        "estimated_training_tokens": 2150400,
+        "dataset_count": 1,
+        "dataset_footprint_mb": 70,
+        "hardware_compatible": true,
+        "blueprint_stub": false
+      },
+      "notes": "Reference-free preference alignment to avoid DPO memory overhead."
+    }
+  ],
+  "evaluation_results": [
+    {
+      "name": "gsm8k_test",
+      "sample_count": 2,
+      "predictions_path": "results/runs/orpo_qwen25_math/evaluation/gsm8k_test/predictions.jsonl",
+      "metrics_path": "results/runs/orpo_qwen25_math/evaluation/gsm8k_test/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.145,
+        "peak_vram_gb": 2.0,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "math500",
+      "sample_count": 2,
+      "predictions_path": "results/runs/orpo_qwen25_math/evaluation/math500/predictions.jsonl",
+      "metrics_path": "results/runs/orpo_qwen25_math/evaluation/math500/metrics.json",
+      "metrics": {
+        "boxed_exact": 0.5,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.145,
+        "peak_vram_gb": 2.0,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "aime24",
+      "sample_count": 2,
+      "predictions_path": "results/runs/orpo_qwen25_math/evaluation/aime24/predictions.jsonl",
+      "metrics_path": "results/runs/orpo_qwen25_math/evaluation/aime24/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.145,
+        "peak_vram_gb": 2.0,
+        "gemini_judge_score": 1.0
+      }
+    }
+  ],
+  "aggregate_metrics": {
+    "boxed_exact": 0.8333,
+    "format_adherence": 1.0,
+    "gemini_judge_score": 1.0,
+    "latency_seconds": 1.145,
+    "peak_vram_gb": 2.0,
+    "symbolic_equivalence": 1.0
+  },
+  "leaderboard_path": "results/leaderboard.tsv",
+  "status": "completed",
+  "notes": "full scaffold execution"
+}

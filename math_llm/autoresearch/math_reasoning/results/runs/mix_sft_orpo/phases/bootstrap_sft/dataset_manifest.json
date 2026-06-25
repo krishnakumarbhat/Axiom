@@ -1,0 +1,22 @@
+[
+  {
+    "name": "metamathqa_200k",
+    "source": "meta-math/MetaMathQA",
+    "split": "train[:200000]",
+    "kind": "huggingface",
+    "estimated_rows": 200000,
+    "footprint_mb": 150,
+    "schema": "cot_boxed",
+    "notes": "Higher-yield CoT subset kept well below the 1GB target."
+  },
+  {
+    "name": "gsm8k_train",
+    "source": "openai/gsm8k",
+    "split": "train",
+    "kind": "huggingface",
+    "estimated_rows": 7473,
+    "footprint_mb": 18,
+    "schema": "cot_boxed",
+    "notes": "Stable arithmetic baseline and teacher seed set."
+  }
+]

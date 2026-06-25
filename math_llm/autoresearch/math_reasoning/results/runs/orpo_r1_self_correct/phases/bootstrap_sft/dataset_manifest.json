@@ -1,0 +1,12 @@
+[
+  {
+    "name": "gemini_verified_gsm8k",
+    "source": "generated/gemini_verified_gsm8k.jsonl",
+    "split": "local",
+    "kind": "synthetic_gemini",
+    "estimated_rows": 15000,
+    "footprint_mb": 80,
+    "schema": "think_boxed",
+    "notes": "Teacher-generated trajectories filtered by code verification."
+  }
+]

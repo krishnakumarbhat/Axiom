@@ -1,0 +1,51 @@
+{
+  "name": "sft_tir_qwen25",
+  "description": "Tool-integrated reasoning SFT using OpenMathInstruct code traces for harder algebra and computation-heavy prompts.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "phases": [
+    {
+      "name": "tir_sft",
+      "objective": "sft",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": ["gsm8k_train", "openmathinstruct_tir_50k"],
+      "prompt_template": "math_tir_boxed",
+      "max_seq_length": 1024,
+      "per_device_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "learning_rate": 0.00018,
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "epochs": 1.0,
+      "max_steps": 700,
+      "packing": true,
+      "notes": "Tests whether tool use reduces arithmetic drift in small models."
+    }
+  ],
+  "inference": {
+    "strategy": "greedy",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 768,
+    "num_samples": 1,
+    "search_budget": 1
+  },
+  "evaluation": {
+    "benchmark_refs": ["gsm8k_test", "math500"],
+    "metrics": [
+      "boxed_exact",
+      "symbolic_equivalence",
+      "format_adherence",
+      "tool_exec_pass_rate",
+      "latency_seconds",
+      "peak_vram_gb"
+    ],
+    "llm_judge": {
+      "enabled": true,
+      "provider": "gemini",
+      "mode": "ambiguous_only",
+      "model": "gemini-2.5-flash"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "name": "mix_tir_orpo_mcts",
+  "description": "Most aggressive hybrid: tool-integrated SFT, ORPO cleanup, then PRM-guided MCTS at inference.",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "hardware_profile": "edge_rtx3050_4gb_linux",
+  "phases": [
+    {
+      "name": "tir_sft",
+      "objective": "sft",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": ["openmathinstruct_tir_200k", "gemini_verified_gsm8k"],
+      "prompt_template": "math_tir_boxed",
+      "max_seq_length": 1024,
+      "per_device_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "learning_rate": 0.00016,
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "epochs": 1.0,
+      "max_steps": 850,
+      "packing": true,
+      "notes": "Broad tool-aware warm start with explicit verification traces."
+    },
+    {
+      "name": "orpo_align",
+      "objective": "orpo",
+      "backend": "unsloth",
+      "runtime": "implemented",
+      "dataset_refs": ["student_failure_pairs", "self_refine_pairs"],
+      "prompt_template": "math_think_boxed",
+      "max_seq_length": 768,
+      "per_device_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "learning_rate": 0.00004,
+      "lora_rank": 16,
+      "lora_alpha": 32,
+      "epochs": 1.0,
+      "max_steps": 380,
+      "packing": false,
+      "notes": "Preference cleanup for failed or over-long reasoning paths."
+    },
+    {
+      "name": "train_prm",
+      "objective": "prm",
+      "backend": "trl",
+      "runtime": "blueprint",
+      "dataset_refs": ["prm_step_labels"],
+      "prompt_template": "teacher_distillation",
+      "max_seq_length": 512,
+      "per_device_batch_size": 1,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 0.00002,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "epochs": 1.0,
+      "max_steps": 260,
+      "packing": false,
+      "notes": "Search-time step scorer for MCTS branching."
+    }
+  ],
+  "inference": {
+    "strategy": "mcts_prm",
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_new_tokens": 896,
+    "num_samples": 4,
+    "search_budget": 96
+  },
+  "evaluation": {
+    "benchmark_refs": ["gsm8k_test", "math500", "aime24", "aime25_mini"],
+    "metrics": [
+      "boxed_exact",
+      "symbolic_equivalence",
+      "format_adherence",
+      "tool_exec_pass_rate",
+      "latency_seconds",
+      "peak_vram_gb",
+      "gemini_judge_score"
+    ],
+    "llm_judge": {
+      "enabled": true,
+      "provider": "gemini",
+      "mode": "always",
+      "model": "gemini-2.5-flash"
+    }
+  }
+}

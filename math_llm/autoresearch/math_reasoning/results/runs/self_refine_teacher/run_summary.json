@@ -1,0 +1,68 @@
+{
+  "variation": "self_refine_teacher",
+  "output_dir": "results/runs/self_refine_teacher",
+  "plan_path": "results/runs/self_refine_teacher/plan.json",
+  "phase_results": [
+    {
+      "name": "self_refine_sft",
+      "objective": "sft",
+      "runtime": "implemented",
+      "status": "completed",
+      "output_dir": "results/runs/self_refine_teacher/phases/self_refine_sft",
+      "dataset_manifest": "results/runs/self_refine_teacher/phases/self_refine_sft/dataset_manifest.json",
+      "preview_dataset": "results/runs/self_refine_teacher/phases/self_refine_sft/train_preview.jsonl",
+      "model_artifact": "results/runs/self_refine_teacher/phases/self_refine_sft/checkpoint.json",
+      "metrics": {
+        "effective_batch_size": 8,
+        "estimated_steps": 650,
+        "estimated_training_tokens": 5324800,
+        "dataset_count": 2,
+        "dataset_footprint_mb": 83,
+        "hardware_compatible": true,
+        "blueprint_stub": false
+      },
+      "notes": "Uses teacher critiques because sub-2B models are weak self-critics without supervision."
+    }
+  ],
+  "evaluation_results": [
+    {
+      "name": "gsm8k_test",
+      "sample_count": 2,
+      "predictions_path": "results/runs/self_refine_teacher/evaluation/gsm8k_test/predictions.jsonl",
+      "metrics_path": "results/runs/self_refine_teacher/evaluation/gsm8k_test/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.286,
+        "peak_vram_gb": 1.6,
+        "gemini_judge_score": 1.0
+      }
+    },
+    {
+      "name": "math500",
+      "sample_count": 2,
+      "predictions_path": "results/runs/self_refine_teacher/evaluation/math500/predictions.jsonl",
+      "metrics_path": "results/runs/self_refine_teacher/evaluation/math500/metrics.json",
+      "metrics": {
+        "boxed_exact": 1.0,
+        "symbolic_equivalence": 1.0,
+        "format_adherence": 1.0,
+        "latency_seconds": 1.286,
+        "peak_vram_gb": 1.6,
+        "gemini_judge_score": 1.0
+      }
+    }
+  ],
+  "aggregate_metrics": {
+    "boxed_exact": 1.0,
+    "format_adherence": 1.0,
+    "gemini_judge_score": 1.0,
+    "latency_seconds": 1.286,
+    "peak_vram_gb": 1.6,
+    "symbolic_equivalence": 1.0
+  },
+  "leaderboard_path": "results/leaderboard.tsv",
+  "status": "completed",
+  "notes": "full scaffold execution"
+}
