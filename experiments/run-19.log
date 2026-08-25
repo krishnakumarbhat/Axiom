@@ -1,0 +1,37 @@
+[S1] d/dG Jensen cap = sqrt(p)*sqrt(-(GG - 1)*(p - 1))/(2*GG**(3/2)*(GG - 1)) ; positive at G=4,p=1/2: True
+[S2] exact-law symmetry S(1-q)-S(q) simplified: [0, 0]
+[S2] argmax L(p), G=4: 0.5000
+[S2] argmax L(p), G=8: 0.5000
+[S2] argmax L(p), G=16: 0.5000
+[S1] ceiling values L(1/2): G=4:0.404006, G=8:0.463914, G=16:0.483531 ; Jensen cap at G=16: 0.484123 (law under cap)
+[S] symbolic layer OK (0.3s)
+[W1] half-width(D<1/2) vs G: log-log slope -1.0051 (law predicts -1)
+[N] MC exact-law tracking: worst rel err 2.08e-02 over 15 (G,p) points
+[E1] seed=42 G=4: p_hat=0.706250 sigma=0.3412 law(p,G)=0.3394 |dev|=0.0019
+[E1] seed=42 G=8: p_hat=0.705208 sigma=0.4111 law(p,G)=0.4092 |dev|=0.0019
+[E1] seed=42 G=16: p_hat=0.703646 sigma=0.4387 law(p,G)=0.4377 |dev|=0.0010
+[E1] seed=1337 G=4: p_hat=0.697917 sigma=0.3337 law(p,G)=0.3445 |dev|=0.0108
+[E1] seed=1337 G=8: p_hat=0.698958 sigma=0.4122 law(p,G)=0.4127 |dev|=0.0006
+[E1] seed=1337 G=16: p_hat=0.690104 sigma=0.4456 law(p,G)=0.4439 |dev|=0.0017
+[E1] amplification ratios sigma(G=16)/sigma(G=4): observed vs law [(1.286, 1.29), (1.335, 1.288)]
+[W] G=4 seed=42            epg: sigma=0.000e+00 p=0.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[W] G=4 seed=42          gated: sigma=3.386e-01 p=0.7000 frac_degenerate=0.235 D-law=0.248 (band 3sigma=0.092)
+[W] G=4 seed=42 over_empowered: sigma=0.000e+00 p=1.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[W] G=4 seed=1337            epg: sigma=0.000e+00 p=0.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[W] G=4 seed=1337          gated: sigma=3.353e-01 p=0.7000 frac_degenerate=0.260 D-law=0.248 (band 3sigma=0.092)
+[W] G=4 seed=1337 over_empowered: sigma=0.000e+00 p=1.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[W] G=8 seed=42            epg: sigma=0.000e+00 p=0.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[W] G=8 seed=42          gated: sigma=4.077e-01 p=0.7063 frac_degenerate=0.035 D-law=0.062 (band 3sigma=0.051)
+[W] G=8 seed=42 over_empowered: sigma=0.000e+00 p=1.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[W] G=8 seed=1337            epg: sigma=0.000e+00 p=0.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[W] G=8 seed=1337          gated: sigma=4.133e-01 p=0.6937 frac_degenerate=0.045 D-law=0.054 (band 3sigma=0.048)
+[W] G=8 seed=1337 over_empowered: sigma=0.000e+00 p=1.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[W] G=16 seed=42            epg: sigma=0.000e+00 p=0.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[W] G=16 seed=42          gated: sigma=4.353e-01 p=0.7086 frac_degenerate=0.005 D-law=0.004 (band 3sigma=0.013)
+[W] G=16 seed=42 over_empowered: sigma=0.000e+00 p=1.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[W] G=16 seed=1337            epg: sigma=0.000e+00 p=0.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[W] G=16 seed=1337          gated: sigma=4.453e-01 p=0.6914 frac_degenerate=0.000 D-law=0.003 (band 3sigma=0.011)
+[W] G=16 seed=1337 over_empowered: sigma=0.000e+00 p=1.0000 frac_degenerate=1.000 D-law=1.000 (band 3sigma=0.000)
+[E2] sandwich holds at ALL G in [4, 8, 16]: epg sigma=0-exact / gated interior sigma>0 / over_empowered p=1 sigma=0-exact
+[A1] measured fire-law p_succ per G: {4: 0.9127, 8: 0.914, 16: 0.9177} (theory 0.9151, G-INDEPENDENT)
+ALL CHECKS PASSED exit=0 (118.8s total)

@@ -1,12 +1,14 @@
 # Autoresearch Research Dashboard: invariant-metric-pathology
 
-**Runs:** 17 | **Kept:** 17 | **Discarded:** 0 | **Crashed:** 0
+**Runs:** 19 | **Kept:** 19 | **Discarded:** 0 | **Crashed:** 0
 **Baseline:** novelty_score: 50.0pts (#1)
-**Best:** novelty_score: 91.0pts (#17, +82.0%)
+**Best:** novelty_score: 93.0pts (#19, +86.0%)
 
 | # | commit | novelty_score | status | description |
 |---|--------|---------------|--------|-------------|
 | 1 | 7a90379 | 50.0pts | keep | baseline: spec decomposition into M1-M9 milestone-ideas; theory skeletons unverified; EPG env exists |
+| 19 | TBD | 93.0pts | keep | C12 group-size amplification law - G free variable: ceiling rises, window ~c/G, waste deepens, discovery G-independent; sandwich G-robust (equations.md#18)... |
+| 18 | 498cd37 | 92.0pts | keep | C11 pricing boundary rho*=K*u_gap/S* inverts ranking at 2.53/1.47; run-17 comparator fault corrected (equations.md#17)... |
 | 17 | TBD | 91.0pts | keep | C10 coupling escape REFUTED -> Termination Value Law (experiments/run-17.log exit=0): [TERM] non-exclusionary soft allocation wastes ~100% of episodes post-saturation forever... |
 | 16 | 0a02f81 | 90.0pts | keep | C9 observation-channel decomposition + propagation boundary verified (experiments/run-16.log exit=0): [S] exact KL chain-rule identity... |
 | 2 | a8d7fab | 65.0pts | keep | M1/Thm1 Advantage Annihilation: structural grammar-level proof (verifier invariant under EPG => reward constant on reachable set => Var_p... |
