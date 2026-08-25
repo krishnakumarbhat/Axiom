@@ -1,0 +1,18 @@
+[PASS] A1 endpoint-law symbolic: L(0)=0, L(1)=0; float L(0)=0.0e+00, L(1)=0.0e+00
+[PASS] A2 fire-law uniform-discovery(q_f=0): q_eff=0.1429 theory=0.7086 emp=0.7178 (band ±0.0530)
+[PASS] A2 fire-law q_f=0.20: q_eff=0.3143 theory=0.9511 emp=0.9544 (band ±0.0252)
+[PASS] A2 fire-law q_f=0.50: q_eff=0.5714 theory=0.9989 emp=0.9978 (band ±0.0039)
+[PASS] A3 discovery-tax |A|=4: E[T_disc] theory=1.11 emp=1.10 episodes (rel err 0.010); dead groups before discovery = G*E[T] th=8.9
+[PASS] A3 discovery-tax |A|=7: E[T_disc] theory=1.41 emp=1.39 episodes (rel err 0.015); dead groups before discovery = G*E[T] th=11.3
+[PASS] B1 endpoint-pool w=[1.0]: sigma_hat=0.0e+00 EXACT, shares={'epg': 1.0}
+[PASS] B1 endpoint-pool w=[0.5, 0.5]: sigma_hat=0.0e+00 EXACT, shares={'ove': 0.508, 'epg': 0.492}
+[PASS] B1 endpoint-pool w=[0.05, 0.95]: sigma_hat=0.0e+00 EXACT, shares={'ove': 0.933, 'epg': 0.067}
+[PASS] B2 adaptive allocator on endpoint pool: final pooled sigma_hat=0.0e+00 after 12 rounds of variance-chasing reallocation (shares drifted to [0.02, 0.02]); diversity does NOT manufacture signal
+[PASS] B3 pooled-linearity: pred=sum w_i L(p_i)=0.3286 (p_hats={'epg': 0.0, 'gated': 0.703, 'uni': 0.703}), obs=0.3110, band ±0.1414
+[PASS] B3b interior-minority rescue: 10% weight on structurally-interior prompt -> pooled sigma=0.0454>0 vs 0.0 for any endpoint mix: signal is an ENVIRONMENT-side property
+[PASS] C-left gate-closed regime: theta=1.0>=err(c0)=0.75: dead-left=100.00% live=0.00% (L(0)=0 exactly: discovery structurally impossible)
+[PASS] C-interior regime: uniform/theta=0.05: live=94.50% vs law U(p*)=93.64% (p*=0.709); split L/R 0.00%/5.50% = Bernoulli-luck degenerate groups
+[PASS] C-right saturated regime: rational solver (q_f=1): dead-right=100.00% live=0.00% (L(1)=0 exactly: saturation re-collapse)
+ledger: left-config dead=100% | interior live~U(p*) | right-config dead=100% -> total annihilation time spans BOTH endpoints; grammar-gate control (C2) is what bounds the right tail, action-set pruning (A3) the left.
+
+ALL PASS — 15 checks, 15 contract records, 46.6s
