@@ -1,0 +1,58 @@
+/media/pope/projecteo/github_proj/a_resume/Axiom/experiments/run-10_waste_law.py:309: DeprecationWarning: `trapz` is deprecated. Use `trapezoid` instead, or one of the numerical integration functions in `scipy.integrate`.
+  auc = lambda rs: float(np.trapz([r["frac_degenerate"] for r in rs],
+[M1] critical points=[1/2] p*=1/2:True U(1/2)=1-2^(1-G):True numeric argmax=0.500
+[L2] overhead theory=1.9087 MC=1.9117 match=True; D(1)=1 exactly: True
+[static_budget s42] ep=  1 acc=0.300 p_hat=0.388 frac_degen=0.0333 D_theory=0.0203 sigma=0.4478 theta=0.050
+[static_budget s42] ep=  2 acc=0.367 p_hat=0.346 frac_degen=0.0333 D_theory=0.0337 sigma=0.4340 theta=0.050
+[static_budget s42] ep=  3 acc=0.300 p_hat=0.342 frac_degen=0.0667 D_theory=0.0355 sigma=0.4119 theta=0.050
+[static_budget s42] ep=  5 acc=0.300 p_hat=0.373 frac_degen=0.0000 D_theory=0.0243 sigma=0.4493 theta=0.050
+[static_budget s42] ep=  8 acc=0.600 p_hat=0.731 frac_degen=0.0833 D_theory=0.0818 sigma=0.3908 theta=0.050
+[static_budget s42] ep= 13 acc=0.567 p_hat=0.665 frac_degen=0.0167 D_theory=0.0382 sigma=0.4409 theta=0.050
+[static_budget s42] ep= 21 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s42] ep= 34 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s42] ep= 55 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s42] ep= 89 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s42] ep=144 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s42] ep=233 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s42] ep=300 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s1337] ep=  1 acc=0.333 p_hat=0.358 frac_degen=0.0333 D_theory=0.0290 sigma=0.4364 theta=0.050
+[static_budget s1337] ep=  2 acc=0.200 p_hat=0.375 frac_degen=0.0000 D_theory=0.0237 sigma=0.4535 theta=0.050
+[static_budget s1337] ep=  3 acc=0.267 p_hat=0.385 frac_degen=0.0167 D_theory=0.0208 sigma=0.4484 theta=0.050
+[static_budget s1337] ep=  5 acc=0.333 p_hat=0.365 frac_degen=0.0167 D_theory=0.0269 sigma=0.4396 theta=0.050
+[static_budget s1337] ep=  8 acc=0.167 p_hat=0.362 frac_degen=0.0000 D_theory=0.0276 sigma=0.4575 theta=0.050
+[static_budget s1337] ep= 13 acc=0.333 p_hat=0.410 frac_degen=0.0167 D_theory=0.0154 sigma=0.4541 theta=0.050
+[static_budget s1337] ep= 21 acc=0.667 p_hat=0.685 frac_degen=0.0667 D_theory=0.0488 sigma=0.4102 theta=0.050
+[static_budget s1337] ep= 34 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s1337] ep= 55 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s1337] ep= 89 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s1337] ep=144 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s1337] ep=233 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[static_budget s1337] ep=300 acc=1.000 p_hat=1.000 frac_degen=1.0000 D_theory=1.0000 sigma=0.0000 theta=0.050
+[          agc s42] ep=  1 acc=0.133 p_hat=0.148 frac_degen=0.3167 D_theory=0.2779 sigma=0.2689 theta=0.100
+[          agc s42] ep=  2 acc=0.033 p_hat=0.165 frac_degen=0.2333 D_theory=0.2373 sigma=0.2981 theta=0.100
+[          agc s42] ep=  3 acc=0.000 p_hat=0.167 frac_degen=0.2167 D_theory=0.2326 sigma=0.3050 theta=0.100
+[          agc s42] ep=  5 acc=0.100 p_hat=0.177 frac_degen=0.1667 D_theory=0.2103 sigma=0.3242 theta=0.100
+[          agc s42] ep=  8 acc=0.200 p_hat=0.204 frac_degen=0.1500 D_theory=0.1609 sigma=0.3487 theta=0.100
+[          agc s42] ep= 13 acc=0.233 p_hat=0.263 frac_degen=0.1000 D_theory=0.0875 sigma=0.3839 theta=0.100
+[          agc s42] ep= 21 acc=0.300 p_hat=0.377 frac_degen=0.0167 D_theory=0.0231 sigma=0.4496 theta=0.100
+[          agc s42] ep= 34 acc=0.567 p_hat=0.558 frac_degen=0.0000 D_theory=0.0109 sigma=0.4673 theta=0.100
+[          agc s42] ep= 55 acc=0.367 p_hat=0.496 frac_degen=0.0000 D_theory=0.0078 sigma=0.4707 theta=0.100
+[          agc s42] ep= 89 acc=0.167 p_hat=0.269 frac_degen=0.1000 D_theory=0.0818 sigma=0.3898 theta=1.000
+[          agc s42] ep=144 acc=0.467 p_hat=0.508 frac_degen=0.0000 D_theory=0.0079 sigma=0.4499 theta=1.000
+[          agc s42] ep=233 acc=0.467 p_hat=0.515 frac_degen=0.0000 D_theory=0.0080 sigma=0.4654 theta=1.000
+[          agc s42] ep=300 acc=0.367 p_hat=0.627 frac_degen=0.0333 D_theory=0.0243 sigma=0.4303 theta=0.875
+[          agc s1337] ep=  1 acc=0.233 p_hat=0.146 frac_degen=0.2667 D_theory=0.2834 sigma=0.2803 theta=0.100
+[          agc s1337] ep=  2 acc=0.167 p_hat=0.188 frac_degen=0.2167 D_theory=0.1899 sigma=0.3164 theta=0.100
+[          agc s1337] ep=  3 acc=0.033 p_hat=0.160 frac_degen=0.2500 D_theory=0.2469 sigma=0.2935 theta=0.100
+[          agc s1337] ep=  5 acc=0.100 p_hat=0.152 frac_degen=0.2000 D_theory=0.2672 sigma=0.3038 theta=0.100
+[          agc s1337] ep=  8 acc=0.100 p_hat=0.177 frac_degen=0.1500 D_theory=0.2103 sigma=0.3300 theta=0.100
+[          agc s1337] ep= 13 acc=0.500 p_hat=0.454 frac_degen=0.0167 D_theory=0.0097 sigma=0.4522 theta=0.100
+[          agc s1337] ep= 21 acc=0.567 p_hat=0.648 frac_degen=0.0167 D_theory=0.0313 sigma=0.4480 theta=0.100
+[          agc s1337] ep= 34 acc=0.767 p_hat=0.785 frac_degen=0.1000 D_theory=0.1448 sigma=0.3615 theta=0.100
+[          agc s1337] ep= 55 acc=0.400 p_hat=0.377 frac_degen=0.0500 D_theory=0.0231 sigma=0.4366 theta=1.000
+[          agc s1337] ep= 89 acc=0.500 p_hat=0.631 frac_degen=0.0500 D_theory=0.0256 sigma=0.4437 theta=0.875
+[          agc s1337] ep=144 acc=0.400 p_hat=0.494 frac_degen=0.0167 D_theory=0.0078 sigma=0.4623 theta=1.000
+[          agc s1337] ep=233 acc=0.567 p_hat=0.444 frac_degen=0.0000 D_theory=0.0107 sigma=0.4713 theta=1.000
+[          agc s1337] ep=300 acc=0.500 p_hat=0.523 frac_degen=0.0000 D_theory=0.0083 sigma=0.4812 theta=1.000
+
+PASS [E1-E3]: degenerate-fraction law D(p)=p^G+(1-p)^G tracked along ALL trajectories within the binomial 3-sigma band (worst=0.46x of 3sigma); static arm ends saturated (final D=[1.0, 1.0] => dynamic-sampling overhead divergent) while AGC holds D<=0.033 theoretical band (late mean=[0.0312, 0.0312], max=[0.1, 0.1]); waste-AUC reduced 2.9% of static. [M1] p*=0.500 sym(True,True); [L2] overhead 1.912 vs theory 1.909. elapsed=208.8s, 52 records
