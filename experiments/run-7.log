@@ -1,0 +1,10 @@
+[MATH-A] Jensen cap holds on 3x999 grid (min margin 0.0006); E[(m/G)(1-m/G)] = p(1-p)(G-1)/G verified symbolically
+[MATH-B] Wilson CI coverage 0.947, law-band coverage 0.950 (nominal 0.95), 3000 MC trials
+[           epg] verdicts={'starved': 2} LI=0.0000 annih_flag=False
+[         gated] verdicts={'healthy': 2} LI=0.4122 annih_flag=False
+[over_empowered] verdicts={'saturated': 2} LI=0.0000 annih_flag=False
+[DIAG] three-way separation confirmed: epg->starved / gated->healthy / over_empowered->saturated; LI separates endpoints
+[MIX] aggregate p_hat=0.500 (naive view: learnable), frac_endpoint_prompts=1.000, LI=0.000000, masquerade_flag=True
+[SYNTH] structural_annihilation_flag=True (p_hat=0.5, CI=[0.445543, 0.554457], all_identical=True)
+
+PASS: rlvr-audit validated (Jensen cap + coverage MC + three-way verdict separation + structural annihilation detection). elapsed=7.0s -> run7_audit_report.json
