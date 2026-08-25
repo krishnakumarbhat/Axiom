@@ -1,11 +1,22 @@
 # Autoresearch Research Dashboard: invariant-metric-pathology
 
-**Runs:** 2 | **Kept:** 2 | **Discarded:** 0 | **Crashed:** 0
+**Runs:** 14 | **Kept:** 14 | **Discarded:** 0 | **Crashed:** 0
 **Baseline:** novelty_score: 50.0pts (#1)
-**Best:** novelty_score: 70.0pts (#3, +40.0%)
+**Best:** novelty_score: 87.0pts (#14, +37.0%)
 
 | # | commit | novelty_score | status | description |
 |---|--------|---------------|--------|-------------|
-| 1 | 7a90379 | 50.0pts | keep | baseline: spec decomposition into M1-M9; theory skeletons unverified |
-| 2 | a8d7fab | 65.0pts | keep | M1/Thm1 Advantage Annihilation verified numeric+symbolic (structural grammar-level collapse) |
-| 3 | 8eaf383 | 70.0pts | keep | M1/Thm3 Metric Entropy Recovery verified: ETG restores sigma_G>0; IBRS dense signal; CAN between-group theorem (honest within-group impossibility) |
+| 1 | 7a90379 | 50.0pts | keep | baseline: spec decomposition into M1-M9 milestone-ideas; theory skeletons unverified; EPG env exists |
+| 2 | a8d7fab | 65.0pts | keep | M1/Thm1 Advantage Annihilation: structural grammar-level proof (verifier invariant under EPG => reward constant on reachable set => Var_p... |
+| 3 | 8eaf383 | 70.0pts | keep | M1/Thm3 Metric Entropy Recovery verified numeric+symbolic (experiments/run-3.log exit=0): [A] ETG op infer_C proven solution-set-preservi... |
+| 4 | 9a306e0 | 72.0pts | keep | M1/Thm4 Saturation Re-Collapse & Grammar Budget Law verified numeric+symbolic (experiments/run-4.log exit=0): [A] exact finite-G group-st... |
+| 5 | TBD | 72.0pts | keep | M2 dual-grammar env implemented+validated through real API (experiments/run-5.log exit=0): src/envs/symbolic_mdp.py DualGrammarSymbolicMD... |
+| 6 | b037fff | 74.0pts | keep | M5 cheap-agent row: Learned Saturation Re-Collapse verified empirically (experiments/run-6.log exit=0): tabular Q-learning on gated-ETG m... |
+| 7 | 10199b5 | 75.0pts | keep | M4 Verifier Learnability Audit implemented+validated (experiments/run-7.log exit=0): src/diagnostic/audit.py rlvr-audit CLI diagnosing WH... |
+| 8 | b00e425 | 77.0pts | keep | M6 PBRS Signal-Window Extension verified numeric+symbolic (experiments/run-8.log exit=0): [L1 telescoping lemma] sum_t g^t F_t = g^H Phi(... |
+| 9 | 3435870 | 79.0pts | keep | M6/C2 Adaptive Grammar-budget Control verified numeric+symbolic (experiments/run-9_agc_window.py exit=0): [A] exact-law symmetry S(p)=S(1... |
+| 10 | 7f24d18 | 80.0pts | keep | M5/C3 Compute-Waste Law & Grammar-Control Overhead Bound verified numeric+symbolic (experiments/run-10.log exit=0): [M1] degenerate-group... |
+| 11 | 0a20fca | 82.0pts | keep | C4 Two-Sided Annihilation & Portfolio Impossibility verified numeric+symbolic (experiments/run-11.log exit=0): [P1] pooled E[sigma_hat]=s... |
+| 12 | 4bcaefa | 84.0pts | keep | C5 Allocation Self-Defeat Cascade verified empirically+symbolic-light (experiments/run-12.log exit=0): [L1] pooled E[sigma_hat]=sum w_i L... |
+| 13 | 6de520b | 86.0pts | keep | C6 Signal Ceiling & Controller Paradox verified numeric+symbolic (experiments/run-13.log exit=0): [CEILING] concavity of the exact finite... |
+| 14 | 88cd25c | 87.0pts | keep | C7 Detection-Tax Lower Bound & Window-Optimality Law verified numeric+symbolic (experiments/run-14.log exit=0): [A] ANY causal W-window g... |
