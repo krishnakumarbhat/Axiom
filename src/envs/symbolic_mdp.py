@@ -27,7 +27,6 @@ EPG_OPS: List[str] = [
     "expand", "simplify", "factor", "together", "cancel", "factor_terms",
 ]
 ETG_OPS: List[str] = ["infer_C"]
-
 w, h0, k, x = sp.symbols("w h0 k x", positive=True)
 C = sp.symbols("C")
 SUBS = {w: 1.0, h0: 0.1, k: 1.0, x: 0.5}
@@ -65,13 +64,18 @@ class DualGrammarSymbolicMDP:
 
     def __init__(self, instance: Dict[str, object], arm: str = "gated",
                  theta: float = 0.05, horizon: int = 8, group_size: int = 8,
-                 seed: Optional[int] = None):
+                 seed: Optional[int] = None,
+                 include_rewrite_cosh: bool = False):
         self.inst = instance
         self.arm = arm
         self.theta = theta
         self.horizon = horizon
         self.group_size = group_size
         self.rng = random.Random(seed)
+        # ponytail: opt-in non-canonicalizing EPG op (cosh->exp identity) used
+        # only by run-8 to break solved-class confluence; default off keeps
+        # every prior run's action set unchanged.
+        self.include_rewrite_cosh = include_rewrite_cosh
         self.reset()
 
     def _constraint_sols(self) -> Optional[List[sp.Expr]]:
@@ -103,6 +107,8 @@ class DualGrammarSymbolicMDP:
     def actions(self) -> List[str]:
         """Applicable action set under the current grammar arm and gate."""
         acts = list(EPG_OPS)
+        if self.include_rewrite_cosh:
+            acts.append("rewrite_cosh")
         if self.arm == "gated":
             # ponytail: fixed theta=0.05 gate; sweep externally for budget law
             if self.num_err(self.state) > self.theta:
@@ -120,6 +126,13 @@ class DualGrammarSymbolicMDP:
             sols = self._constraint_sols()
             if sols is not None:
                 self.state = sp.expand(sols[0])
+        elif action == "rewrite_cosh":
+            try:
+                new_state = self.state.rewrite(sp.exp)
+                if new_state is not None:
+                    self.state = new_state
+            except Exception:
+                pass  # no-op when no hyperbolic function present
         else:
             fn = {"expand": sp.expand, "simplify": sp.simplify,
                   "factor": sp.factor, "together": sp.together,

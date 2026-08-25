@@ -1,0 +1,93 @@
+[L3] reachable solved-class representatives: base=1, extended(+rewrite_cosh)=4
+[  terminal s42] ep=  1 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s42] ep=  2 acc=0.233 sigma=0.15436 sigma_succ=2.414e-18
+[  terminal s42] ep=  3 acc=0.167 sigma=0.18556 sigma_succ=1.009e-18
+[  terminal s42] ep=  5 acc=0.267 sigma=0.18688 sigma_succ=2.922e-18
+[  terminal s42] ep=  8 acc=0.133 sigma=0.16224 sigma_succ=1.110e-18
+[  terminal s42] ep= 13 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s42] ep= 21 acc=0.167 sigma=0.17827 sigma_succ=1.009e-18
+[  terminal s42] ep= 34 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s42] ep= 55 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s42] ep= 89 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s42] ep=144 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s42] ep=233 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s42] ep=300 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s1337] ep=  1 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s1337] ep=  2 acc=0.267 sigma=0.17106 sigma_succ=1.047e-18
+[  terminal s1337] ep=  3 acc=0.333 sigma=0.17539 sigma_succ=1.028e-18
+[  terminal s1337] ep=  5 acc=0.167 sigma=0.17394 sigma_succ=0.000e+00
+[  terminal s1337] ep=  8 acc=0.100 sigma=0.16603 sigma_succ=0.000e+00
+[  terminal s1337] ep= 13 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s1337] ep= 21 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s1337] ep= 34 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s1337] ep= 55 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s1337] ep= 89 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s1337] ep=144 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s1337] ep=233 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[  terminal s1337] ep=300 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s42] ep=  1 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s42] ep=  2 acc=0.233 sigma=0.25856 sigma_succ=4.585e-17
+[ err_shape s42] ep=  3 acc=0.167 sigma=0.22731 sigma_succ=2.019e-17
+[ err_shape s42] ep=  5 acc=0.267 sigma=0.31302 sigma_succ=3.781e-17
+[ err_shape s42] ep=  8 acc=0.133 sigma=0.27175 sigma_succ=4.452e-17
+[ err_shape s42] ep= 13 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s42] ep= 21 acc=0.167 sigma=0.21839 sigma_succ=2.019e-17
+[ err_shape s42] ep= 34 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s42] ep= 55 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s42] ep= 89 acc=1.000 sigma=0.00000 sigma_succ=6.205e-17
+[ err_shape s42] ep=144 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s42] ep=233 acc=1.000 sigma=0.00000 sigma_succ=5.462e-17
+[ err_shape s42] ep=300 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s1337] ep=  1 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s1337] ep=  2 acc=0.267 sigma=0.28653 sigma_succ=2.868e-17
+[ err_shape s1337] ep=  3 acc=0.333 sigma=0.21485 sigma_succ=2.056e-17
+[ err_shape s1337] ep=  5 acc=0.167 sigma=0.29136 sigma_succ=4.819e-17
+[ err_shape s1337] ep=  8 acc=0.100 sigma=0.27811 sigma_succ=4.335e-17
+[ err_shape s1337] ep= 13 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s1337] ep= 21 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s1337] ep= 34 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s1337] ep= 55 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s1337] ep= 89 acc=1.000 sigma=0.00000 sigma_succ=5.090e-17
+[ err_shape s1337] ep=144 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[ err_shape s1337] ep=233 acc=1.000 sigma=0.00000 sigma_succ=7.513e-17
+[ err_shape s1337] ep=300 acc=1.000 sigma=0.00000 sigma_succ=0.000e+00
+[form_shape s42] ep=  1 acc=1.000 sigma=0.03944 sigma_succ=3.944e-02
+[form_shape s42] ep=  2 acc=0.233 sigma=0.10980 sigma_succ=5.489e-03
+[form_shape s42] ep=  3 acc=0.167 sigma=0.13081 sigma_succ=8.943e-03
+[form_shape s42] ep=  5 acc=0.267 sigma=0.13456 sigma_succ=4.840e-03
+[form_shape s42] ep=  8 acc=0.133 sigma=0.11400 sigma_succ=8.920e-03
+[form_shape s42] ep= 13 acc=1.000 sigma=0.04126 sigma_succ=4.126e-02
+[form_shape s42] ep= 21 acc=0.167 sigma=0.12581 sigma_succ=8.475e-03
+[form_shape s42] ep= 34 acc=1.000 sigma=0.00849 sigma_succ=8.491e-03
+[form_shape s42] ep= 55 acc=1.000 sigma=0.01583 sigma_succ=1.583e-02
+[form_shape s42] ep= 89 acc=1.000 sigma=0.02773 sigma_succ=2.773e-02
+[form_shape s42] ep=144 acc=1.000 sigma=0.00679 sigma_succ=6.790e-03
+[form_shape s42] ep=233 acc=1.000 sigma=0.00978 sigma_succ=9.784e-03
+[form_shape s42] ep=300 acc=1.000 sigma=0.01088 sigma_succ=1.088e-02
+[form_shape s1337] ep=  1 acc=1.000 sigma=0.04178 sigma_succ=4.178e-02
+[form_shape s1337] ep=  2 acc=0.267 sigma=0.12178 sigma_succ=3.797e-03
+[form_shape s1337] ep=  3 acc=0.333 sigma=0.12505 sigma_succ=9.384e-03
+[form_shape s1337] ep=  5 acc=0.167 sigma=0.12450 sigma_succ=6.358e-03
+[form_shape s1337] ep=  8 acc=0.100 sigma=0.11763 sigma_succ=7.485e-03
+[form_shape s1337] ep= 13 acc=1.000 sigma=0.04589 sigma_succ=4.589e-02
+[form_shape s1337] ep= 21 acc=1.000 sigma=0.03131 sigma_succ=3.131e-02
+[form_shape s1337] ep= 34 acc=1.000 sigma=0.04386 sigma_succ=4.386e-02
+[form_shape s1337] ep= 55 acc=1.000 sigma=0.04280 sigma_succ=4.280e-02
+[form_shape s1337] ep= 89 acc=1.000 sigma=0.03079 sigma_succ=3.079e-02
+[form_shape s1337] ep=144 acc=1.000 sigma=0.02772 sigma_succ=2.772e-02
+[form_shape s1337] ep=233 acc=1.000 sigma=0.03020 sigma_succ=3.020e-02
+[form_shape s1337] ep=300 acc=1.000 sigma=0.02982 sigma_succ=2.982e-02
+[tele  err_shape s42] max|R_shaped-(R_plain-Phi(s0)+g^H*Phi(sH))|=5.55e-17
+[tele form_shape s42] max|R_shaped-(R_plain-Phi(s0)+g^H*Phi(sH))|=6.94e-17
+[tele  err_shape s1337] max|R_shaped-(R_plain-Phi(s0)+g^H*Phi(sH))|=5.55e-17
+[tele form_shape s1337] max|R_shaped-(R_plain-Phi(s0)+g^H*Phi(sH))|=6.94e-17
+  seed 42 signal areas: terminal=0.8673, err_shape=1.2890, form_shape=0.7752
+  seed 42 signal windows (mastered & sigma_succ>1e-4): terminal=0, err_shape=0, form_shape=8
+  seed 1337 signal areas: terminal=0.6864, err_shape=1.0708, form_shape=0.8131
+  seed 1337 signal windows (mastered & sigma_succ>1e-4): terminal=0, err_shape=0, form_shape=9
+[form_shape s42] ep=999 acc=1.000 sigma=0.03725 sigma_succ=3.725e-02
+[align s42] corr(return, count_ops(final))=-1.0000
+[form_shape s1337] ep=999 acc=1.000 sigma=0.03903 sigma_succ=3.903e-02
+[align s1337] corr(return, count_ops(final))=-1.0000
+
+PASS: L1 telescoping to 6.94e-17; L3 confluence: base solved-class representatives=1, extended=4; L2 class-constant Phi gives EXACTLY zero intra-class variance (both seeds); form-sensitive Phi keeps success-only sigma>0 post-mastery (min late sigma_succ=6.79e-03), alignment |corr|>1.000 (sign<0), all arms master (policy invariance practical-side). elapsed=753.1s, 78 records -> autoresearch.jsonl
