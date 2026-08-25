@@ -1,1 +1,2 @@
 {"type":"config","name":"invariant-metric-pathology","metricName":"novelty_score","metricUnit":"pts","bestDirection":"higher"}
+{"run":1,"commit":"7a90379","metric":50.0,"metrics":{"sota_gap_pct":0.0,"contrast_score":0,"proof_strength":10,"prior_art_clear":0},"status":"keep","description":"baseline: spec decomposition into M1-M9 milestone-ideas; theory skeletons unverified; EPG env exists","timestamp":1787662411,"segment":0}
