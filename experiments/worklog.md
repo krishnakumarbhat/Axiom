@@ -44,3 +44,14 @@
 - Result: Thm 4 VERIFIED numeric+symbolic. proof_strength 75→85. novelty_score 70→72 (keep).
 - Insight: the exact finite-G law + Jensen bias belongs in the diagnostic package (M4): rlvr-audit should flag prompts near BOTH endpoints using the exact law, not the naive population formula.
 - Next: M2 dual-grammar env refactor (src/envs/symbolic_mdp.py) with gated-ETG budget mechanism built in (infer_C applicability = f(err, θ)); then M5 cheap-agent matrix rows carry Thm 4's re-collapse empirically.
+
+### Run 5: M2 dual-grammar env implemented + validated — novelty_score=72 held (keep)
+- Timestamp: 2026-08-25
+- Frontier expansion: N4 → N5. Chose M2 env refactor over new theory: the triad is proven; the artifact that carries M5 (and the paper's empirical section) was the bottleneck.
+- What changed: src/envs/symbolic_mdp.py (DualGrammarSymbolicMDP: A_EPG 6 value-preserving ops, A_ETG infer_C gated by θ, fast numeric verifier, collect_group GRPO interface, session-contract log records); experiments/run-5_env_validation.py (+ run-5.log); equations.md row #4; strategy_graph N4→N5; strategies.md #4.
+- Novelty check (arXiv export API): zero hits for GRPO×action-grammar / RL×equivalence-preserving environment / dual-grammar — environment-side contribution remains unclaimed territory.
+- Math/validation (equations.md#4): [A] EPG ops value-preserving |dv|<1e-12 in new env; [B] infer_C unique root + resid≡0 symbolic on all instances; [C] three-arm sandwich through env API seeds {42,1337}: σ=0 exact / gated σ≈0.41 p≈0.70 / over-empowered p=1.000 σ=0 EXACT; [D] gate sweep: θ controls p monotonically, budget-law match 2.77e-03, interior peak.
+- NEW FINDING (sharpens Thm 4): saturation re-collapse p=1 requires a RATIONAL policy that fires the always-applicable solver — uniform random actions cap at p=1−(6/7)^8≈0.707, so annihilation-at-saturation is policy-dependent. Theorem statement should condition over optimal/rational policies. Paper-worthy precision upgrade, caught by assertion before green.
+- Debug trail: f-string bracket SyntaxError; missing symbol imports (x, C); wrong assertion direction in gate sweep (tighter θ ⇒ lower-or-equal p); rollout semantics fix for over_empowered arm.
+- Result: exit 0. proof_strength 85→88. novelty_score held at 72 (artifact novelty, no new claim).
+- Next: M3 data generation through the new env (symphys_500 + formal_logic_100 with A* solvability gate), or M5 cheap-agent matrix rows using this env directly.

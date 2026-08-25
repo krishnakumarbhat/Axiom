@@ -1,0 +1,8 @@
+[A] all 6 A_EPG ops value-preserving in new env (|dv|<1e-12)  OK
+[B] infer_C solution-set-preserving on all instances: unique root, symbolic residual identically 0  OK
+[C] seed=42: EPG p=0.000 sigma=0.00e+00 | gated p=0.708 sigma=0.410 | over-emp p=1.000 sigma=0.00e+00
+[C] seed=1337: EPG p=0.000 sigma=0.00e+00 | gated p=0.693 sigma=0.418 | over-emp p=1.000 sigma=0.00e+00
+[C] three-arm sandwich VERIFIED through env API: annihilation / recovery / saturation re-collapse  OK
+[D] budget law via gate sweep theta in [0.5, 0.2, 0.05]: max|sigma-E_exact(p)|=2.77e-03; peak at INTERIOR p=0.693 (sigma=0.418)  OK
+[E] structured log record satisfies contract; sample: {'env_grammar': 'gated', 'algorithm': 'random-rollout-audit', 'seed': 42, 'advantage_std': 0.40970905390196694, 'advantage_mean': 0.0, 'metric_entropy_H': 1.0, 'reward_variance': 0.20694374999999998, 'derivation_accuracy': 0.7075, 'pass_at_8': 0.7075, 'step_latency_sec': None, 'grad_norm': None, 'peak_vram_gb': 0.0}  OK
+ALL ASSERTIONS PASSED (run-5)
