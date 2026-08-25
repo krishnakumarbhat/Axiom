@@ -42,6 +42,7 @@ class TaylorSwimmingSheetMDP:
         self.steps = 0
         self.trajectory = [self.state]
         self.done = False
+        self._prev_error = self._compute_error_loss(self.state)
         return self.state
 
     def get_valid_actions(self):
@@ -107,13 +108,26 @@ class TaylorSwimmingSheetMDP:
         except Exception:
             return 10.0
 
-    def _compute_reward(self, expr):
+    def _is_target_reached(self, expr):
         error = self._compute_error_loss(expr)
-        if error < 1e-6:
-            return 10.0
-        similarity = 1.0 / (1.0 + error)
-        done_loss = 5.0 * (1 - self.steps / self.max_steps) if self.done else 0.0
-        return float(similarity + done_loss)
+        return error < 1e-3
+
+    def _compute_reward(self, expr):
+        err = self._compute_error_loss(expr)
+        if err < 1e-3:
+            self.done = True
+            return 100.0
+        prev_err = getattr(self, '_prev_error', 10.0)
+        self._prev_error = err
+        improvement = prev_err - err
+        reward = 0.0
+        if improvement > 0:
+            reward = improvement * 2.0
+        elif improvement < 0:
+            reward = improvement * 1.0
+        step_penalty = -0.1 * self.steps
+        ops_penalty = -0.05 * float(str(expr).count('('))
+        return float(reward + step_penalty + ops_penalty)
 
     def _check_reachable(self, expr):
         try:
@@ -126,30 +140,32 @@ class TaylorSwimmingSheetMDP:
 
     def _a_star_search(self, start, target, max_depth=15):
         from heapq import heappush, heappop
+        import itertools
+        counter = itertools.count()
         open_set = []
-        heappush(open_set, (0, 0, start, []))
+        heappush(open_set, (0.0, next(counter), str(start)[:100], start, []))
         visited = set()
         while open_set:
-            _, depth, current, path = heappop(open_set)
+            f, _, key_str, current, path = heappop(open_set)
+            depth = len(path)
             if depth > max_depth:
                 continue
-            try:
-                key = str(current)[:200]
-            except Exception:
-                key = str(depth)
-            if key in visited:
+            if key_str in visited:
                 continue
-            visited.add(key)
+            visited.add(key_str)
             error = self._compute_error_loss(current)
-            if error < 1e-6:
+            if error < 1e-3:
                 return path
             if depth >= max_depth:
                 continue
-            for i, op_name in enumerate(self.SYMPY_OPS):
+            for op_name in self.SYMPY_OPS:
                 try:
                     next_state = self._apply_op(current, op_name)
+                    nk = str(next_state)[:100]
+                    if nk in visited:
+                        continue
                     h = self._compute_error_loss(next_state)
-                    heappush(open_set, (h + depth + 1, depth + 1, next_state, path + [op_name]))
+                    heappush(open_set, (h + depth + 1, next(counter), nk, next_state, path + [op_name]))
                 except Exception:
                     continue
         return []

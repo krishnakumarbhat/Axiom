@@ -64,6 +64,7 @@ class QLoRATrainer:
         self.num_epochs = num_epochs
         self.max_steps = max_steps
         self.warmup_ratio = warmup_ratio
+        self.data_dir = ""  # set later during train()
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     def setup_model(self):
@@ -74,23 +75,15 @@ class QLoRATrainer:
             bnb_4bit_quant_type="nf4",
         )
         print(f"Loading model from {self.model_path}...")
-        if self.local_weights and os.path.exists(self.local_weights):
-            print(f"Loading from local safetensors: {self.local_weights}")
-            model = AutoModelForCausalLM.from_pretrained(
-                self.model_path,
-                quantization_config=quant_config,
-                device_map="auto",
-                torch_dtype=torch.bfloat16,
-                trust_remote_code=True,
-            )
-        else:
-            model = AutoModelForCausalLM.from_pretrained(
-                self.model_path,
-                quantization_config=quant_config,
-                device_map="auto",
-                torch_dtype=torch.bfloat16,
-                trust_remote_code=True,
-            )
+        os.environ['HF_HUB_OFFLINE'] = '1'
+        model = AutoModelForCausalLM.from_pretrained(
+            self.model_path,
+            quantization_config=quant_config,
+            device_map="auto",
+            torch_dtype=torch.bfloat16,
+            trust_remote_code=True,
+            local_files_only=True,
+        )
 
         model = prepare_model_for_kbit_training(model)
         model.gradient_checkpointing_enable()
@@ -267,8 +260,9 @@ def run_experiment(config: Dict[str, Any]) -> Dict[str, Any]:
     print(f"{'='*60}")
     gc.collect()
     torch.cuda.empty_cache()
+    data_dir = config.pop("data_dir", "data")
     trainer = QLoRATrainer(**config)
-    train_metrics = trainer.train(data_dir=config.get("data_dir", "data"))
+    train_metrics = trainer.train(data_dir=data_dir)
     print(f"Training metrics: {json.dumps(train_metrics, indent=2)}")
     adapter_path = f"{trainer.output_dir}/final_adapter"
     if os.path.exists(adapter_path):

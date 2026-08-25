@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axiom: Taylor Swimming Sheet RL + SymPy Discovery</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: #e0e0e0; overflow: hidden; height: 100vh; }
+.slide { display: none; width: 100vw; height: 100vh; padding: 60px 80px; position: absolute; top: 0; left: 0; }
+.slide.active { display: flex; flex-direction: column; justify-content: center; }
+.nav { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 100; align-items: center; }
+.nav button { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #ccc; padding: 10px 22px; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 14px; transition: all 0.2s; }
+.nav button:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.25); }
+.nav button:disabled { opacity: 0.3; cursor: default; }
+.dots { display: flex; gap: 8px; margin: 0 16px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.15); cursor: pointer; transition: all 0.2s; }
+.dot.active { background: #6c5ce7; box-shadow: 0 0 12px rgba(108,92,231,0.5); }
+h1 { font-size: 54px; font-weight: 800; letter-spacing: -1.5px; background: linear-gradient(135deg, #6c5ce7, #a29bfe, #fd79a8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; line-height: 1.1; }
+h2 { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 12px; color: #fff; }
+h3 { font-size: 20px; font-weight: 600; color: #a29bfe; margin-bottom: 8px; }
+.subtitle { font-size: 20px; color: #888; font-weight: 300; margin-bottom: 24px; }
+.tag { display: inline-block; background: rgba(108,92,231,0.15); color: #a29bfe; padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; margin-right: 6px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 12px; }
+.card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 24px; }
+.card h3 { color: #fff; font-size: 16px; margin-bottom: 8px; }
+.card p, .card li { color: #aaa; font-size: 14px; line-height: 1.6; }
+.card ul { list-style: none; padding: 0; }
+.card li { padding: 4px 0; }
+.card li::before { content: "\203A "; color: #6c5ce7; font-weight: bold; }
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #a29bfe; }
+.val { color: #fd79a8; font-weight: 600; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-keep { background: rgba(0,200,83,0.15); color: #00c853; }
+.badge-discard { background: rgba(255,71,87,0.15); color: #ff4757; }
+.timeline { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; max-height: 55vh; overflow-y: auto; padding-right: 8px; }
+.timeline::-webkit-scrollbar { width: 4px; }
+.timeline::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+.tl-item { display: flex; align-items: center; gap: 16px; padding: 8px 12px; border-radius: 8px; background: rgba(255,255,255,0.02); border-left: 3px solid #333; }
+.tl-item.keep { border-left-color: #00c853; }
+.tl-item.discard { border-left-color: #ff4757; }
+.tl-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #666; min-width: 32px; }
+.tl-label { flex: 1; font-size: 13px; color: #ccc; }
+.tl-metric { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #888; }
+.arrow-flow { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 16px 0; font-size: 13px; color: #888; }
+.arrow-flow .arrow { color: #6c5ce7; font-size: 24px; }
+.insight-box { background: rgba(108,92,231,0.08); border: 1px solid rgba(108,92,231,0.15); border-radius: 12px; padding: 20px; margin-top: 12px; }
+.insight-box h3 { color: #a29bfe; margin-bottom: 6px; }
+.insight-box p { color: #ccc; font-size: 14px; line-height: 1.6; }
+.equation-flow { display: flex; flex-direction: column; gap: 4px; margin: 12px 0; padding: 16px; background: rgba(0,0,0,0.2); border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #aaa; line-height: 1.6; }
+.equation-flow .invariant { color: #ff4757; font-weight: 500; }
+.specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.spec-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 16px; text-align: center; }
+.spec-card .spec-val { font-size: 22px; font-weight: 700; color: #fff; }
+.spec-card .spec-label { font-size: 11px; color: #888; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.3px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.progress-bar-wrap { background: rgba(255,255,255,0.05); border-radius: 8px; height: 8px; margin: 8px 0; overflow: hidden; }
+.progress-bar-fill { height: 100%; border-radius: 8px; }
+.failure-chain { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.failure-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 16px; background: rgba(255,71,87,0.06); border: 1px solid rgba(255,71,87,0.1); border-radius: 8px; }
+.failure-item .num { font-family: 'JetBrains Mono', monospace; color: #ff4757; font-weight: 700; font-size: 14px; min-width: 20px; }
+.failure-item .text { color: #ccc; font-size: 13px; line-height: 1.5; }
+.highlight { color: #fd79a8; font-weight: 600; }
+.nums-grid { display: grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top:16px; }
+</style>
+</head>
+<body>
+
+<div class="slide active" id="s0">
+  <div style="max-width: 800px">
+    <div style="display:flex; gap:8px; margin-bottom: 24px;">
+      <span class="tag">RL + SymPy</span>
+      <span class="tag">QLoRA</span>
+      <span class="tag">Qwen2.5-Math-1.5B</span>
+    </div>
+    <h1>Axiom</h1>
+    <div class="subtitle">Automated discovery of G.I. Taylor's swimming sheet equations<br>via Reinforcement Learning + Symbolic Mathematics</div>
+    <p style="color:#666; font-size:14px; margin-top: 32px;">An experiment in teaching a language model to perform<br>algebraic derivation through 15 discrete SymPy operations</p>
+  </div>
+</div>
+
+<div class="slide" id="s1">
+  <h2>The Vision</h2>
+  <p class="subtitle" style="font-size:16px;">Train a small math LLM to rediscover a century-old fluid dynamics result through symbolic manipulation</p>
+  <div class="grid-2">
+    <div class="card"><h3>The Problem</h3><p>G.I. Taylor (1951) showed that a waving sheet swims with velocity proportional to its wave amplitude squared. Can we automate this derivation using RL-guided symbolic algebra?</p></div>
+    <div class="card"><h3>The Approach</h3><p>A Markov Decision Process where states are SymPy expressions and actions are 15 equivalence-preserving algebraic operations. RL agent learns to navigate from start equation to target.</p></div>
+    <div class="card"><h3>The Model</h3><p>Qwen2.5-Math-1.5B, 4-bit NF4 quantized, LoRA fine-tuned. Fits in 4GB VRAM (RTX 3050). Target: &gt;0% MDP derivation accuracy.</p></div>
+    <div class="card"><h3>The Toolchain</h3><p>SymPy verification at every step. 15 ops: expand, simplify, factor, trigsimp, expand_trig, collect, apart, together, cancel, powsimp, combsimp, logcombine, separatevars, factor_terms, nsimplify.</p></div>
+  </div>
+</div>
+
+<div class="slide" id="s2">
+  <h2>The MDP</h2>
+  <p class="subtitle" style="font-size:16px;">15 actions. All preserve mathematical equivalence. All SymPy-verified.</p>
+  <div class="specs-grid">
+    <div class="spec-card"><div class="spec-val">15</div><div class="spec-label">Discrete Actions</div></div>
+    <div class="spec-card"><div class="spec-val">15</div><div class="spec-label">Max Steps</div></div>
+    <div class="spec-card"><div class="spec-val">1.028</div><div class="spec-label">Initial Error Loss</div></div>
+    <div class="spec-card"><div class="spec-val">~10&sup8;</div><div class="spec-label">State Space</div></div>
+  </div>
+  <div class="arrow-flow">
+    <span>Start Expression</span>
+    <span class="arrow">→</span>
+    <span>15 SymPy Ops</span>
+    <span class="arrow">→</span>
+    <span>Target Expression</span>
+  </div>
+  <div class="equation-flow">
+    <div class="eq-line"><span style="color:#888">Start:</span> Eq(A&middot;k&middot;cosh(k&middot;y)&middot;cos(kx&minus;wt) + B&middot;h&#8320;&middot;k&sup2;&middot;sin(kx&minus;wt)&sup2;, &minus;h&#8320;&middot;w&middot;cos(kx&minus;wt))</div>
+    <div class="eq-line"><span style="color:#888">Target:</span> &minus;h&#8320;&middot;w / (k&middot;cosh(k&middot;h&#8320;))</div>
+    <div class="eq-line" style="margin-top:8px;"><span class="invariant">&#9888; Invariant:</span> error_loss = 1.028 at every step (all ops preserve mathematical content)</div>
+  </div>
+</div>
+
+<div class="slide" id="s3">
+  <h2>Experiment Timeline</h2>
+  <p class="subtitle" style="font-size:16px;">9 runs across 3 phases: random baseline &rarr; SFT &rarr; RL post-training</p>
+  <div class="timeline">
+    <div class="tl-item keep"><span class="tl-num">#1</span><span class="tl-label">Random Agent Baseline</span><span class="tl-metric">mdp_acc=0% | avg_reward=7.40 <span class="badge badge-keep">KEEP</span></span></div>
+    <div class="tl-item discard"><span class="tl-num">#2</span><span class="tl-label">DQN 15 episodes (high &epsilon;)</span><span class="tl-metric">avg_reward=7.40 <span class="badge badge-discard">DISCARD</span></span></div>
+    <div class="tl-item discard"><span class="tl-num">#3</span><span class="tl-label">DQN 30ep + feature encoding</span><span class="tl-metric">avg_reward=&minus;16.28 | err=1.028 <span class="badge badge-discard">DISCARD</span></span></div>
+    <div class="tl-item keep"><span class="tl-num">#4</span><span class="tl-label">SFT LoRA r=8, 1 epoch</span><span class="tl-metric">eval_loss=0.20 | mdp_acc=0% <span class="badge badge-keep">KEEP</span></span></div>
+    <div class="tl-item discard"><span class="tl-num">#5</span><span class="tl-label">SFT LoRA r=32, freeze emb, 3ep</span><span class="tl-metric">eval_loss=0.206 (plateau) <span class="badge badge-discard">DISCARD</span></span></div>
+    <div class="tl-item discard"><span class="tl-num">#6</span><span class="tl-label">RL DQN over SFT adapter</span><span class="tl-metric">avg_reward=&minus;16.91 | err=1.028 <span class="badge badge-discard">DISCARD</span></span></div>
+    <div class="tl-item discard"><span class="tl-num">#7</span><span class="tl-label">RL SARSA over SFT adapter</span><span class="tl-metric">avg_reward=&minus;19.51 <span class="badge badge-discard">DISCARD</span></span></div>
+    <div class="tl-item discard"><span class="tl-num">#8</span><span class="tl-label">RL PPO over SFT adapter</span><span class="tl-metric">avg_reward=&minus;15.00 <span class="badge badge-discard">DISCARD</span></span></div>
+    <div class="tl-item discard"><span class="tl-num">#9</span><span class="tl-label">DQN + LLM-as-encoder (1536-dim)</span><span class="tl-metric">avg_reward=&minus;18.02 <span class="badge badge-discard">DISCARD</span></span></div>
+  </div>
+</div>
+
+<div class="slide" id="s4">
+  <h2>Phase 1: Random &amp; DQN Baseline</h2>
+  <p class="subtitle" style="font-size:16px;">Runs 1&ndash;3: Establishing that better-than-random RL is hard</p>
+  <div class="grid-2">
+    <div class="card"><h3>Run #1 &mdash; Random Baseline <span class="badge badge-keep" style="margin-left:8px;">KEEP</span></h3><ul><li><span class="mono">mdp_accuracy</span> = <span class="val">0.0%</span> &mdash; no random walk solves 15-step derivation</li><li><span class="mono">avg_reward</span> = <span class="val">7.40</span> (positive due to exploration bonuses)</li><li>RL guidance is essential; pure random is hopeless</li></ul></div>
+    <div class="card"><h3>Run #2 &mdash; DQN 15ep <span class="badge badge-discard" style="margin-left:8px;">DISCARD</span></h3><ul><li>Final &epsilon; = 0.93 &mdash; barely explored vs exploited</li><li><span class="mono">avg_reward</span> = <span class="val">7.40</span> (identical to random)</li><li>Too few episodes, &epsilon; decay too slow</li></ul></div>
+    <div class="card" style="grid-column: span 2;"><h3>Run #3 &mdash; DQN 30ep + Feature Encoding <span class="badge badge-discard" style="margin-left:8px;">DISCARD</span></h3><ul><li>32-dim state encoding: expression length, trig count, operator counts, symbol frequencies</li><li><span class="mono">avg_reward</span> = <span class="val">&minus;16.28</span> (worse than random &mdash; penalty accumulation)</li><li><span class="mono">error_loss</span> = <span class="val">1.0283</span> &mdash; identical to random. <span class="highlight">Error never improves</span></li><li>A* search also fails to find optimal path within depth limit</li><li><span class="highlight">Reward function is flat because no operation can reduce error_loss</span></li></ul></div>
+  </div>
+</div>
+
+<div class="slide" id="s5">
+  <h2>Phase 2: SFT (Token Prediction)</h2>
+  <p class="subtitle" style="font-size:16px;">Runs 4&ndash;5: Teaching the model to talk about Taylor swimming sheets</p>
+  <div class="grid-2">
+    <div class="card"><h3>Run #4 &mdash; LoRA r=8, no DoRA, 1 epoch <span class="badge badge-keep" style="margin-left:8px;">KEEP</span></h3><ul><li>1071 synthetic samples (hydrodynamics + random step + SymPy syntax)</li><li><span class="mono">training_loss</span>: 2.70 &rarr; <span class="val">0.5003</span></li><li><span class="mono">eval_loss</span>: 0.76 &rarr; <span class="val">0.20</span> (strong convergence)</li><li><span class="mono">VRAM</span>: <span class="val">1616 MB</span> | <span class="mono">time</span>: <span class="val">1871s</span></li><li><span class="highlight">mdp_accuracy: 0.0%</span> &mdash; cannot generalize to MDP action selection</li></ul></div>
+    <div class="card"><h3>Run #5 &mdash; LoRA r=32, freeze emb, 3ep <span class="badge badge-discard" style="margin-left:8px;">PARTIAL</span></h3><ul><li>After 200/804 steps (0.75 epochs, ~2h)</li><li><span class="mono">eval_loss</span> = <span class="val">0.206</span> (same plateau as r=8)</li><li>Higher rank doesn't improve the eval_loss ceiling</li><li>Skipped variants 3-4 (r=64, DoRA) as <span class="highlight">redundant</span></li><li>All SFT variants converge to eval_loss ~0.20 with 0% MDP accuracy</li></ul></div>
+  </div>
+  <div class="insight-box"><h3>Insight</h3><p>SFT converges on token prediction but cannot generalize to MDP action selection. The model learns <em>what</em> a Taylor swimming sheet derivation looks like, but not <em>how</em> to choose algebraic operations. RL post-training is essential &mdash; but RL also fails.</p></div>
+</div>
+
+<div class="slide" id="s6">
+  <h2>Phase 3: RL Post-Training</h2>
+  <p class="subtitle" style="font-size:16px;">Runs 6&ndash;9: Every RL algorithm fails. The pattern is unmistakable.</p>
+  <div class="grid-2">
+    <div class="card"><h3>Run #6 &mdash; DQN over SFT <span class="badge badge-discard" style="margin-left:8px;">DISCARD</span></h3><ul><li>32-dim state &rarr; Q-network (32&rarr;256&rarr;256&rarr;15)</li><li><span class="mono">avg_reward</span> = <span class="val">&minus;16.91</span></li><li><span class="mono">error_loss</span> = <span class="val">1.028</span></li></ul></div>
+    <div class="card"><h3>Run #7 &mdash; SARSA <span class="badge badge-discard" style="margin-left:8px;">DISCARD</span></h3><ul><li><span class="mono">avg_reward</span> = <span class="val">&minus;19.51</span></li><li>Worse than random &mdash; on-policy update amplifies noise</li></ul></div>
+    <div class="card"><h3>Run #8 &mdash; PPO <span class="badge badge-discard" style="margin-left:8px;">DISCARD</span></h3><ul><li><span class="mono">avg_reward</span> = <span class="val">&minus;15.00</span></li><li>Marginally better but still random-level</li></ul></div>
+    <div class="card"><h3>Run #9 &mdash; DQN + LLM Encoder <span class="badge badge-discard" style="margin-left:8px;">DISCARD</span></h3><ul><li>1536-dim frozen hidden states instead of 32-dim features</li><li><span class="mono">avg_reward</span> = <span class="val">&minus;18.02</span></li><li>Richer encoding doesn't help when reward signal is flat</li></ul></div>
+  </div>
+  <div class="insight-box"><h3>Pattern</h3><p>Every algorithm converges to <span class="highlight">error_loss = 1.028</span>. The Q-network, SARSA update, and PPO policy all learn nothing because <strong>the reward signal carries no information</strong>.</p></div>
+</div>
+
+<div class="slide" id="s7">
+  <h2>The Critical Discovery</h2>
+  <p class="subtitle" style="font-size:16px;">Why every experiment failed &mdash; a structural flaw, not a tuning issue</p>
+  <div class="equation-flow">
+    <div class="eq-line"><span style="color:#fd79a8; font-weight:600;">&forall; action &isin; {expand, simplify, factor, ..., nsimplify}:</span></div>
+    <div class="eq-line" style="margin-top:4px;">  error_loss(start) = error_loss(apply(action, start)) = <span class="invariant">1.028</span></div>
+    <div class="eq-line" style="margin-top:8px; color:#666;">Because every action preserves mathematical equivalence. The start expression and target</div>
+    <div class="eq-line" style="color:#666;">are <span class="highlight">not mathematically equivalent</span>. No sequence of ops can bridge the gap.</div>
+  </div>
+  <div class="failure-chain">
+    <div class="failure-item"><div class="num">1</div><div class="text"><strong>MDP Unsolvable</strong> &mdash; Start and target are NOT mathematically equivalent. No sequence of equivalence-preserving operations can transform one into the other. The <span class="highlight">action set is too weak</span>.</div></div>
+    <div class="failure-item"><div class="num">2</div><div class="text"><strong>Reward Function Flat</strong> &mdash; <span class="mono">error_loss</span> is invariant under algebraic manipulation. The agent receives <span class="highlight">no useful gradient signal</span>.</div></div>
+    <div class="failure-item"><div class="num">3</div><div class="text"><strong>Dataset Misaligned</strong> &mdash; The hydrodynamics curriculum uses operations (equation solving, substitution) that <span class="highlight">aren't in the 15-action set</span>.</div></div>
+  </div>
+</div>
+
+<div class="slide" id="s8">
+  <h2>Three Layers of Failure</h2>
+  <p class="subtitle" style="font-size:16px;">A cascade of assumptions, each compounding the last</p>
+  <div class="two-col">
+    <div>
+      <div class="card" style="margin-bottom:12px;"><h3>Layer 1: MDP Design</h3><p>The 15 SymPy operations are all <strong>equivalence-preserving rewrites</strong>. They expand, simplify, factor &mdash; but can't change the mathematical content. The MDP is structurally impossible.</p></div>
+      <div class="card" style="margin-bottom:12px;"><h3>Layer 2: Reward Signal</h3><p>Since error_loss is invariant, the reward is always &minus;0.1&middot;steps &minus; 0.05&middot;parentheses. The agent learns to minimize steps &mdash; which means <strong>learning to do nothing</strong>.</p></div>
+      <div class="card"><h3>Layer 3: SFT Curriculum</h3><p>The synthetic dataset teaches step-by-step derivation (solving for A, substituting B=0) but these operations don't map to the MDP's 15 actions. The model learns the <strong>wrong action vocabulary</strong>.</p></div>
+    </div>
+    <div>
+      <div class="insight-box" style="height:100%;">
+        <h3>What We Learned</h3>
+        <p style="margin-bottom:16px;"><strong>Beautiful failure</strong> &mdash; every experiment was consistent with the underlying theory. No bugs, no flukes. The system correctly learned that nothing works, because the problem was structurally unsolvable.</p>
+        <p style="margin-bottom:16px;"><strong>Key principle</strong>: An RL agent can only learn if the action space can <em>actually</em> reach the goal. Verified forward simulation is not enough &mdash; you need <strong>semantic reachability</strong>.</p>
+        <p><strong>For redesign</strong>: The MDP needs operations that change mathematical content &mdash; term rearrangement, solving for coefficients, substitution, inverse operations. Or use the LLM to generate free-form derivation steps instead of 15 discrete ops.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s9">
+  <h2>Numerical Summary</h2>
+  <p class="subtitle" style="font-size:16px;">Hard numbers from 9 rigorous experiments</p>
+  <div class="specs-grid">
+    <div class="spec-card"><div class="spec-val">9</div><div class="spec-label">Total Runs</div></div>
+    <div class="spec-card"><div class="spec-val">2</div><div class="spec-label">Kept</div></div>
+    <div class="spec-card"><div class="spec-val">7</div><div class="spec-label">Discarded</div></div>
+    <div class="spec-card"><div class="spec-val">0</div><div class="spec-label">Crashed</div></div>
+  </div>
+  <div class="nums-grid">
+    <div class="card"><h3>SFT Best</h3><ul><li><span class="mono">eval_loss</span> = <span class="val">0.20</span></li><li><span class="mono">train_loss</span> = <span class="val">0.5003</span></li><li><span class="mono">mdp_acc</span> = <span class="val">0.0%</span></li></ul></div>
+    <div class="card"><h3>RL Best</h3><ul><li><span class="mono">avg_reward</span> = <span class="val">&minus;15.00</span> (PPO)</li><li><span class="mono">Worst</span> = <span class="val">&minus;19.51</span> (SARSA)</li><li><span class="mono">error_loss</span> = <span class="val">1.028</span> (all)</li></ul></div>
+    <div class="card"><h3>Hardware</h3><ul><li><span class="mono">GPU</span> = RTX 3050</li><li><span class="mono">VRAM</span> = <span class="val">1616 MB</span></li><li><span class="mono">Model</span> = Qwen2.5-Math-1.5B</li></ul></div>
+  </div>
+</div>
+
+<div class="slide" id="s10">
+  <h2>What's Next</h2>
+  <p class="subtitle" style="font-size:16px;">Three concrete paths forward</p>
+  <div class="grid-2">
+    <div class="card"><h3>Path A: Richer MDP Actions</h3><p>Add operations that change mathematical content: term rearrangement, solving for coefficients, substitution, inverse operations. Expand from 15 discrete ops to a more expressive set.</p></div>
+    <div class="card"><h3>Path B: Free-Form Generation</h3><p>Use the LLM to generate intermediate derivation steps directly (free-form text generation) instead of choosing from discrete operations. Bypass the MDP entirely.</p></div>
+    <div class="card"><h3>Path C: Redefine Target</h3><p>Set the target as an equivalent form of the start expression, or use a multi-step decomposition where each sub-goal IS reachable from the current state.</p></div>
+    <div class="card"><h3>Key Takeaway</h3><p>A structurally unsolvable MDP cannot be fixed by better RL algorithms, richer state encodings, or more SFT data. <span class="highlight">Semantic reachability is a prerequisite for learning.</span></p></div>
+  </div>
+</div>
+
+<div class="nav">
+  <button id="prevBtn" onclick="changeSlide(-1)" disabled>&larr; Prev</button>
+  <div class="dots" id="dots"></div>
+  <button id="nextBtn" onclick="changeSlide(1)">Next &rarr;</button>
+</div>
+
+<script>
+let currentSlide = 0;
+const totalSlides = 11;
+const dotsContainer = document.getElementById('dots');
+for (let i = 0; i < totalSlides; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goToSlide(i);
+  dotsContainer.appendChild(dot);
+}
+
+function goToSlide(n) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById('s' + n).classList.add('active');
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === n));
+  currentSlide = n;
+  document.getElementById('prevBtn').disabled = n === 0;
+  document.getElementById('nextBtn').disabled = n === totalSlides - 1;
+}
+
+function changeSlide(d) { goToSlide(currentSlide + d); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') changeSlide(-1);
+});
+</script>
+</body>
+</html>

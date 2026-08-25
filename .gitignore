@@ -3,3 +3,5 @@ outputs/
 __pycache__/
 *.pyc
 .DS_Store
+**/.venv/
+**/.hf_cache/

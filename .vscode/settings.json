@@ -1,6 +1,0 @@
-{
-  "python.defaultInterpreterPath": "${workspaceFolder}/autoresearch/math_reasoning/.venv/bin/python",
-  "python.analysis.extraPaths": [
-    "./autoresearch/math_reasoning/src"
-  ]
-}

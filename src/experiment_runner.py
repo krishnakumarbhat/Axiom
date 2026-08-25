@@ -53,6 +53,8 @@ def generate_dataset(data_dir: str = "data"):
 def run_sft_experiment(config: ExperimentConfig) -> Dict[str, Any]:
     from src.training_pipeline import QLoRATrainer, run_experiment
     train_config = {
+        "model_path": "model_cache",
+        "local_weights": "model.safetensors",
         "lora_r": config.lora_r,
         "use_dora": config.use_dora,
         "freeze_layers": config.freeze_layers,
@@ -82,12 +84,14 @@ def run_rl_experiment(config: ExperimentConfig) -> Dict[str, Any]:
     tokenizer = None
     if adapter_path and os.path.exists(adapter_path):
         try:
+            os.environ['HF_HUB_OFFLINE'] = '1'
             quant_config = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16,
                                               bnb_4bit_use_double_quant=True, bnb_4bit_quant_type="nf4")
-            base = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-Math-1.5B",
-                quantization_config=quant_config, device_map="auto", torch_dtype=torch.bfloat16)
+            base = AutoModelForCausalLM.from_pretrained("model_cache",
+                quantization_config=quant_config, device_map="auto", torch_dtype=torch.bfloat16,
+                local_files_only=True, trust_remote_code=True)
             model = PeftModel.from_pretrained(base, adapter_path)
-            tokenizer = AutoTokenizer.from_pretrained("Qwen/Qwen2.5-Math-1.5B")
+            tokenizer = AutoTokenizer.from_pretrained("model_cache", trust_remote_code=True)
         except Exception as e:
             print(f"Could not load adapter: {e}")
     metrics = train_rl_algorithm(env, model, tokenizer, config.rl_algorithm, rl_config, device)
