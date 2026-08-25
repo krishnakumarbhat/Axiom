@@ -1,0 +1,119 @@
+[A] detection law: scan identity exact on 5000 events; |E[d]-d*|<= 1.76 with STOPPING BIAS E[d]>=d* at every m (bias [1.01, 0.86, 0.78, 1.18, 1.76] for m=[0.2, 0.3, 0.4, 0.5, 0.55]) -> naive law UNDERSTATES the causal lag
+[A-sym] symbolic E[d]* = W(P_HI-m)/(1-m): True; d/dm = W*(PH - 1)/(m - 1)**2
+[L] concavity min second-difference = -1.189e-03 (<=0 required)
+[static_budget s42] ep=  1 acc=0.250 sigma_emp=0.4478 p_hat=0.388 law=0.4483 theta=0.050
+[static_budget s42] ep=  2 acc=0.400 sigma_emp=0.4367 p_hat=0.342 law=0.4323 theta=0.050
+[static_budget s42] ep=  3 acc=0.500 sigma_emp=0.4063 p_hat=0.344 law=0.4332 theta=0.050
+[static_budget s42] ep=  5 acc=0.250 sigma_emp=0.4541 p_hat=0.371 law=0.4432 theta=0.050
+[static_budget s42] ep=  8 acc=0.250 sigma_emp=0.4623 p_hat=0.431 law=0.4582 theta=0.050
+[static_budget s42] ep= 13 acc=0.450 sigma_emp=0.4380 p_hat=0.335 law=0.4296 theta=0.050
+[static_budget s42] ep= 21 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s42] ep= 34 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s42] ep= 55 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s42] ep= 89 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s42] ep=144 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s42] ep=233 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s42] ep=300 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+  static_budget seed 42: AUC=18.00
+[static_budget s1337] ep=  1 acc=0.350 sigma_emp=0.4325 p_hat=0.362 law=0.4403 theta=0.050
+[static_budget s1337] ep=  2 acc=0.700 sigma_emp=0.4381 p_hat=0.379 law=0.4458 theta=0.050
+[static_budget s1337] ep=  3 acc=0.650 sigma_emp=0.3799 p_hat=0.729 law=0.3945 theta=0.050
+[static_budget s1337] ep=  5 acc=0.550 sigma_emp=0.4194 p_hat=0.658 law=0.4323 theta=0.050
+[static_budget s1337] ep=  8 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s1337] ep= 13 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s1337] ep= 21 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s1337] ep= 34 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s1337] ep= 55 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s1337] ep= 89 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s1337] ep=144 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s1337] ep=233 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+[static_budget s1337] ep=300 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000 theta=0.050
+  static_budget seed 1337: AUC=8.34
+[          agc s42] ep=  1 acc=0.200 sigma_emp=0.2813 p_hat=0.148 law=0.2787 theta=0.100
+[          agc s42] ep=  2 acc=0.200 sigma_emp=0.2994 p_hat=0.167 law=0.3015 theta=0.100
+[          agc s42] ep=  3 acc=0.250 sigma_emp=0.3967 p_hat=0.298 law=0.4110 theta=0.100
+[          agc s42] ep=  5 acc=0.250 sigma_emp=0.4258 p_hat=0.325 law=0.4249 theta=0.100
+[          agc s42] ep=  8 acc=0.100 sigma_emp=0.4117 p_hat=0.302 law=0.4133 theta=0.100
+[          agc s42] ep= 13 acc=0.450 sigma_emp=0.4624 p_hat=0.517 law=0.4636 theta=0.100
+[          agc s42] ep= 21 acc=0.850 sigma_emp=0.3566 p_hat=0.779 law=0.3563 theta=0.100
+[          agc s42] ep= 34 acc=0.350 sigma_emp=0.4728 p_hat=0.481 law=0.4635 theta=1.000
+[          agc s42] ep= 55 acc=0.400 sigma_emp=0.4757 p_hat=0.471 law=0.4629 theta=1.000
+[          agc s42] ep= 89 acc=0.450 sigma_emp=0.4694 p_hat=0.512 law=0.4637 theta=0.875
+[          agc s42] ep=144 acc=0.800 sigma_emp=0.4499 p_hat=0.508 law=0.4638 theta=1.000
+[          agc s42] ep=233 acc=0.650 sigma_emp=0.4654 p_hat=0.515 law=0.4637 theta=1.000
+[          agc s42] ep=300 acc=0.800 sigma_emp=0.4303 p_hat=0.627 law=0.4439 theta=0.875
+  agc seed 42: moves=9 final theta=0.875 AUC=133.38
+[          agc s1337] ep=  1 acc=0.150 sigma_emp=0.2651 p_hat=0.146 law=0.2760 theta=0.100
+[          agc s1337] ep=  2 acc=0.200 sigma_emp=0.3994 p_hat=0.290 law=0.4062 theta=0.100
+[          agc s1337] ep=  3 acc=0.250 sigma_emp=0.3982 p_hat=0.265 law=0.3903 theta=0.100
+[          agc s1337] ep=  5 acc=0.350 sigma_emp=0.3776 p_hat=0.292 law=0.4074 theta=0.100
+[          agc s1337] ep=  8 acc=0.200 sigma_emp=0.4166 p_hat=0.292 law=0.4074 theta=0.100
+[          agc s1337] ep= 13 acc=0.400 sigma_emp=0.4533 p_hat=0.377 law=0.4452 theta=0.100
+[          agc s1337] ep= 21 acc=0.600 sigma_emp=0.4730 p_hat=0.510 law=0.4638 theta=0.100
+[          agc s1337] ep= 34 acc=0.650 sigma_emp=0.3847 p_hat=0.758 law=0.3735 theta=0.100
+[          agc s1337] ep= 55 acc=0.550 sigma_emp=0.4674 p_hat=0.498 law=0.4639 theta=1.000
+[          agc s1337] ep= 89 acc=0.450 sigma_emp=0.4437 p_hat=0.631 law=0.4425 theta=0.875
+[          agc s1337] ep=144 acc=0.600 sigma_emp=0.4479 p_hat=0.606 law=0.4500 theta=0.875
+[          agc s1337] ep=233 acc=0.300 sigma_emp=0.4713 p_hat=0.444 law=0.4601 theta=1.000
+[          agc s1337] ep=300 acc=0.450 sigma_emp=0.4812 p_hat=0.523 law=0.4633 theta=1.000
+  agc seed 1337: moves=10 final theta=1.000 AUC=135.21
+[        zragc s42] ep=  1 acc=0.200 sigma_emp=0.2813 p_hat=0.148 law=0.2787 theta=0.100
+[        zragc s42] ep=  2 acc=0.200 sigma_emp=0.2994 p_hat=0.167 law=0.3015 theta=0.100
+[        zragc s42] ep=  3 acc=0.250 sigma_emp=0.3967 p_hat=0.298 law=0.4110 theta=0.100
+[        zragc s42] ep=  5 acc=0.250 sigma_emp=0.4258 p_hat=0.325 law=0.4249 theta=0.100
+[        zragc s42] ep=  8 acc=0.100 sigma_emp=0.4117 p_hat=0.302 law=0.4133 theta=0.100
+[        zragc s42] ep= 13 acc=0.450 sigma_emp=0.4624 p_hat=0.517 law=0.4636 theta=0.100
+[        zragc s42] ep= 21 acc=0.850 sigma_emp=0.3566 p_hat=0.779 law=0.3563 theta=0.100
+[        zragc s42] ep= 34 acc=0.350 sigma_emp=0.4728 p_hat=0.481 law=0.4635 theta=1.000
+[        zragc s42] ep= 55 acc=0.400 sigma_emp=0.4757 p_hat=0.471 law=0.4629 theta=1.000
+[        zragc s42] ep= 89 acc=0.800 sigma_emp=0.3955 p_hat=0.740 law=0.3874 theta=0.125
+[        zragc s42] ep=144 acc=0.550 sigma_emp=0.4499 p_hat=0.508 law=0.4638 theta=1.000
+[        zragc s42] ep=233 acc=0.500 sigma_emp=0.4654 p_hat=0.515 law=0.4637 theta=1.000
+[        zragc s42] ep=300 acc=0.600 sigma_emp=0.4303 p_hat=0.627 law=0.4439 theta=0.875
+  zragc seed 42: moves=15 final theta=0.875 AUC=132.34
+[        zragc s1337] ep=  1 acc=0.150 sigma_emp=0.2651 p_hat=0.146 law=0.2760 theta=0.100
+[        zragc s1337] ep=  2 acc=0.200 sigma_emp=0.3994 p_hat=0.290 law=0.4062 theta=0.100
+[        zragc s1337] ep=  3 acc=0.250 sigma_emp=0.3982 p_hat=0.265 law=0.3903 theta=0.100
+[        zragc s1337] ep=  5 acc=0.350 sigma_emp=0.3776 p_hat=0.292 law=0.4074 theta=0.100
+[        zragc s1337] ep=  8 acc=0.200 sigma_emp=0.4166 p_hat=0.292 law=0.4074 theta=0.100
+[        zragc s1337] ep= 13 acc=0.400 sigma_emp=0.4533 p_hat=0.377 law=0.4452 theta=0.100
+[        zragc s1337] ep= 21 acc=0.600 sigma_emp=0.4730 p_hat=0.510 law=0.4638 theta=0.100
+[        zragc s1337] ep= 34 acc=0.650 sigma_emp=0.3847 p_hat=0.758 law=0.3735 theta=0.100
+[        zragc s1337] ep= 55 acc=0.550 sigma_emp=0.4674 p_hat=0.498 law=0.4639 theta=1.000
+[        zragc s1337] ep= 89 acc=0.650 sigma_emp=0.3883 p_hat=0.754 law=0.3768 theta=0.375
+[        zragc s1337] ep=144 acc=0.700 sigma_emp=0.2405 p_hat=0.863 law=0.2650 theta=0.125
+[        zragc s1337] ep=233 acc=0.400 sigma_emp=0.4713 p_hat=0.444 law=0.4601 theta=1.000
+[        zragc s1337] ep=300 acc=0.350 sigma_emp=0.4812 p_hat=0.523 law=0.4633 theta=1.000
+  zragc seed 1337: moves=24 final theta=1.000 AUC=132.65
+[clairv_greedy s42] ep=  1 acc=0.000 sigma_emp=0.2278 p_hat=0.106 law=0.2195 theta=1.625
+[clairv_greedy s42] ep=  2 acc=0.100 sigma_emp=0.2332 p_hat=0.119 law=0.2386 theta=1.625
+[clairv_greedy s42] ep=  3 acc=0.150 sigma_emp=0.2633 p_hat=0.133 law=0.2594 theta=1.625
+[clairv_greedy s42] ep=  5 acc=0.200 sigma_emp=0.2842 p_hat=0.138 law=0.2650 theta=1.625
+[clairv_greedy s42] ep=  8 acc=0.050 sigma_emp=0.3064 p_hat=0.169 law=0.3039 theta=1.625
+[clairv_greedy s42] ep= 13 acc=0.050 sigma_emp=0.2172 p_hat=0.100 law=0.2095 theta=1.625
+[clairv_greedy s42] ep= 21 acc=0.200 sigma_emp=0.4121 p_hat=0.279 law=0.3999 theta=1.125
+[clairv_greedy s42] ep= 34 acc=0.200 sigma_emp=0.3914 p_hat=0.244 law=0.3752 theta=1.125
+[clairv_greedy s42] ep= 55 acc=0.200 sigma_emp=0.4028 p_hat=0.248 law=0.3783 theta=1.125
+[clairv_greedy s42] ep= 89 acc=0.500 sigma_emp=0.4572 p_hat=0.552 law=0.4606 theta=0.000
+[clairv_greedy s42] ep=144 acc=0.150 sigma_emp=0.3750 p_hat=0.250 law=0.3799 theta=1.375
+[clairv_greedy s42] ep=233 acc=0.050 sigma_emp=0.2074 p_hat=0.092 law=0.1957 theta=2.125
+[clairv_greedy s42] ep=300 acc=0.100 sigma_emp=0.1644 p_hat=0.079 law=0.1739 theta=2.375
+  clairv_greedy seed 42: moves=64 generated=3 AUC=105.19
+[clairv_greedy s1337] ep=  1 acc=0.100 sigma_emp=0.2132 p_hat=0.110 law=0.2260 theta=1.625
+[clairv_greedy s1337] ep=  2 acc=0.150 sigma_emp=0.2838 p_hat=0.150 law=0.2813 theta=1.625
+[clairv_greedy s1337] ep=  3 acc=0.050 sigma_emp=0.2431 p_hat=0.121 law=0.2416 theta=1.625
+[clairv_greedy s1337] ep=  5 acc=0.250 sigma_emp=0.2189 p_hat=0.113 law=0.2292 theta=1.625
+[clairv_greedy s1337] ep=  8 acc=0.000 sigma_emp=0.2940 p_hat=0.144 law=0.2733 theta=1.625
+[clairv_greedy s1337] ep= 13 acc=0.100 sigma_emp=0.2588 p_hat=0.135 law=0.2622 theta=1.625
+[clairv_greedy s1337] ep= 21 acc=0.200 sigma_emp=0.2537 p_hat=0.129 law=0.2536 theta=1.625
+[clairv_greedy s1337] ep= 34 acc=0.400 sigma_emp=0.4480 p_hat=0.400 law=0.4516 theta=0.625
+[clairv_greedy s1337] ep= 55 acc=0.500 sigma_emp=0.4590 p_hat=0.490 law=0.4638 theta=0.375
+[clairv_greedy s1337] ep= 89 acc=0.100 sigma_emp=0.3983 p_hat=0.248 law=0.3783 theta=1.375
+[clairv_greedy s1337] ep=144 acc=0.350 sigma_emp=0.3979 p_hat=0.256 law=0.3845 theta=1.375
+[clairv_greedy s1337] ep=233 acc=0.150 sigma_emp=0.1896 p_hat=0.090 law=0.1921 theta=2.125
+[clairv_greedy s1337] ep=300 acc=0.100 sigma_emp=0.2129 p_hat=0.094 law=0.1992 theta=2.375
+  clairv_greedy seed 1337: moves=38 generated=3 AUC=102.23
+  seed 42: AUC={'static_budget': 18.0, 'agc': 133.38, 'zragc': 132.34, 'clairv_greedy': 105.19} regret/ceiling={'static_budget': 0.871, 'agc': 0.042, 'zragc': 0.049, 'clairv_greedy': 0.244} (ceiling=139.17)
+  seed 1337: AUC={'static_budget': 8.34, 'agc': 135.21, 'zragc': 132.65, 'clairv_greedy': 102.23} regret/ceiling={'static_budget': 0.94, 'agc': 0.028, 'zragc': 0.047, 'clairv_greedy': 0.265} (ceiling=139.17)
+
+PASS [B]: signal ceiling T*L(p*)=139.17; AUC [{'static_budget': 18.0, 'agc': 133.38, 'zragc': 132.34, 'clairv_greedy': 105.19}, {'static_budget': 8.34, 'agc': 135.21, 'zragc': 132.65, 'clairv_greedy': 102.23}] -> causal hysteresis within [4.2, 2.8]% of the exact ceiling while static forfeits [87.1, 94.0]%; DYNAMIC PARADOX: clairvoyant-greedy AUC [105.19, 102.23] BELOW agc both seeds (myopic perfect information is self-defeating under endogenous mastery). static C1 re-collapse exact both seeds. [A] detection law scan-identity exact (5000 events), stopping bias E[d]>=d*, symbolic d*=W(P_HI-m)/(1-m): True, d/dm=W*(PH - 1)/(m - 1)**2; [L] concavity min 2nd-diff -1.19e-03; [C] anchoring decomposition on 16 checkpoints. elapsed=455.3s, 104 records -> autoresearch.jsonl
