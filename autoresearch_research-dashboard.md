@@ -1,12 +1,13 @@
 # Autoresearch Research Dashboard: invariant-metric-pathology
 
-**Runs:** 14 | **Kept:** 14 | **Discarded:** 0 | **Crashed:** 0
+**Runs:** 16 | **Kept:** 16 | **Discarded:** 0 | **Crashed:** 0
 **Baseline:** novelty_score: 50.0pts (#1)
-**Best:** novelty_score: 87.0pts (#14, +37.0%)
+**Best:** novelty_score: 90.0pts (#16, +80.0%)
 
 | # | commit | novelty_score | status | description |
 |---|--------|---------------|--------|-------------|
 | 1 | 7a90379 | 50.0pts | keep | baseline: spec decomposition into M1-M9 milestone-ideas; theory skeletons unverified; EPG env exists |
+| 16 | 0a02f81 | 90.0pts | keep | C9 observation-channel decomposition + propagation boundary verified (experiments/run-16.log exit=0): [S] exact KL chain-rule identity... |
 | 2 | a8d7fab | 65.0pts | keep | M1/Thm1 Advantage Annihilation: structural grammar-level proof (verifier invariant under EPG => reward constant on reachable set => Var_p... |
 | 3 | 8eaf383 | 70.0pts | keep | M1/Thm3 Metric Entropy Recovery verified numeric+symbolic (experiments/run-3.log exit=0): [A] ETG op infer_C proven solution-set-preservi... |
 | 4 | 9a306e0 | 72.0pts | keep | M1/Thm4 Saturation Re-Collapse & Grammar Budget Law verified numeric+symbolic (experiments/run-4.log exit=0): [A] exact finite-G group-st... |

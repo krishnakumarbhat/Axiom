@@ -1,0 +1,10 @@
+[S] ell(tau) strictly decreasing in tau; chain-rule identity residual 2.22e-16; KL_tau=1.6077 > KL_x=1.1395 (within-success latency info = 0.4682)
+[B] matched-ARL comparison:
+    ARL~    50: binary delay    2.6 (h=3.58) -> latency    2.1 (h=2.49)
+    ARL~   300: binary delay    4.6 (h=4.78) -> latency    3.2 (h=4.61)
+    ARL~  1500: binary delay    5.5 (h=5.97) -> latency    4.4 (h=6.39)
+[B] ARL exponential in h: binary slope(log)=0.951, latency slope(log)=1.089
+  seed 42: best binary-CUSUM 10.0 regret 0.3351 (wasted 8, noise 22) | best latency-CUSUM 9.0 regret 0.3390 (wasted 11, noise 20) | delta=+0.0039 (bound -0.0057)
+  seed 1337: best binary-CUSUM 10.0 regret 0.3088 (wasted 6, noise 22) | best latency-CUSUM 12.0 regret 0.3024 (wasted 12, noise 16) | delta=-0.0064 (bound -0.0057)
+
+PASS [C9]: channel enrichment buys DETECTION, not REGRET -- [S] chain-rule identity exact (resid 2.2e-16), KL_tau-KL_x = within-success latency info = 0.4682; [B] latency-CUSUM strictly faster at every matched ARL [(50.0, 2.6, 2.1), (300.0, 4.6, 3.2), (1500.0, 5.5, 4.4)]; [C] end-to-end regret PARITY in +/-0.01 band with MIXED sign ({'s42': 0.0039, 's1337': -0.0064}) -- detection-layer optimality does NOT propagate through the hysteresis controller: the binding constraint in the abrupt-jump regime is the close/open coupling floor, not the observation channel. Stacks with C8: lower bounds need estimator class AND observation channel AND the regret-coupling regime stated. elapsed=45.9s, 28 records -> autoresearch.jsonl
