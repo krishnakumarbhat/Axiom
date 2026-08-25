@@ -1,0 +1,9 @@
+[A] exact finite-G law E[sigma_G](p)=sum_m C(G,m)p^m(1-p)^(G-m)*sqrt((m/G)(1-m/G)): max|emp-exact|=4.25e-03; sigma_G(0)=sigma_G(1)=0 exactly  OK
+[A] Jensen bias (population sqrt(p(1-p)) minus exact): max=0.1005 at G=8 -- practical sigma_hat is biased LOW, worst near endpoints (wider effective collapse region)
+[A] symbolic: d/dp[p(1-p)]=1-2p, unique critical point p*=1/2; exact-law argmax p*=0.500 (interior)  OK
+[B] composition closure: infer-chain (C*,y*) == unique joint-system solution; symbolic residuals r1=r2=0 identically; numeric witness 0.0e+00,0.0e+00  OK
+[C] seed=42: EPG p=0.000 sigma_G=0.00e+00 | gated p=0.708 sigma_G=0.410 | over-empowered p=1.000 sigma_G=0.00e+00
+[C] seed=1337: EPG p=0.000 sigma_G=0.00e+00 | gated p=0.693 sigma_G=0.418 | over-empowered p=1.000 sigma_G=0.00e+00
+[C] three-arm sandwich VERIFIED: all-fail sigma=0, interior sigma>0, all-success sigma=0 EXACTLY (re-annihilation at saturation)  OK
+[D] budget law: max|sigma_emp - E_exact[sigma](p)|=2.00e-03; endpoints sigma=0 exactly; variance peak at INTERIOR p=0.693 (sigma=0.418) -- grammar empowerment must be budgeted, unrestrained power re-induces Advantage Annihilation  OK
+ALL ASSERTIONS PASSED (run-4)
