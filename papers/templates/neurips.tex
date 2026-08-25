@@ -1,0 +1,53 @@
+% ponytail: self-contained NeurIPS-preprint-style template (compiles without official sty); swap to neurips_2026.sty at submission.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,multirow}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+
+\title{TEMPLATE TITLE: Claim Keyword: Method Keyword}
+\author{Anonymous}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+First sentence: contribution + number. Include field keyword vocabulary verbatim.
+\end{abstract}
+
+\section{Introduction}
+Gap + why prior work fails.
+
+\section{Related Work}
+Cite high-index papers properly.
+
+\section{Method}
+
+\section{Theory}
+\begin{theorem}\label{thm:main}
+Statement.
+\end{theorem}
+\begin{proof}
+Proof.
+\end{proof}
+
+\section{Experiments}
+Vs SOTA table with delta.
+
+\section{Conclusion and Limitations}
+
+\bibliographystyle{unsrtnat}
+\begin{thebibliography}{9}
+\bibitem{placeholder} Author. Title. Venue, Year.
+\end{thebibliography}
+\end{document}

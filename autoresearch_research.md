@@ -1,0 +1,73 @@
+# Autoresearch Research: Invariant Metric Pathology — Advantage Collapse, Metric Entropy, and Signal Recovery in Verifier-Grounded Symbolic Reasoning
+
+## Objective
+Prove and empirically demonstrate that deterministic verifier-grounded symbolic derivation MDPs restricted to equivalence-preserving grammars (A_EPG) suffer **Advantage Annihilation** (A^pi == 0), **GRPO normalization collapse** (sigma_G -> 0), and reduce all RL algorithms to uniform random walks at ANY parameter scale. Then prove **Metric Entropy Recovery**: equivalence-transforming grammars (A_ETG) restore strictly positive advantage variance, and novel recovery mechanisms (IBRS reward shaping, CAN advantage normalization) amplify it.
+
+Publishable win = formal proofs of Thm 1–3 + dual-grammar environment + two gated benchmark suites + pip-installable diagnostic tool (`rlvr-diagnostic`) + controlled experimental matrix showing scale-invariant collapse and recovery, compiled into a NeurIPS-format paper.
+
+## Publish Venue
+NeurIPS (MathAI workshop / main track), fallback ICLR / TMLR. NeurIPS-style LaTeX (self-contained template in papers/templates/neurips.tex; swap to official sty before submission).
+
+## Metrics
+- **Primary**: novelty_score (0-100, higher is better)
+- **Secondary**: sota_gap_pct, contrast_score, proof_strength, prior_art_clear
+
+## Research Resources (nearest venues for this topic)
+Routing: RL / learning theory -> NeurIPS, ICML, ICLR + arXiv cs.LG, cs.AI, stat.ML.
+Key adjacent literature to map in Phase A (verify citations on Semantic Scholar before building on them):
+- GRPO / DeepSeekMath (group-relative advantages, sigma_G normalization)
+- RLVR line: Tulu 3 / RLVR surveys, process reward models (PRM), Math-Shepherd
+- Potential-based reward shaping (Ng et al. 1999 — policy invariance theorem)
+- PPO (Schulman 2017), policy-gradient theory (Sutton et al. 2000)
+- SymPy / symbolic RL environments, tree edit distance (Zhang & Shasha 1989)
+- AlphaGeometry / AlphaProof (symbolic + LLM hybrids)
+
+## High-Index Targets
+To be filled after Phase A citation sweep. Known cracks to attack:
+- GRPO normalizes by group std WITHOUT checking sigma_G > 0 — collapse case undocumented
+- RLVR papers assume verifiers give non-constant signal; no learnability audit exists
+- Reward-shaping literature assumes potential varies on reachable set; invariant-potential degenerate case unstudied
+
+## Milestone-Ideas (the loop executes these as ideas; order flexible, math first)
+- M1 THEORY: numeric+symbolic verification of Thm 1 (Advantage Annihilation), Thm 2 (GRPO collapse), Thm 3 (Entropy Recovery) -> equations.md rows are paper-ready Lemma/Theorem evidence.
+- M2 ENV: refactor src/sympy_mdp_env.py into src/envs/symbolic_mdp.py dual-grammar MDP (EPG 15 ops / ETG +10 goal-directed ops) + A* solvability gate (src/dataset/gate_runner.py).
+- M3 DATA: generate data/symphys_500.jsonl + data/formal_logic_100.jsonl passing all 3 acceptance gates.
+- M4 DIAG: src/diagnostic/ -> pip package rlvr-diagnostic; metrics EAV, H_V, ISR, Learnability Index; CLI rlvr-audit.
+- M5 MATRIX: empirical runs (random, DQN AST-MLP, PPO transformer, GRPO Qwen2.5-Math-1.5B QLoRA) x {EPG, ETG} x 5 seeds [42,1337,2026,7,99]; log to outputs/autoresearch.jsonl schema.
+- M6 RECOVERY: IBRS (TED/vars/cleanliness potential) + CAN (counterfactual anchor normalization when sigma_G <= delta_thresh).
+- M7 ABLATIONS: |A| in {5,15,30,60}; parameter scale (as VRAM allows); Gaussian reward noise inoculation (show pseudo-variance != gradient signal).
+- M8 FIGURES/TABLES: Fig 1 reward-variance-vs-steps; Table 1 main matrix; Table 2 ablations.
+- M9 PAPER: full NeurIPS-format LaTeX, real citations only, equation story centered.
+
+## Adapted Plan Notes (user granted latitude)
+- 4GB RTX 3050 => Qwen2.5-Math-1.5B QLoRA NF4 group_size=4 grad_accum=8 is the LLM row; DQN/transformer-small rows run local; 0.5B–7B scale sweep marked optional/cloud.
+- Cheap-agent rows (Random, DQN AST-MLP) carry the core scientific claim (scale-invariance of collapse); LLM row is the headline demo, not the load-bearing proof.
+- Structured logging contract: every run emits outputs/autoresearch.jsonl lines with fields: timestamp, experiment_id, seed, step, env_grammar, algorithm, grad_norm, advantage_mean, advantage_std, metric_entropy_H, reward_variance, derivation_accuracy, pass_at_8, peak_vram_gb, step_latency_sec.
+
+## Files in Scope
+- src/envs/symbolic_mdp.py (new; generalizes legacy src/sympy_mdp_env.py which stays readable for reference)
+- src/dataset/*.py (task generators, gate_runner.py, A* solver)
+- src/diagnostic/* (analyzer + CLI)
+- src/training/grpo_trainer.py, src/rl_algorithms.py, src/experiment_runner.py
+- data/*.jsonl, data/metadata.json
+- outputs/autoresearch.jsonl
+- autoresearch_research.md/.jsonl/.ideas.md/-dashboard.md, equations.md, strategies.md, strategy_graph.jsonl
+- experiments/worklog.md, experiments/run-N.log
+- papers/** , webcache/
+- pyproject.toml (for rlvr-diagnostic packaging)
+
+## Off Limits
+- model.safetensors (untracked weights)
+- axom_wate/ (legacy archive), presentation.html
+- Do NOT delete legacy src/sympy_mdp_env.py until new env supersedes it
+
+## Constraints
+- NO fabricated results, NO fabricated citations (every citation verified on Semantic Scholar/arXiv)
+- Novelty check mandatory before any keep (arXiv/S2/PwC/OpenReview/HF + graphify graph-position check)
+- MATH MUST RUN: every equation numerically + symbolically verified, logged in equations.md
+- 4GB VRAM hard limit; bitsandbytes NF4, LoRA rank <= 64 for LLM rows
+- Every env transition deterministically SymPy-verified
+- Evidence-based keeps only: novelty URLs + experiments/run-N.log or equations.md row
+
+## What's Been Tried
+- Session initialized 2026-08-25 from user's master spec. Legacy context: prior autoresearch loop built Taylor-swimming-sheet EPG-only env + training pipeline (see axom_wate/, git history cc5dfef "pivot to RLVR flat-reward analysis"). No pathology experiments run yet. Baseline logged at novelty_score=50.
