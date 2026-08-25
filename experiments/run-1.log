@@ -1,0 +1,35 @@
+========================================================================
+RUN 1: Theorem 1 (Advantage Annihilation) verification
+========================================================================
+
+[A] Symbolic equivalence preservation per EPG op:
+    expand         equiv_preserving=True
+    simplify       equiv_preserving=True
+    factor         equiv_preserving=True
+    trigsimp       equiv_preserving=True
+    expand_trig    equiv_preserving=True
+    collect        equiv_preserving=True
+    apart          equiv_preserving=True
+    together       equiv_preserving=True
+    cancel         equiv_preserving=True
+    powsimp        equiv_preserving=True
+    combsimp       equiv_preserving=True
+    logcombine     equiv_preserving=True
+    separatevars   equiv_preserving=True
+    factor_terms   equiv_preserving=True
+    nsimplify      equiv_preserving=True
+
+[B] Verifier constancy on reachable set (verifier-only reward):
+    seed=42: distinct initial returns=[np.float64(0.0)] group_mu=0.000000 group_sigma=0.000000e+00 adv_std=0.000000e+00
+    seed=1337: distinct initial returns=[np.float64(0.0)] group_mu=0.000000 group_sigma=0.000000e+00 adv_std=0.000000e+00
+
+[C] True policy-gradient norm (vanishes identically):
+    ||grad J||_normalized = 0.000e+00
+
+[D] Gaussian reward-noise inoculation (pseudo-variance != signal):
+    sigma_G(noisy)=0.081191 (>0 => per-batch GRPO updates fire)
+    adv_std(noisy)=0.998770
+    ||E_noise[grad est]|| = 3.442e-09 (true signal, ~0)
+    mean per-draw ||grad est|| = 3.898e-08 (drift updates fire)
+
+ALL THEOREM-1 CHECKS PASSED: Var_pi[A]=0, sigma_G=0, grad J=0 (parameterization-invariant); noise yields pseudo-variance with zero true signal.
