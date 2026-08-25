@@ -1,0 +1,13 @@
+[S] symbolic: E_post[ell]=KL(P_HI||m)>0, E_pre[ell]<0; d_C=h/log(PHI/m) has NO horizon variable, linear in h
+[B] window delays (linear in W): W5:1.8/1.4, W10:3.9/2.9, W15:4.5/4.3, W20:6.7/5.7, W30:9.6/8.6, W45:13.1/12.9, W60:18.1/17.1
+[B] cusum delays (linear in h, horizon-free): h4:6.7/7.8, h7:12.5/13.7, h11:20.4/21.5, h16:30.3/31.3, h22:42.2/43.1, h30:57.6/58.7
+[B] ARL exponential in h: slope(log)=1.004, R^2=0.9997
+  seed 42: best window 10 regret 0.3652 (wasted 23, noise 15) | best cusum 7 regret 0.3378 (wasted 8, noise 22)
+    grid W: {5: 0.3957, 10: 0.3652, 15: 0.3684, 20: 0.3711, 30: 0.3877, 45: 0.407, 60: 0.4247}
+    grid h: {4: 0.3792, 7: 0.3378, 11: 0.3381, 16: 0.3543, 22: 0.4012, 30: 0.4666}
+  seed 1337: best window 10 regret 0.3324 (wasted 21, noise 16) | best cusum 11 regret 0.2986 (wasted 13, noise 12)
+    grid W: {5: 0.363, 10: 0.3324, 15: 0.3362, 20: 0.3473, 30: 0.3572, 45: 0.3682, 60: 0.3842}
+    grid h: {4: 0.3412, 7: 0.3123, 11: 0.2986, 16: 0.3143, 22: 0.3482, 30: 0.3943}
+
+PASS [C8]: the detection tax is ESCAPED by leaving the window estimator class -- tuned CUSUM strictly dominates the best window controller on ceiling regret both seeds ([0.3378, 0.2986] vs [0.3652, 0.3324]); [B] window delays linear in W (row #12/#14 re-verified), CUSUM delays track the horizon-free law d_C=h/log(P_HI/m), ARL exponential in h (R^2>=0.98); [S] E_post[ell]=KL>0, E_pre[ell]<0. C7's 'price of causality' demoted to 'price of windowing': optimal change detection, not longer windows. elapsed=3.8s, 26 records -> autoresearch.jsonl
+EXIT=0
