@@ -1,0 +1,29 @@
+========================================================================
+RUN 3: Theorem 3 (Metric Entropy Recovery) verification
+target=-h0*w/(k*cosh(h0*k)); T_num=-0.099502
+========================================================================
+
+[A] Soundness: ETG infer_C solution-set-preserving; EPG value-preserving:
+    infer_C: unique degree-1 root + constraint satisfied identically -> True
+    EPG ops value-preserving (numeric, 3 instances) -> True
+
+[B] EPG arm: Advantage Annihilation persists (control):
+    seed=42: sigma_G=0.000000e+00 adv_std=0.000000e+00 distinct_returns=[0.0]
+    seed=1337: sigma_G=0.000000e+00 adv_std=0.000000e+00 distinct_returns=[0.0]
+
+[C] ETG arm: Metric Entropy Recovery — strictly positive variance:
+    seed=42: success_rate=0.594 sigma_G=4.911323e-01 adv_std=9.997964e-01
+    seed=1337: success_rate=0.688 sigma_G=4.635124e-01 adv_std=9.997843e-01
+
+[D] IBRS dense-signal check:
+    Var[F_shaped]=1.841736e-02 (>0), frac nonzero F=0.676, |F|mean=0.0742; terminal-only var among unsolved steps=0.0000
+
+[E] CAN in GRPO-collapse regime:
+    grpo_adv_std_degenerate = 0.000000
+    can_adv_std_degenerate = 0.000000
+    can_between_group_gap = 2.065165
+    grpo_between_group_gap = 0.000000
+    rank_grpo_mixed = 1.000000
+    rank_can_mixed = 1.000000
+
+ALL THEOREM-3 CHECKS PASSED: ETG restores Var_pi[A]>0 strictly (vs EPG annihilation control), IBRS supplies dense nonzero signal, CAN preserves between-group ordering exactly when sigma_G<=delta (within-group variance honestly unrecoverable from identical returns).
