@@ -1,0 +1,140 @@
+[           epg s42] ep=  1 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep=  2 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep=  3 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep=  5 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep=  8 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep= 13 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep= 21 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep= 34 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep= 55 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep= 89 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep=144 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep=233 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s42] ep=300 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep=  1 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep=  2 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep=  3 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep=  5 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep=  8 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep= 13 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep= 21 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep= 34 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep= 55 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep= 89 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep=144 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep=233 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s1337] ep=300 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep=  1 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep=  2 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep=  3 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep=  5 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep=  8 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep= 13 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep= 21 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep= 34 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep= 55 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep= 89 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep=144 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep=233 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[           epg s2026] ep=300 acc=0.000 sigma_emp=0.0000 p_hat=0.000 law=0.0000
+[         gated s42] ep=  1 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s42] ep=  2 acc=0.067 sigma_emp=0.1098 p_hat=0.046 law=0.1087
+[         gated s42] ep=  3 acc=0.000 sigma_emp=0.1497 p_hat=0.069 law=0.1547
+[         gated s42] ep=  5 acc=0.000 sigma_emp=0.1167 p_hat=0.056 law=0.1302
+[         gated s42] ep=  8 acc=0.067 sigma_emp=0.1119 p_hat=0.044 law=0.1043
+[         gated s42] ep= 13 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s42] ep= 21 acc=0.067 sigma_emp=0.1188 p_hat=0.054 law=0.1260
+[         gated s42] ep= 34 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s42] ep= 55 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s42] ep= 89 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s42] ep=144 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s42] ep=233 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s42] ep=300 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+gated seed 42 final-policy mixture sweep:
+  [mix lam=0.0] p=0.742 sigma_emp=0.3471 law=0.3860
+  [mix lam=0.2] p=0.958 sigma_emp=0.0904 law=0.0998
+  [mix lam=0.4] p=0.994 sigma_emp=0.0165 law=0.0163
+  [mix lam=0.6] p=1.000 sigma_emp=0.0000 law=0.0000
+  [mix lam=0.8] p=1.000 sigma_emp=0.0000 law=0.0000
+  [mix lam=1.0] p=1.000 sigma_emp=0.0000 law=0.0000
+[         gated s1337] ep=  1 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s1337] ep=  2 acc=0.000 sigma_emp=0.1629 p_hat=0.069 law=0.1547
+[         gated s1337] ep=  3 acc=0.100 sigma_emp=0.1154 p_hat=0.048 law=0.1131
+[         gated s1337] ep=  5 acc=0.067 sigma_emp=0.1167 p_hat=0.054 law=0.1260
+[         gated s1337] ep=  8 acc=0.067 sigma_emp=0.1175 p_hat=0.046 law=0.1087
+[         gated s1337] ep= 13 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s1337] ep= 21 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s1337] ep= 34 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s1337] ep= 55 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s1337] ep= 89 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s1337] ep=144 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s1337] ep=233 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s1337] ep=300 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+gated seed 1337 final-policy mixture sweep:
+  [mix lam=0.0] p=0.742 sigma_emp=0.3471 law=0.3860
+  [mix lam=0.2] p=0.958 sigma_emp=0.0904 law=0.0998
+  [mix lam=0.4] p=0.994 sigma_emp=0.0165 law=0.0163
+  [mix lam=0.6] p=1.000 sigma_emp=0.0000 law=0.0000
+  [mix lam=0.8] p=1.000 sigma_emp=0.0000 law=0.0000
+  [mix lam=1.0] p=1.000 sigma_emp=0.0000 law=0.0000
+[         gated s2026] ep=  1 acc=0.000 sigma_emp=0.1226 p_hat=0.052 law=0.1218
+[         gated s2026] ep=  2 acc=0.033 sigma_emp=0.1098 p_hat=0.046 law=0.1087
+[         gated s2026] ep=  3 acc=0.067 sigma_emp=0.1188 p_hat=0.052 law=0.1218
+[         gated s2026] ep=  5 acc=0.033 sigma_emp=0.1093 p_hat=0.048 law=0.1131
+[         gated s2026] ep=  8 acc=0.100 sigma_emp=0.1429 p_hat=0.058 law=0.1344
+[         gated s2026] ep= 13 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s2026] ep= 21 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s2026] ep= 34 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s2026] ep= 55 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s2026] ep= 89 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s2026] ep=144 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s2026] ep=233 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[         gated s2026] ep=300 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+gated seed 2026 final-policy mixture sweep:
+  [mix lam=0.0] p=0.742 sigma_emp=0.3471 law=0.3860
+  [mix lam=0.2] p=0.958 sigma_emp=0.0904 law=0.0998
+  [mix lam=0.4] p=0.994 sigma_emp=0.0165 law=0.0163
+  [mix lam=0.6] p=1.000 sigma_emp=0.0000 law=0.0000
+  [mix lam=0.8] p=1.000 sigma_emp=0.0000 law=0.0000
+  [mix lam=1.0] p=1.000 sigma_emp=0.0000 law=0.0000
+[over_empowered s42] ep=  1 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s42] ep=  2 acc=0.067 sigma_emp=0.1098 p_hat=0.046 law=0.1087
+[over_empowered s42] ep=  3 acc=0.000 sigma_emp=0.1497 p_hat=0.069 law=0.1547
+[over_empowered s42] ep=  5 acc=0.000 sigma_emp=0.1167 p_hat=0.056 law=0.1302
+[over_empowered s42] ep=  8 acc=0.067 sigma_emp=0.1119 p_hat=0.044 law=0.1043
+[over_empowered s42] ep= 13 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s42] ep= 21 acc=0.067 sigma_emp=0.1188 p_hat=0.054 law=0.1260
+[over_empowered s42] ep= 34 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s42] ep= 55 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s42] ep= 89 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s42] ep=144 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s42] ep=233 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s42] ep=300 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s1337] ep=  1 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s1337] ep=  2 acc=0.000 sigma_emp=0.1629 p_hat=0.069 law=0.1547
+[over_empowered s1337] ep=  3 acc=0.100 sigma_emp=0.1154 p_hat=0.048 law=0.1131
+[over_empowered s1337] ep=  5 acc=0.067 sigma_emp=0.1167 p_hat=0.054 law=0.1260
+[over_empowered s1337] ep=  8 acc=0.067 sigma_emp=0.1175 p_hat=0.046 law=0.1087
+[over_empowered s1337] ep= 13 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s1337] ep= 21 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s1337] ep= 34 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s1337] ep= 55 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s1337] ep= 89 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s1337] ep=144 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s1337] ep=233 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s1337] ep=300 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s2026] ep=  1 acc=0.000 sigma_emp=0.1226 p_hat=0.052 law=0.1218
+[over_empowered s2026] ep=  2 acc=0.033 sigma_emp=0.1098 p_hat=0.046 law=0.1087
+[over_empowered s2026] ep=  3 acc=0.067 sigma_emp=0.1188 p_hat=0.052 law=0.1218
+[over_empowered s2026] ep=  5 acc=0.033 sigma_emp=0.1093 p_hat=0.048 law=0.1131
+[over_empowered s2026] ep=  8 acc=0.100 sigma_emp=0.1429 p_hat=0.058 law=0.1344
+[over_empowered s2026] ep= 13 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s2026] ep= 21 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s2026] ep= 34 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s2026] ep= 55 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s2026] ep= 89 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s2026] ep=144 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s2026] ep=233 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+[over_empowered s2026] ep=300 acc=1.000 sigma_emp=0.0000 p_hat=1.000 law=0.0000
+
+PASS: epg annihilated (39/3 seeds zero-reward); gated masters acc=1.0 with sigma hump then exact re-collapse to 0; trajectory + mixture sweep track exact finite-G law (max|err| traj=0.0136, mix=0.0388); over-emp final sigma<0.02 everywhere. elapsed=184.4s, 135 records -> autoresearch.jsonl

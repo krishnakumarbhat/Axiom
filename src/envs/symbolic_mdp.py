@@ -74,6 +74,16 @@ class DualGrammarSymbolicMDP:
         self.rng = random.Random(seed)
         self.reset()
 
+    def _constraint_sols(self) -> Optional[List[sp.Expr]]:
+        """Memoized unique solution of the instance constraint (None if not unique).
+        Keyed by constraint string: instances differ (the sin^2+cos^2-1 pad is
+        NOT auto-simplified by SymPy), so a bare cache returns wrong roots."""
+        ckey = str(self.inst["constraint"])
+        if not hasattr(self, "_sols_cache") or self._sols_cache[0] != ckey:
+            sols = sp.solve(self.inst["constraint"], C)
+            self._sols_cache = (ckey, sols if len(sols) == 1 else None)
+        return self._sols_cache[1]
+
     def reset(self) -> sp.Expr:
         """Reset to the initial wrong candidate."""
         self.state = self.inst["c0"]
@@ -107,8 +117,9 @@ class DualGrammarSymbolicMDP:
         """Apply one grammar op; reward = 1.0 iff transition enters solved class."""
         prev_solved = self.solved(self.state)
         if action == "infer_C":
-            sols = sp.solve(self.inst["constraint"], C)
-            self.state = sp.expand(sols[0]) if len(sols) == 1 else self.state
+            sols = self._constraint_sols()
+            if sols is not None:
+                self.state = sp.expand(sols[0])
         else:
             fn = {"expand": sp.expand, "simplify": sp.simplify,
                   "factor": sp.factor, "together": sp.together,
