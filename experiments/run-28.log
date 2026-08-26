@@ -1,0 +1,32 @@
+[S1] symbolic: E[(s_i-s_bar)^2] = (G-1)/G * (nu2-mu^2) simplifies to 0 -> True (general centered-energy law)
+[S2] symbolic: sum ((s_i-s_bar)/sigma)^2 == G exactly (checked 4 rational scores) -> GRPO plateau = (v_z/G)*P(live); Bernoulli reduction P(live)=1-D(p) recovers run-24
+[S3] symbolic: Var(x+eta) = Var(x)+Var(eta) exact -> surface gains second argument tau; masquerade curves p(1-p)+tau = c
+[S4] symbolic: degenerate (deterministic) score rows have sigma=0 exactly -> annihilation class-universal iff Var(D)=0
+[B1] bern(0.15)         G=4: e_dr=0.02386 pred=0.02389 dev/tol=0.19
+[B1] bern(0.5)          G=4: e_dr=0.04678 pred=0.04687 dev/tol=0.97
+[B1] bern(0.85)         G=4: e_dr=0.02393 pred=0.02388 dev/tol=0.38
+[B1] beta(2,5)x2        G=4: e_dr=0.01916 pred=0.01919 dev/tol=0.38
+[B1] unif(0.1,0.9)      G=4: e_dr=0.00999 pred=0.00999 dev/tol=0.05
+[B1] mix(.5*bern(.9),.5*U) G=4: e_dr=0.02385 pred=0.02376 dev/tol=1.21
+[B1] bern(0.15)         G=8: e_dr=0.01398 pred=0.01395 dev/tol=0.59
+[B1] bern(0.5)          G=8: e_dr=0.02735 pred=0.02734 dev/tol=0.44
+[B1] bern(0.85)         G=8: e_dr=0.01387 pred=0.01390 dev/tol=0.68
+[B1] beta(2,5)x2        G=8: e_dr=0.01111 pred=0.01111 dev/tol=0.17
+[B1] unif(0.1,0.9)      G=8: e_dr=0.00585 pred=0.00585 dev/tol=0.33
+[B1] mix(.5*bern(.9),.5*U) G=8: e_dr=0.01386 pred=0.01385 dev/tol=0.47
+[B1] worst dev/tol over 12 (family,G) points: 0.30
+[B2] s42 base=0.0: e_grpo=0.12500 (plateau v_z/G=0.1250)
+[B2] s42 base=0.5: e_grpo=0.12500 (plateau v_z/G=0.1250)
+[B2] s42 base=1.0: e_grpo=0.12500 (plateau v_z/G=0.1250)
+[B2] s1337 base=0.0: e_grpo=0.12500 (plateau v_z/G=0.1250)
+[B2] s1337 base=0.5: e_grpo=0.12500 (plateau v_z/G=0.1250)
+[B2] s1337 base=1.0: e_grpo=0.12500 (plateau v_z/G=0.1250)
+[B3a] s42: sigma(1+eta) == sigma(eta) EXACTLY (max|delta|=1.1e-16) -> solved-pool-with-jitter === pure-noise-task for every group functional
+[B3a] s1337: sigma(1+eta) == sigma(eta) EXACTLY (max|delta|=1.1e-16) -> solved-pool-with-jitter === pure-noise-task for every group functional
+[B3b] c=0.26: centered-energy spread over 7-pt masquerade curve = 0.00e+00; E[sigma] spread = 0.0142 (curve ['0.459', '0.465', '0.470', '0.473', '0.470', '0.464', '0.459'])
+[B3b] c=0.3: centered-energy spread over 7-pt masquerade curve = 0.00e+00; E[sigma] spread = 0.0111 (curve ['0.494', '0.498', '0.503', '0.505', '0.503', '0.497', '0.496'])
+[B3b] c=0.36: centered-energy spread over 7-pt masquerade curve = 0.00e+00; E[sigma] spread = 0.0064 (curve ['0.543', '0.545', '0.549', '0.549', '0.548', '0.547', '0.543'])
+[E1/E2/E3] s42: TRUE acc=0.000, sigma_soft=0.1571>0 (GRPO plateau obs 0.1250 vs pred 0.1250); naive binary-readout LI=0.4071 misreads healthy; corr(A,fired) honest=0.935 vs soft-dead=+0.0092 (band ±0.1398); after deterministic re-score sigma_max=0.0e+00 EXACT
+[E1/E2/E3] s1337: TRUE acc=0.000, sigma_soft=0.1623>0 (GRPO plateau obs 0.1250 vs pred 0.1250); naive binary-readout LI=0.4132 misreads healthy; corr(A,fired) honest=0.926 vs soft-dead=-0.0053 (band ±0.1398); after deterministic re-score sigma_max=0.0e+00 EXACT
+contract records: 5 -> /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run28_contract.jsonl
+exit 0 in 15.4s
