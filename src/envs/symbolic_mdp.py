@@ -95,9 +95,13 @@ class DualGrammarSymbolicMDP:
         return self.state
 
     def num_err(self, expr: sp.Expr) -> float:
-        """Fast single-point numeric residual |candidate - truth|."""
+        """Fast single-point numeric residual |candidate - truth|. The
+        evaluation point defaults to the trig-family SUBS but may be carried
+        per-instance ('subs' key), enabling second-family instances (run-23)
+        without touching any prior artifact."""
         try:
-            return abs(float(sp.N(expr.subs(SUBS)) - self.inst["true_num"]))
+            subs = self.inst.get("subs", SUBS)
+            return abs(float(sp.N(expr.subs(subs)) - self.inst["true_num"]))
         except Exception:
             return 10.0
 
