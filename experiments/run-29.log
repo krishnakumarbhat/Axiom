@@ -1,0 +1,9 @@
+[S1/S2] symbolic True: E[(m/G)(1-m/G)] = p~(1-p~)(G-1)/G + Var_pop/G (brute-force G={2,3}, homogeneous reduction = run-24 identity); endpoint pool (all p in {0,1}) => energy = 1/32 > 0 STRICTLY (endpoint resurrection)
+[E1] s42: exact-PB law tracked on 4 pools x fixed cross-prompt compositions OK (worst dev/4SE=0.28)
+[E1] s1337: exact-PB law tracked on 4 pools x fixed cross-prompt compositions OK (worst dev/4SE=0.45)
+[E2/E3] s42: ALL prompts endpoint-dead (epg acc=0.000, rational acc=1.000); within-group sigma max=0.0e+00=C4 EXACT | cross-FIXED sigma=0.5000 (=sqrt(1/4) const) | cross-RAND sigma=0.4578 vs PB-law 0.4639 | blind LI reads 0.464=healthy-interior; group-integrity gate: within=0.0 vs cross=1.0 (perfect separation)
+[E2/E3] s1337: ALL prompts endpoint-dead (epg acc=0.000, rational acc=1.000); within-group sigma max=0.0e+00=C4 EXACT | cross-FIXED sigma=0.5000 (=sqrt(1/4) const) | cross-RAND sigma=0.4706 vs PB-law 0.4639 | blind LI reads 0.464=healthy-interior; group-integrity gate: within=0.0 vs cross=1.0 (perfect separation)
+[NOVELTY] ok sweep: 5 queries, 1 with entries
+  hit q=all:"advantage variance" AND all:"grouping": ['http://arxiv.org/abs/2604.18493v1</id', 'http://arxiv.org/abs/2606.18487v2</id', 'http://arxiv.org/abs/2608.15359v1</id', 'http://arxiv.org/abs/2509.22115v1</id']
+contract records: 4 -> /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run29_contract.jsonl
+exit 0 in 73.3s
