@@ -1,0 +1,11 @@
+[S1-S4] symbolic True: Cov(x,y~)=(1-2e)Cov(x,y)+e*Ex | collision inverse unique | GF-flip identity | E[m]=Gp rho-invariant
+[MIN] no-T2: blind on 4/4 target states (remedy-distinct), triplet perfect
+[MIN] no-T3: blind on 4/4 target states (remedy-distinct), triplet perfect
+[E1] s42: triplet classifier 16/16 states PERFECT
+[MIN] no-T2: blind on 4/4 target states (remedy-distinct), triplet perfect
+[MIN] no-T3: blind on 4/4 target states (remedy-distinct), triplet perfect
+[E1] s1337: triplet classifier 16/16 states PERFECT
+[E2] s42: A honest t=(0.706,0.000,0.933)->HEALTHY (LI 0.409); B dep t=(0.698,0.500,0.651)->DEPENDENCE (LI MISREADS healthy 0.413, sigma=0.2034); C pseudo t=(0.098,0,0.0257)->PSEUDO-SIGNAL (LI MISREADS interior 0.206, sigma=0.2066)
+[E2] s1337: A honest t=(0.688,0.000,0.927)->HEALTHY (LI 0.419); B dep t=(0.697,0.477,0.671)->DEPENDENCE (LI MISREADS healthy 0.414, sigma=0.2188); C pseudo t=(0.104,0,0.0007)->PSEUDO-SIGNAL (LI MISREADS interior 0.216, sigma=0.2253)
+contract records: 3 -> /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run27_contract.jsonl
+exit 0 in 35.6s
