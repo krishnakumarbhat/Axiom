@@ -1,0 +1,7 @@
+[S1-S4] symbolic True: pmf normalized | E[m]=Gp rho-invariant | E[(m/G)(1-m/G)]=(1-rho)p(1-p)(G-1)/G | rho=1 => all mass {0,G} (dependence-induced annihilation at ANY p)
+[E1] s42: law tracking over 13x3 grid OK (worst dev/4SE=0.73, worst degen dev/3sig=0.70)
+[E1] s1337: law tracking over 13x3 grid OK (worst dev/4SE=0.82, worst degen dev/3sig=0.80)
+[E2/E3] s42: SAME interior grammar acc 0.708->0.698->0.687, sigma 0.4092->0.2034->0.000 EXACT (LI would read 0.419=healthy); dup-hash rate@rho=.5 = 0.500 (3sig band ±0.087)
+[E2/E3] s1337: SAME interior grammar acc 0.689->0.697->0.727, sigma 0.4164->0.2188->0.000 EXACT (LI would read 0.396=healthy); dup-hash rate@rho=.5 = 0.477 (3sig band ±0.087)
+contract records: 3 -> /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run26_contract.jsonl
+exit 0 in 23.2s
