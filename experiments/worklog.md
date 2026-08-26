@@ -219,3 +219,13 @@
 - Next: wire C7–C14 verdicts into rlvr-audit, M3 data generation through A*-gated env, then M9 paper assembly.
 
 
+
+### Run 22: C15 Universal Signal Surface (Sufficient-Statistic Transport Law) verified — novelty_score=96 (keep)
+- Timestamp: 2026-08-26
+- Frontier expansion: N21 → N22. Chosen over M3 data gen / M9 assembly / rlvr-audit wiring: rows #1–#20 promoted every structural lever individually (theta, W, G, H, K, rho) but NEVER tested whether their effects compose through the single scalar operating point p or generate cross-lever interaction terms — the implicit additivity assumption underlying the whole chapter was unverified.
+- What changed: experiments/run-22_universal_surface.py (+ run-22.log exit=0); equations.md#21; strategy_graph N21→N22; strategies.md#22; outputs/run22_contract.jsonl (+18 contract records).
+- Novelty check (arXiv export API): 'zero-variance'×'GRPO'=0, 'sufficient statistic'×'advantage variance'=0, 'reward variance law'=0; nearest art algorithm-side (2604.18493, difficulty-adaptive PO). ZERO hits for composition invariance / matched-pair channel tests / 1-D learnability surfaces.
+- Math/validation (equations.md#21): [S1] chain factorization simplify≡0; [S2] lottery weight closed form exact; [S3] channel-blindness free-symbol check. [E1] lever-only transport prediction worst dev/band 0.41 across 16 points. [E2] matched-pair deltas ≤0.012 vs band ~0.06 both seeds — channel identity is invisible to sigma. [E3] universal collapse worst dev/band 0.2 incl. endpoint anchors EXACT. [R] refutation-guard regression coefs 0.0049/−1.2e−04 → no interaction term exists.
+- Debug trail (both [E1]-assertion-caught, harness faults NOT band-loosening): (1) build_env omitted include_rewrite_cosh so the |A|=8 channel ran q=1/7 against 1/8 predictions (6.8σ); (2) env.step()'s internal steps>=horizon ceiling at 8 silently capped lottery episodes — effective-p arithmetic (w·F(4)+(1−w)·F(8)=0.567 vs observed 0.574) identified the mechanism before the fix.
+- Result: exit 0. novelty_score 95→96 (keep): C15 unifies the entire environment-lever chapter — any safe-operating-region boundary in ANY lever coordinate system is a level set of one scalar; strengthens M9's equation story with an invariance theorem rather than another scaling corollary.
+- Next: wire C7–C15 verdicts into rlvr-audit, M3 data generation through A*-gated env, then M9 paper assembly.

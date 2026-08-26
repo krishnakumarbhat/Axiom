@@ -1,0 +1,78 @@
+{
+ "report": {
+  "run": 22,
+  "idea": "C15 Universal Signal Surface",
+  "S": {
+   "s1_chain_factorization": true,
+   "s2_lottery_weight_exact": true,
+   "s3_channel_blind": true
+  },
+  "E1_transport_prediction_worst_dev_over_band": 0.41,
+  "E2_matched_pairs": {
+   "s42/Q_H4vsH_lot4-8": {
+    "sigma_A": 0.453,
+    "sigma_B": 0.4689,
+    "delta": 0.0158,
+    "band_comb": 0.1408,
+    "ok": true
+   },
+   "s42/Q_H8vsH_lot4-16": {
+    "sigma_A": 0.4073,
+    "sigma_B": 0.419,
+    "delta": 0.0116,
+    "band_comb": 0.1288,
+    "ok": true
+   },
+   "s42/Q_H16vsH_lot16-48": {
+    "sigma_A": 0.1809,
+    "sigma_B": 0.2077,
+    "delta": 0.0268,
+    "band_comb": 0.0816,
+    "ok": true
+   },
+   "s1337/Q_H4vsH_lot4-8": {
+    "sigma_A": 0.457,
+    "sigma_B": 0.4615,
+    "delta": 0.0045,
+    "band_comb": 0.1404,
+    "ok": true
+   },
+   "s1337/Q_H8vsH_lot4-16": {
+    "sigma_A": 0.4205,
+    "sigma_B": 0.4082,
+    "delta": 0.0123,
+    "band_comb": 0.1301,
+    "ok": true
+   },
+   "s1337/Q_H16vsH_lot16-48": {
+    "sigma_A": 0.1744,
+    "sigma_B": 0.1849,
+    "delta": 0.0106,
+    "band_comb": 0.0786,
+    "ok": true
+   }
+  },
+  "E3_universal_collapse_worst_dev_over_band": 0.2,
+  "R_residual_regression": {
+   "channel_dummy_coef": 0.00489,
+   "horizon_coef": -0.000119
+  }
+ },
+ "verdict": {
+  "run": 22,
+  "exit": 0,
+  "seeds": [
+   42,
+   1337
+  ],
+  "S1_chain_factorization": true,
+  "S2_lottery_weight_exact": true,
+  "S3_channel_blind": true,
+  "E1_worst_dev_over_band": 0.41,
+  "E3_worst_dev_over_band": 0.2,
+  "R_coefs": {
+   "channel_dummy_coef": 0.00489,
+   "horizon_coef": -0.000119
+  }
+ }
+}
