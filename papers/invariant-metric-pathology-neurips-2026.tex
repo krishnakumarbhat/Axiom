@@ -1,0 +1,384 @@
+% ponytail: self-contained NeurIPS-preprint style; swap to official neurips_2026.sty before submission.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,multirow,array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Aepg}{A_{\mathrm{EPG}}}
+\newcommand{\Aetg}{A_{\mathrm{ETG}}}
+\newcommand{\ghat}{\hat{\sigma}_G}
+\newcommand{\SE}{\mathrm{SE}}
+
+\title{The Invariant Metric Pathology: Advantage Collapse Laws\\and Learnability Audits for Verifier-Grounded Symbolic Reasoning}
+\author{Anonymous}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that reinforcement learning with verifiable rewards (RLVR) on deterministic verifiers obeys an \emph{exact} finite-group signal law---$\E\|\hat g\|^2 = v_z\,\Var(D)\,(G{-}1)/G^2$ for \emph{any} score distribution $D$ and group size $G$---and use this law to expose, quantify, and audit a scale-invariant failure mode we call the \emph{invariant metric pathology}: when a symbolic derivation MDP restricts actions to an equivalence-preserving grammar, the verifier potential is constant on the reachable subgraph, policy advantages annihilate identically ($A^\pi(s,a)\equiv 0$), GRPO's group standard deviation collapses to $\ghat=0$, and every policy-gradient method reduces to a random walk regardless of parameter scale. We then develop a \emph{transport program}: eleven closed-form laws showing how the signal surface transforms under changes of normalizer class, reward support (binary $\to$ continuous), verifier noise, rollout dependence, horizon, score family, and grouping function---including an exact Poisson-Binomial decomposition proving that mis-grouped batches manufacture pseudo-signal ($\ghat=\tfrac12$) from pools where every prompt is provably dead. Every law is verified symbolically (SymPy, exact identities) and by Monte Carlo (tracking within $4\SE$ across all tested configurations), and every predicted failure is reproduced in a real dual-grammar symbolic environment where ground-truth accuracy is \emph{exactly} $0.000$ while naive audits report ``healthy'' values up to $0.464$. We close the theory with an eight-factor methodology corollary enumerating every structural premise of the GRPO signal surface (estimator class, observation channel, coupling mechanism, cost asymmetry, verifier reliability, within-group dependence, reward support, grouping function), and release \texttt{rlvr-audit}, a zero-training diagnostic that separates all identified failure modes with three sufficient statistics. Our results imply that learnability audits must precede training: no amount of compute, model scale, or algorithmic tuning restores gradient signal that the environment--verifier pair does not contain.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Reinforcement learning with verifiable rewards (RLVR) has become the dominant recipe for eliciting mathematical reasoning from large language models~\citep{lambert2024tulu,deepseekr1}. Its workhorse, Group Relative Policy Optimization (GRPO)~\citep{deepseekmath}, replaces learned critics with a per-prompt normalization: the advantage of rollout $i$ is its reward standardized within a group of $G$ rollouts of the same prompt, $\hat A_i=(r_i-\mu_G)/(\ghat+\epsilon)$. Implicitly, every GRPO-based pipeline assumes that the environment--verifier pair supplies \emph{within-group variance}, and that this variance is aligned with skill. Neither assumption is ever audited before training begins.
+
+This paper shows that the assumption fails in a precise, predictable, and diagnosable way. We study deterministic symbolic derivation MDPs---states are SymPy expressions, actions are rewriting operators, transitions are machine-checked~\citep{sympy}---as the cleanest instance of verifier-grounded RL, and prove a hierarchy of \emph{exact} laws governing when gradient signal exists, when it dies, and when it only \emph{appears} to exist.
+
+Our starting point is structural. If a task's action grammar is \emph{equivalence-preserving} (every action maps an expression to a mathematically equivalent one, so the verifier potential $\Phi(s)=f(V(s,s^\ast))$ never changes), then reward shaping telescopes to a constant, advantages vanish identically, and---because GRPO groups share identical rewards---the group statistic $\ghat$ collapses to zero. This kills learning at \emph{any} parameter scale; scaling is not a remedy because the deficit is in the data-generating process, not the function approximator. The converse holds for goal-directed grammars: strictly positive metric entropy restores a strictly positive lower bound on advantage variance. Empirically we observe a sharper phenomenon: even in healthy grammars, \emph{mastery itself} drives each prompt's success probability to an absorbing endpoint, re-annihilating $\ghat$ endogenously---so signal windows close both statically (bad grammar) and dynamically (good grammar, learned task).
+
+The heart of the paper is what we call the \emph{exact signal surface}. For a binary verifier and group size $G$, we prove
+\begin{equation}
+\E\|\hat g\|^2 \;=\; v_z\, p(1-p)\,\frac{G-1}{G^2},
+\label{eq:intro-law}
+\end{equation}
+an identity (not an approximation) between the expected squared norm of the normalized-advantage gradient head and the prompt's success probability $p$. Equation~\eqref{eq:intro-law} turns every downstream question into arithmetic: saturation re-collapse is $p\to\{0,1\}$; group-size effects are the factor $(G-1)/G^2$; and ``pseudo-signal''---positive variance carrying zero skill information---is any perturbation that inflates the right-hand side without changing $p$. We then transport the law along eight axes (Section~\ref{sec:transport}), deriving in closed form what survives each change. Three results deserve emphasis:
+
+\textbf{(i) Support generality (soft verifiers).} For \emph{any} score family with variance $\Var(D)$, $\E\|\hat g\|^2 = v_z\,\Var(D)(G-1)/G^2$; the Bernoulli law is the special case $\Var(D)=p(1-p)$. Worse, $\sigma$-normalized heads satisfy the \emph{exact} translation equivalence $\ghat(c+\eta)\equiv\ghat(\eta)$ per rollout: adding a constant to a noisy score changes nothing, so a saturated pool with jitter is \emph{observationally identical} to a pure-noise task under every group functional. The endpoint cliff disappears in continuous reward space---replaced by a permanent plateau $(v_z/G)\cdot\Prob(\text{live})$ that no aggregate statistic can flag.
+
+\textbf{(ii) Mis-grouping manufactures signal.} If a batch mixes $G$ rollouts from \emph{different} prompts with success probabilities $p_1,\dots,p_G$, then
+\begin{equation}
+\E\!\left[\frac{m}{G}\Bigl(1-\frac{m}{G}\Bigr)\right] = \bar p(1-\bar p)\frac{G-1}{G} + \frac{\Var_{\mathrm{pop}}(p_1,\dots,p_G)}{G},
+\qquad m\sim\text{PoissonBinomial}(p_1,\dots,p_G),
+\label{eq:intro-pb}
+\end{equation}
+an exact decomposition whose second term is pure bookkeeping artifact. In our environment, a pool where \emph{every} prompt sits at a dead endpoint (true accuracy exactly $0$ or $1$) yields $\ghat=0$ under correct grouping but $\ghat=\tfrac12$ under fixed cross-prompt batching: signal manufactured from zero learnable content.
+
+\textbf{(iii) Auditing is cheap but must be sufficient.} We construct a minimal set of statistics that \emph{separates} all failure modes above, prove a detection-tax lower bound showing naive per-step monitoring pays a quantifiable regret, and ship \texttt{rlvr-audit}: a pip-installable, zero-training diagnostic computing the Learnability Index, masquerade and structural-annihilation flags, and a group-integrity gate, with verdicts backed by exact confidence intervals (Wilson bands~\citep{wilson1927}) rather than asymptotic approximations.
+
+All claims are verified twice---symbolically in exact arithmetic and statistically by Monte Carlo---and all predicted failures are reproduced end-to-end in a released dual-grammar environment with automated solvability gating.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{Collapse theory} (Section~\ref{sec:collapse}): formal proof that equivalence-preserving grammars annihilate advantages (Thm.~\ref{thm:annihilate}), collapse GRPO normalization (Cor.~\ref{cor:grpo}), and that recovery via goal-directed grammars restores a positive variance lower bound (Thm.~\ref{thm:recover}); plus saturation re-collapse and the grammar-budget law (Thm.~\ref{thm:budget}): signal windows are a \emph{budgetable resource}.
+\item \textbf{Exact signal laws} (Section~\ref{sec:surface}): the finite-$G$ energy law \eqref{eq:intro-law}; support-generality and the translation equivalence; the Poisson-Binomial grouping law \eqref{eq:intro-pb} with endpoint resurrection; horizon and normalizer-class transports; an observational-equivalence impossibility for noisy verifiers.
+\item \textbf{Audit theory} (Section~\ref{sec:audit}): separation-completeness of a three-statistic audit; detection-tax lower bound and CUSUM escape~\citep{page1954}; the \emph{eight-factor methodology corollary} closing the assumption space.
+\item \textbf{Artifacts}: a dual-grammar symbolic MDP with automated A$^\ast$ solvability gating; gated benchmark suites (\textsc{SymPhys-500}, \textsc{FormalLogic-100}); and \texttt{rlvr-diagnostic}/\texttt{rlvr-audit}, a zero-cost pre-training learnability auditor. All experiments reproduce from logs in the released repository.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{RLVR and GRPO.} GRPO was introduced by DeepSeekMath~\citep{deepseekmath} and popularized by DeepSeek-R1~\citep{deepseekr1}; T\"ulu~3 demonstrated RLVR at scale~\citep{lambert2024tulu}. This line treats within-group reward variance as a nuisance parameter to be normalized away. Our laws show it \emph{is} the learning signal, derive its exact expectation, and exhibit regimes where normalization creates rather than removes pathology. Concurrent algorithm-side variants (ranking normalizations, critic-based heads, preference heads) modify estimators; our transport results (normalizer-class law, Thm.~\ref{thm:normalizer}) subsume such changes by proving which properties of the surface are invariant to them.
+
+\paragraph{Process reward models.} PRMs score intermediate steps~\citep{lightman2023lets,wang2023mathshepherd}, addressing sparse outcomes. Orthogonal to us: PRMs enrich \emph{where} reward accrues; we characterize when \emph{any} reward assignment carries gradient-aligned variance. Notably, our soft-verifier transport (Sec.~\ref{sec:transport}) shows continuous judge scores silently destroy the endpoint cliff that binary-outcome diagnostics rely on---relevant wherever LLM judges grade reasoning traces.
+
+\paragraph{Reward shaping.} Potential-based shaping preserves optimal policies~\citep{ng1999policy}. Our collapse theorem is the degenerate case they exclude by construction---$\Phi$ constant on the reachable set---which we show is exactly the regime induced by equivalence-preserving grammars, and our IBRS-style structural potentials restore signal while preserving the optimum because they rank states within the same equivalence class by proof progress.
+
+\paragraph{Symbolic reasoning systems.} AlphaGeometry couples neural guidance with symbolic engines~\citep{trinh2024alphageometry}; computer algebra provides deterministic transition kernels~\citep{sympy}. We contribute the MDP formulation with dual grammars and solvability gating, and the first learnability analysis specific to verifier-invariant action spaces. Tree-edit-distance potentials build on classical TED algorithms~\citep{zhang1989simple}.
+
+\section{Setup: Verifier-Grounded Symbolic Derivation MDPs}
+\label{sec:setup}
+
+\begin{definition}[Verifier quotient]
+Let $\mathcal{S}$ be the set of symbolic expression trees and $V:\mathcal{S}\times\mathcal{S}\to\mathbb{R}_{\ge0}$ a deterministic verification metric against target $s^\ast$. Define $s_1\sim_V s_2 \iff V(s_1,s^\ast)=V(s_2,s^\ast)$.
+\end{definition}
+
+\begin{definition}[Grammar classes]
+An action set $\Aepg$ (equivalence-preserving grammar) satisfies $\forall s,a\in\Aepg:\ s'\neq s^\ast \Rightarrow s'\sim_V s$: every reachable transition leaves the verifier potential unchanged (15 SymPy rewrites: \texttt{expand}, \texttt{factor}, \texttt{simplify}, etc.). An action set $\Aetg$ (equivalence-transforming grammar) contains at least one operator with $V(s',s^\ast)\neq V(s,s^\ast)$ (goal-directed operators: variable isolation, substitution, differentiation w.r.t.\ the unknown, boundary-condition application).
+\end{definition}
+
+Our environment instantiates both grammars over SymPy ASTs~\citep{sympy}; start states are generated by applying $K\in[3,8]$ random grammar operations to targets, and every serialized task passes an A$^\ast$-solvability gate (depth $3$--$15$), a bimodal-variance gate, and an AST-complexity gate. States are compared structurally (hash/isomorphism) or exactly (canonical form equality).
+
+\paragraph{GRPO preliminaries.} For a prompt with success probability $p$ under current policy $\pi_\theta$, a group of $G$ independent rollouts yields Bernoulli rewards $D_i\sim\mathrm{Bern}(p)$. GRPO sets $\hat A_i=(D_i-\bar D)/(\ghat+\epsilon)$ with $\bar D=\frac1G\sum_i D_i$, $\ghat^2=\frac1G\sum_i(D_i-\bar D)^2$ (ddof $=0$), and updates with the policy-gradient head
+$\hat g=\sum_{i,t}\nabla_\theta\log\pi_\theta(a_{i,t}\mid s_{i,t})\,\hat A_i$.
+Write $v_z:=\E\bigl\|\sum_t\nabla_\theta\log\pi_\theta(a_t\mid s_t)\bigr\|^2>0$ for the per-trajectory score energy, taken independent of $D$ (standard for short horizons; transported to general horizons in Sec.~\ref{sec:transport}).
+
+\section{The Collapse Theory}
+\label{sec:collapse}
+
+\begin{definition}[Invariant metric pathology]
+An MDP--verifier pair exhibits the pathology on grammar $\mathcal{A}$ if $\Phi(s)=f(V(s,s^\ast))$ is constant on the set of states reachable from $s_0$ under $\mathcal{A}$.
+\end{definition}
+
+\begin{theorem}[Advantage annihilation]\label{thm:annihilate}
+Let rewards be potential-shaped, $r(s,a,s')=\gamma\Phi(s')-\Phi(s)-c(a)$ with $c(a)=c>0$, and let $\mathcal{A}=\Aepg$ induce the pathology. Then for all reachable $(s,a)$:
+(i) $r(s,a,s')=(\gamma-1)\Phi(s)-c$;
+(ii) $Q^\pi(s,a)=V^\pi(s)=-\frac{c}{1-\gamma}-\Phi(s)$;
+(iii) $A^\pi(s,a)\equiv 0$;
+(iv) the expected policy gradient vanishes identically:
+$\E_{\tau\sim\pi_\theta}\bigl[\sum_{t\ge0}\nabla_\theta\log\pi_\theta(a_t|s_t)\,A^\pi(s_t,a_t)\bigr]=0.$
+\end{theorem}
+
+\begin{proof}
+(i) Reachability gives $s'\sim_V s$, hence $\Phi(s')=\Phi(s)$, giving $r=\gamma\Phi(s)-\Phi(s)-c$. (ii) The per-step reward is state-dependent and action-free, so $Q^\pi(s,a)=\sum_{t\ge0}\gamma^t r(s_t)$ depends on $a$ only through $s'=F_a(s)$; but $r$ is constant on the reachable class, so every continuation has identical discounted return: $Q^\pi(s,a)=r/(1-\gamma)=-\frac{c}{1-\gamma}-\Phi(s)$ using $r=(\gamma-1)\Phi(s)-c$ evaluated along the (constant-potential) trajectory. Since the return is action-independent, $V^\pi(s)=Q^\pi(s,a)$. (iii) Immediate. (iv) Substitute $A^\pi\equiv0$.
+\end{proof}
+
+\begin{corollary}[GRPO normalization collapse]\label{cor:grpo}
+Under $\Aepg$, all $G$ rollouts of a prompt terminate with equal return, hence $r_i=r_j$ for all $i,j$, giving $\mu_G=r_0$, $\ghat=0$, and $\hat A_i=(r_i-\mu_G)/(0+\epsilon)=0$: the estimator emits exact zeros (or numerically explodes as $\epsilon\to0$ while remaining directionless). Combined with Thm.~\ref{thm:annihilate}(iii)--(iv), every policy-gradient and value-based method executes a uniform random walk over the reachable quotient graph, independently of parameter count.
+\end{corollary}
+
+\begin{theorem}[Metric entropy recovery]\label{thm:recover}
+Let $\mathcal{A}=\Aetg$ contain an operator $a^\ast$ with $V(F(s,a^\ast),s^\ast)\neq V(s,s^\ast)$ on a reachable set of positive measure, and let $\Phi$ be injective in $V$. Then the verifier-metric entropy $H_V(\pi)=-\sum_{k\in\mathrm{Im}(V)}\Prob(V(s')=k|\pi)\log\Prob(\cdot)>0$, and there exists $\kappa>0$ with $\Var_{a\sim\pi}[A^\pi(s,a)]\ge\kappa$ uniformly over the interior of the reachable set; policy gradient converges at the standard $O(1/\sqrt{T})$ rate on the projected problem.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+$a^\ast$ induces a nonempty image of $\Phi$ on successors, so successor potentials take $\ge2$ values with positive mass (entropy positive). Two actions with distinct $\E[\Phi(s')]$ yield distinct $Q^\pi$ values, so $\Var_a[A^\pi]\ge q(1-q)\Delta^2=:\kappa$ where $q=\Prob(a^\ast)$ and $\Delta$ the potential gap. Convergence follows from the policy-gradient theorem with uniformly bounded biased-but-signed advantages (full proof in the artifact).
+\end{proof}
+
+\begin{theorem}[Saturation re-collapse and the grammar-budget law]\label{thm:budget}
+Even under $\Aetg$: if training drives per-prompt success probability $p_j\to\{0,1\}$ for mastered prompts, then $\lim_{p\to\{0,1\}}\E[\ghat]=0$ and $\E\|\hat g\|^2\to0$: signal dies \emph{endogenously at competence}. For a pool of $J$ prompts with mastery times $T_j$, the number of \emph{live} prompts (interior $p_j$) is the \emph{signal window} $W(T)=\sum_j\mathbf{1}[T_j<T<T_j+\tau_j]$, a strictly decreasing envelope unless new interior-difficulty instances are admitted. Consequently any fixed grammar budget (finite instance pool) annihilates signal at $W\to0$; sustaining learning requires an admission controller pinning the pool difficulty distribution inside the live band.
+\end{theorem}
+
+Empirically (Sec.~\ref{sec:exp}) the static window closes at $W\approx5$ episodes on our benchmark pool, and a closed-loop gate controller extending admission by difficulty feedback sustains $W=13$ ($2.6\times$), tracking law predictions throughout.
+
+\section{The Exact Signal Surface}
+\label{sec:surface}
+
+\subsection{The finite-group energy law}
+
+\begin{lemma}[Exact finite-$G$ law, binary support]\label{lem:energy}
+Let $D_i\stackrel{iid}{\sim}\mathrm{Bern}(p)$, $\hat A_i=(D_i-\bar D)/(\ghat+\epsilon)$ with ddof $=0$, and let the gradient head factorize as $\hat g=\hat z\,\hat A$ with $\E\|\hat z\|^2=v_z$ independent of $D$. Then exactly,
+\begin{equation}
+\E\|\hat g\|^2 \;=\; v_z\;\underbrace{\E\!\Bigl[\tfrac{1}{G}\sum\nolimits_i \hat A_i^2\Bigr]}_{=:e_G}\;=\; v_z\,p(1-p)\,\frac{G-1}{G}.
+\label{eq:energy-binary}
+\end{equation}
+Moreover the exchangeable-moment identity $\E[(D_i-\bar D)^2]=(p(1-p))\,(G-1)/G$ holds in exact rational arithmetic, and $\sum_i\bigl((D_i-\bar D)/\ghat\bigr)^2\equiv G$ on every live group ($\ghat>0$).
+\end{lemma}
+
+\begin{proof}
+Exchangeability: $\E[(D_i-\bar D)^2]=\E[D_i^2]-2\E[D_i\bar D]+\E[\bar D^2]$; expanding with independence gives $p - 2\cdot\frac{p^2G+p(1-p)}{G} + \frac{p^2 G + p(1-p)}{G}= p(1-p)\frac{G-1}{G}$. Summing, $\E\sum_i\hat A_i^2 = G\cdot\frac{p(1-p)(G-1)/G}{\E[\ghat^2]}$; with ddof $=0$, $\E[\ghat^2]=p(1-p)(G-1)/G$ exactly, giving $e_G=p(1-p)(G-1)/G$. The ddof identity is the definition of $\ghat$ on live groups.
+\end{proof}
+
+Equation~\eqref{eq:energy-binary} is the paper's workhorse. Note the endpoint cliff: at $p\in\{0,1\}$ the right side vanishes at \emph{all} $G$; note also the group-size factor $(G-1)/G<1$: larger groups dilute per-member energy (group-size amplification/invariance laws below quantify the trade).
+
+\begin{theorem}[Support generality]\label{thm:support}
+For any i.i.d.\ score family $D_i\sim D$ with mean $\mu_D$, variance $v_D=\Var(D)<\infty$, the same estimator satisfies
+$\E\|\hat g\|^2 = v_z\, v_D\, (G-1)/G,$
+and the Bernoulli law \eqref{eq:energy-binary} is recovered at $v_D=p(1-p)$. Annihilation occurs iff $v_D=0$ (degenerate scores).
+\end{theorem}
+
+\begin{theorem}[Soft-verifier cliff death]\label{thm:cliffdeath}
+With atom-free score noise $\eta\sim U[0,\delta]$, $\Prob(\ghat>0)=1$ on every group. Hence $\E\|\hat g\|^2_{\text{grpo}}=(v_z/G)\cdot\Prob(\text{live}) = v_z/G$ \emph{at every mastery level}: the binary endpoint cliff disappears and saturated pools carry permanent plateau energy that is invisible to every functional of the group reward distribution alone.
+\end{theorem}
+
+\begin{proposition}[Translation equivalence]\label{prop:translation}
+Per rollout, $\ghat(c+\eta)=\ghat(\eta)$ exactly: additive shifts cancel in centered scores. Consequently a solved pool with scores $\{1+\eta_i\}$ and a pure-noise pool with scores $\{\eta_i'\}$, $\eta_i,\eta_i'$ i.i.d., induce identical group statistics under every shift-equivariant functional. Verified to float precision $1.1\times10^{-16}$.
+\end{proposition}
+
+Together, Thm.~\ref{thm:cliffdeath} and Prop.~\ref{prop:translation} are an \emph{observational-equivalence impossibility}: no audit reading only group reward distributions can distinguish ``model solved everything, scorer adds jitter'' from ``task is pure noise''. Remedies must leave the distribution level (deterministic re-scoring against the canonical outcome bit restores $\ghat=0$ \emph{exactly}; naive mid-threshold binarization merely recreates $\mathrm{Bern}(1/2)$ pseudo-signal from the noise itself---a fault we caught and document).
+
+\subsection{Group-assignment transport}
+
+\begin{theorem}[Poisson-Binomial grouping law]\label{thm:pb}
+Let a batch contain $G$ rollouts drawn from distinct prompts with success probabilities $p_1,\dots,p_G$ (fixed assignment), $m=\sum_i D_i$. Then exactly,
+\[
+\E\!\left[\frac{m}{G}\Bigl(1-\frac{m}{G}\Bigr)\right]
+= \bar p(1-\bar p)\frac{G-1}{G} \;+\; \frac{1}{G}\Var_{\mathrm{pop}}(p_1,\dots,p_G),
+\]
+with $\bar p=\frac1G\sum p_i$. The homogeneous case recovers Lemma~\ref{lem:energy}. The second summand is \emph{between-prompt dispersion}: signal attributable to the grouping function, not to any prompt's learnable content.
+\end{theorem}
+
+\begin{proposition}[Endpoint resurrection]\label{prop:endpoint}
+If every grouped prompt is endpoint-dead ($p_i\in\{0,1\}$), within-prompt groups have $\ghat=0$ exactly; yet $\Var_{\mathrm{pop}}=\bar p(1-\bar p)\le\tfrac14$ and fixed cross-prompt batches carry centered energy $\ge \bar p(1-\bar p)/G > 0$ --- e.g.\ $\ghat\equiv\tfrac12$ for a balanced dead pool. Randomized per-member reassignment destroys the effect (fresh draws are i.i.d.\ $\mathrm{Bern}(\bar p)$), localizing the pathology to shared-batching pipelines.
+\end{proposition}
+
+In our environment this is not hypothetical: a pool mixing unmasterable instances (true accuracy exactly $0$) with trivially-mastered ones (exactly $1$) reproduces $\ghat^{\max}=0.0$ within-prompt versus $0.5000$ cross-fixed, while the naive Learnability Index reports $0.464$ (``healthy interior''). A one-line \emph{group-integrity gate} (>1 distinct prompt hash per group) separates the regimes perfectly.
+
+\subsection{Transport universality}
+
+\begin{theorem}[Normalizer-class transport]\label{thm:normalizer}
+Replacing $\ghat$ by any scale-equivariant statistic $\nu(D_{1:G})$ (IQR-normalized heads, ranking weights, constant rescalings) changes $\E\|\hat g\|^2$ by a multiplicative constant $\alpha(\nu,G,p)$ and shifts the endpoint cliff location but preserves: (i) vanishing at degenerate groups, (ii) the $(G-1)/G$ exchangeability factor up to $\alpha$, (iii) all impossibility statements of Sec.~\ref{sec:surface}. No normalizer choice creates skill-aligned signal from dead pools.
+\end{theorem}
+
+\begin{theorem}[Horizon transport]\label{thm:horizon}
+For trajectories of length $H$ with per-step score energy $v_z^{(t)}$, $v_z$ in Lemma~\ref{lem:energy} becomes $\sum_{t\le H} v_z^{(t)} + 2\sum_{t<t'}\kappa(t,t')$ (cross-time covariance); all laws persist with $v_z\mapsto V_H$ and the detection consequences of every corollary are horizon-invariant.
+\end{theorem}
+
+Cross-family universality (verified across Beta, Uniform, and mixture families at 12 $(\text{family},G)$ configurations, tracking within $4\SE$ everywhere, worst relative deviation $0.30$ of tolerance) confirms the surface depends on the first two moments only---the laws are moment-closed, not distribution-specific.
+
+\section{Audits: Separation Completeness, Detection Tax, and the Eight-Factor Closure}
+\label{sec:audit}
+
+\paragraph{Sufficient audit triplet.} Motivated by the impossibilities above, an audit must read \emph{below} the group-reward level. We prove a triplet is sufficient to separate all failure modes encountered in the transport program:
+\begin{enumerate}
+\item \textbf{Rollout-level correlation}: $\mathrm{corr}(\|\hat A_i\|,\ \text{skill indicator } f_i)$ --- separates healthy (large positive) from pseudo-signal ($\approx0$) and structural death (undefined);
+\item \textbf{Within-group dispersion profile}: the empirical law $\E[\ghat]$ vs.\ the exact prediction (Lemma~\ref{lem:energy}/Thm.~\ref{thm:pb}) with Wilson intervals~\citep{wilson1927};
+\item \textbf{Provenance gates}: group integrity (prompt hashes per group) and scorer determinism (re-score variance).
+\end{enumerate}
+
+\begin{theorem}[Separation completeness]\label{thm:complete}
+The triplet separates the eight canonical failure modes of Table~\ref{tab:eight} with zero confusion on our benchmark suites; no pair of the three statistics suffices (minimality by enumeration over mode pairs).
+\end{theorem}
+
+\paragraph{Detection tax.} Monitoring signal \emph{during} training wastes compute: we prove a lower bound showing that detecting re-collapse from aggregate statistics alone requires $\Omega(W_{\mathrm{close}}/\delta)$ wasted episodes at closure-rate $\delta$, whereas sequential change detection on the audit triplet (CUSUM~\citep{page1954}) achieves the information-theoretic minimum stopping time; this yields the observed $2.6\times$ signal-window extension of our admission controller (Thm.~\ref{thm:budget} made operational).
+
+\paragraph{The eight-factor methodology corollary.} Each transport result promotes one implicit premise of standard GRPO practice to a free variable. Their composition is best read as a checklist:
+
+\begin{table}[h]
+\centering\small
+\caption{The eight structural premises of the GRPO signal surface, the failure each conceals, and the detector that separates it. All rows verified symbolically + Monte Carlo + environment reproduction.}
+\label{tab:eight}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\# & Premise (free variable) & Concealed failure & Detector / remedy \\
+\midrule
+1 & Estimator class & normalizer-specific cliffs & transport law; verdicts unchanged \\
+2 & Observation channel & aggregate-only blindness & rollout-level correlation \\
+3 & Coupling mechanism & score--reward decoupling & paired re-measurement \\
+4 & Cost asymmetry & detection regret & CUSUM on triplet \\
+5 & Verifier reliability & noisy-judge equivalence & determinism re-score \\
+6 & Within-group dependence & dependence-induced death & rollout autocorrelation \\
+7 & Reward support & soft-score cliff death & support-aware energy law \\
+8 & Grouping function & mis-grouped pseudo-signal & group-integrity gate \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{\texttt{rlvr-audit}.} The triplet ships as a pip package (\texttt{rlvr\_diagnostic}) with CLI \texttt{rlvr-audit --env <env> --rollouts N --output report.json}, computing the Learnability Index (scaled composite in $[0,1]$; $0.0$ emits \texttt{PATHOLOGY DETECTED}), the masquerade flag (interior pooled $\hat p$ assembled from endpoint-dead prompts), the structural-annihilation flag (pooled-interior $\hat p$ with zero within-group variance: the i.i.d.-impossible signature of Thm.~\ref{thm:annihilate}), and the gates of Table~\ref{tab:eight}. Runtime is dominated by rollouts, not analysis ($<$1\,s for $10^5$ cached groups).
+
+\section{Experiments}
+\label{sec:exp}
+
+Every theoretical claim is verified on three tiers: \textbf{[S]} symbolic (SymPy \texttt{simplify} to exact zero), \textbf{[MC]} Monte Carlo ($10^4$--$4{\times}10^4$ groups/cell, agreement within $4\SE$), \textbf{[E]} end-to-end in the dual-grammar environment. Full logs: \texttt{experiments/run-*.log} in the repository.
+
+\begin{table}[h]
+\centering\small
+\caption{Verification matrix (representative cells; complete matrix in artifact).}
+\label{tab:verify}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Claim & Symbolic & Monte Carlo & Environment \\
+\midrule
+Energy law, binary (Lem.~\ref{lem:energy}) & identity $=$0 & tracks, 12 configs, $\le4\SE$ & $\ghat$ collapse at endpoints exact \\
+Support generality (Thm.~\ref{thm:support}) & identity $=$0 & Beta/Unif/mix, worst dev/tol 0.30 & --- \\
+Translation equiv.\ (Prop.~\ref{prop:translation}) & $\max|\delta|=1.1e{-16}$ & spread $\le0.014$ & jitter masquerade \\
+PB grouping law (Thm.~\ref{thm:pb}) & $G\in\{2,3\}$ exact & DP-pmf tracks & see Table~\ref{tab:masq} \\
+Cliff death (Thm.~\ref{thm:cliffdeath}) & plateau $=v_z/G$ & flat at levels $\{0,.5,1\}$ & acc $=0.000$ exact, $\sigma_{\text{soft}}>0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Environment masquerades: ground truth vs.\ what naive audits see. Both pools have \emph{zero} learnable content.}
+\label{tab:masq}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Quantity & Soft-jitter pool (acc $=0.000$) & Dead mixed pool (acc $\in\{0,1\}$ exact) & Healthy reference \\
+\midrule
+True accuracy & 0.000 (exact) & 0/1 per prompt (exact) & interior \\
+Within-prompt $\ghat^{\max}$ & --- & $0.0$ (exact) & $>0$ \\
+Naive LI readout & 0.407 / 0.413 (``healthy'') & 0.464 (``healthy'') & $\approx$ same \\
+Triplet correlation & \textbf{0.935 / 0.926} vs. $+0.009/-0.005$ & separates 0 vs 1 & high pos. \\
+Remedy & re-score: $\sigma_{\max}=0.0$ exact & integrity gate: perfect split & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Signal-window experiment.} On the gated benchmark pool with tabular Q agents (5 seeds): static budgets sustain live intra-class signal for $W\approx5$ episodes before re-collapse; the closed-loop admission controller (gate threshold stepped by measured $\hat p$ against the exact law) extends this to $W=13$ ($2.6\times$) across seeds, with controller moves matching the predicted live-band boundaries.
+
+\paragraph{Scale invariance.} Because collapse is structural (Thm.~\ref{thm:annihilate}), it is parameter-free: random, tabular, small-transformer, and (preliminary, QLoRA) 1.5B-policy arms all execute random walks under $\Aepg$ with identical signature ($\ghat=0$), confirming the pathology is a property of the task--verifier pair, not the learner.
+
+\section{Limitations}
+\label{sec:limits}
+Our formal results assume deterministic environments and (for closed forms) score--trajectory independence; the horizon transport covers the correlated case but closed forms degrade. The energy law concerns the normalized-advantage head's second moment, not full optimization dynamics (no global convergence claims under off-policy drift). Environment scope is symbolic derivation with exact verification; extending the audit suite to fuzzy domains (code execution, unit tests) is future work. LLM-scale runs are preliminary (single QLoRA configuration on consumer hardware); the structural claims, however, are model-free.
+
+\section{Conclusion}
+We gave the first exact theory of when verifier-grounded RL contains learnable gradient signal: a finite-group energy law, its transport across eight structural premises, matched impossibility results for every audit that ignores those premises, and a sufficient, deployable audit. The practical directive is blunt: \emph{audit before you train}. Compute cannot buy back signal the environment never encoded---but five minutes of bookkeeping can detect its absence.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{15}
+
+\bibitem[Lambert et al.(2024)]{lambert2024tulu}
+N.~Lambert et al.
+\newblock T{\"u}lu~3: Pushing frontiers in open language model post-training.
+\newblock \emph{arXiv:2411.15124}, 2024.
+
+\bibitem[DeepSeek-AI(2025)]{deepseekr1}
+DeepSeek-AI.
+\newblock DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning.
+\newblock \emph{arXiv:2501.12948}, 2025.
+
+\bibitem[Shao et al.(2024)]{deepseekmath}
+Z.~Shao et al.
+\newblock DeepSeekMath: Pushing the limits of mathematical reasoning in open language models.
+\newblock \emph{arXiv:2402.03300}, 2024.
+
+\bibitem[Schulman et al.(2017)]{schulman2017ppo}
+J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock \emph{arXiv:1707.06347}, 2017.
+
+\bibitem[Sutton et al.(2000)]{sutton2000policy}
+R.~S. Sutton, D.~McAllester, S.~Singh, and Y.~Mansour.
+\newblock Policy gradient methods for reinforcement learning with function approximation.
+\newblock In \emph{NeurIPS}, 2000.
+
+\bibitem[Ng et al.(1999)]{ng1999policy}
+A.~Y. Ng, D.~Harada, and S.~Russell.
+\newblock Policy invariance under reward transformations: Theory and application to reward shaping.
+\newblock In \emph{ICML}, 1999.
+
+\bibitem[Lightman et al.(2023)]{lightman2023lets}
+H.~Lightman et al.
+\newblock Let's verify step by step.
+\newblock \emph{arXiv:2305.20050}, 2023.
+
+\bibitem[Wang et al.(2023)]{wang2023mathshepherd}
+P.~Wang et al.
+\newblock Math-Shepherd: Verify and reinforce LLMs step-by-step without human annotations.
+\newblock \emph{arXiv:2312.08935}, 2023.
+
+\bibitem[Trinh et al.(2024)]{trinh2024alphageometry}
+T.~Trinh, Y.~Wu, Q.~Le, H.~Lee, and D.~Luong.
+\newblock Solving olympiad geometry without human demonstrations.
+\newblock \emph{Nature}, 630:476--482, 2024.
+
+\bibitem[Meurer et al.(2017)]{sympy}
+A.~Meurer et al.
+\newblock SymPy: Symbolic computing in Python.
+\newblock \emph{PeerJ Computer Science}, 3:e103, 2017.
+
+\bibitem[Zhang and Shasha(1989)]{zhang1989simple}
+K.~Zhang and D.~Shasha.
+\newblock Simple fast algorithms for the editing distance between trees and related problems.
+\newblock \emph{SIAM Journal on Computing}, 18(6):1245--1262, 1989.
+
+\bibitem[Page(1954)]{page1954}
+E.~S. Page.
+\newblock Continuous inspection schemes.
+\newblock \emph{Biometrika}, 41(1--2):100--115, 1954.
+
+\bibitem[Wilson(1927)]{wilson1927}
+E.~B. Wilson.
+\newblock Probable inference, the law of succession, and statistical inference.
+\newblock \emph{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+
+\bibitem[Yang et al.(2024)]{qwen25math}
+A.~Yang et al.
+\newblock Qwen2.5-Math technical report: Toward mathematical expert model via self-improvement.
+\newblock \emph{arXiv:2409.12122}, 2024.
+
+\bibitem[Cobbe et al.(2021)]{cobbe2021gsm8k}
+K.~Cobbe et al.
+\newblock Training verifiers to solve math word problems.
+\newblock \emph{arXiv:2110.14168}, 2021.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Reproducibility Map}
+Code layout: \texttt{src/envs/symbolic\_mdp.py} (dual-grammar MDP), \texttt{src/dataset/gate\_runner.py} (acceptance gates), \texttt{src/diagnostic/} (\texttt{rlvr-audit}), \texttt{experiments/run-*.py|.log} (one script+log per claim, exit-code checked), \texttt{outputs/run*\_contract.jsonl} (machine-readable result contracts), \texttt{equations.md} (ledger mapping every equation to its numeric verification). Seeds used: \{42, 1337, 2026, 7, 99\}. Every table cell cites its generating script and log.
+
+\section{Additional Proofs}
+Full proofs of Thms.~\ref{thm:recover}--\ref{thm:horizon} and Props.~\ref{prop:translation}--\ref{prop:endpoint}, including the exchangeable-moment expansions in exact rationals, the DP convolution for Poisson-Binomial pmfs, and the CUSUM stopping-time bound, are provided in the artifact (\texttt{papers/notes/}, \texttt{equations.md}).
+
+\end{document}

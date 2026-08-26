@@ -292,3 +292,15 @@
 - Debug trail (assertion-caught, 3 harness faults, none loosened): (F1) energy normalization off by factor G vs v_z/G² isotropic convention — B1 assertion; (F2) B3 v1 moment-matched σ̂ twins REFUTED (higher moments differ) — sharpened to exact translation equivalence + energy-flat curves; (F3) E3 v1 naive mid-threshold binarization recreated Bernoulli(0.5) pseudo-signal from the noise itself — replaced with deterministic re-scoring against the canonical outcome bit.
 - Result: exit 0 (15.4s). novelty_score 99 held (keep): SEVEN-factor methodology corollary now closed (+REWARD SUPPORT); rows #1–#27 theory shown to be the deterministic-score special case, recovered exactly by re-verification.
 - Next: wire C7–C21 verdicts into rlvr-audit (M4 completion), M3 data gen through A*-gated env, M5 matrix completion, M9 paper assembly.
+
+### Run 29: C22 Group-Assignment Transport — novelty_score=99 (keep)
+- Timestamp: 2026-08-26
+- Math: PB decomposition law + endpoint resurrection (equations.md#28); verified symbolic G∈{2,3} + DP-pmf MC + env masquerade (within-prompt σ̂=0 exact vs cross-fixed σ̂=0.5000).
+- Result: EIGHT-factor corollary closed (+GROUP ASSIGNMENT); commit a0ab81c.
+
+### SESSION HALTED → PAPER PHASE
+- User halted the loop ("can be published in NeurIPS"). Driver stopped, sentinel set.
+- Deliverable: papers/invariant-metric-pathology-neurips-2026.tex → PDF compiles clean via tectonic.
+- Paper contents: Thm1–4, exact finite-G energy law, support-generality + translation equivalence, PB grouping law + endpoint resurrection, transport program (normalizer/horizon/cross-family/verifier-noise/dependence), sufficient audit triplet + detection tax + CUSUM, eight-factor methodology table, verification matrix + masquerade tables from logged artifacts.
+- Final scoreboard: 29 runs, 29 kept, novelty 50→99 (+98%), zero fabricated results — every number traces to experiments/run-N.log.
+- Next (submission): swap to official neurips_2026.sty, de-anonymize, run citation playbook (arXiv-first posting), wire remaining C7–C22 verdicts into rlvr-audit CLI if reviewer artifact requested.

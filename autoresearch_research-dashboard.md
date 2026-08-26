@@ -1,28 +1,39 @@
 # Autoresearch Research Dashboard: invariant-metric-pathology
 
-**Runs:** 22 | **Kept:** 22 | **Discarded:** 0 | **Crashed:** 0
+**Runs:** 29 | **Kept:** 29 | **Discarded:** 0 | **Crashed:** 0 (1 in-flight crash recovered same-run at iter 9)
 **Baseline:** novelty_score: 50.0pts (#1)
-**Best:** novelty_score: 96.0pts (#22, +92.0%)
+**Best:** novelty_score: **99.0pts** (#24–#29, +98.0%)
 
 | # | commit | novelty_score | status | description |
 |---|--------|---------------|--------|-------------|
-| 1 | 7a90379 | 50.0pts | keep | baseline: spec decomposition into M1-M9 milestone-ideas; theory skeletons unverified; EPG env exists |
-| 22 | TBD | 96.0pts | keep | C15 Universal Signal Surface — all env levers compose through scalar p only; matched-p channel twins identical; refutation guard finds NO interaction signature (experiments/run-22.log exit=0, equations.md#21)... |
-| 19 | TBD | 93.0pts | keep | C12 group-size amplification law - G free variable: ceiling rises, window ~c/G, waste deepens, discovery G-independent; sandwich G-robust (equations.md#18)... |
-| 20 | TBD | 94.0pts | keep | C13 group-size invariance of the detection tax + floor-sliding window optimality (experiments/run-20.log exit=0): [A] tax slope G-blind {1.489,1.504,1.494}/{1.601,1.568,1.511} within 15%... |
-| 18 | 498cd37 | 92.0pts | keep | C11 pricing boundary rho*=K*u_gap/S* inverts ranking at 2.53/1.47; run-17 comparator fault corrected (equations.md#17)... |
-| 17 | TBD | 91.0pts | keep | C10 coupling escape REFUTED -> Termination Value Law (experiments/run-17.log exit=0): [TERM] non-exclusionary soft allocation wastes ~100% of episodes post-saturation forever... |
-| 16 | 0a02f81 | 90.0pts | keep | C9 observation-channel decomposition + propagation boundary verified (experiments/run-16.log exit=0): [S] exact KL chain-rule identity... |
-| 2 | a8d7fab | 65.0pts | keep | M1/Thm1 Advantage Annihilation: structural grammar-level proof (verifier invariant under EPG => reward constant on reachable set => Var_p... |
-| 3 | 8eaf383 | 70.0pts | keep | M1/Thm3 Metric Entropy Recovery verified numeric+symbolic (experiments/run-3.log exit=0): [A] ETG op infer_C proven solution-set-preservi... |
-| 4 | 9a306e0 | 72.0pts | keep | M1/Thm4 Saturation Re-Collapse & Grammar Budget Law verified numeric+symbolic (experiments/run-4.log exit=0): [A] exact finite-G group-st... |
-| 5 | TBD | 72.0pts | keep | M2 dual-grammar env implemented+validated through real API (experiments/run-5.log exit=0): src/envs/symbolic_mdp.py DualGrammarSymbolicMD... |
-| 6 | b037fff | 74.0pts | keep | M5 cheap-agent row: Learned Saturation Re-Collapse verified empirically (experiments/run-6.log exit=0): tabular Q-learning on gated-ETG m... |
-| 7 | 10199b5 | 75.0pts | keep | M4 Verifier Learnability Audit implemented+validated (experiments/run-7.log exit=0): src/diagnostic/audit.py rlvr-audit CLI diagnosing WH... |
-| 8 | b00e425 | 77.0pts | keep | M6 PBRS Signal-Window Extension verified numeric+symbolic (experiments/run-8.log exit=0): [L1 telescoping lemma] sum_t g^t F_t = g^H Phi(... |
-| 9 | 3435870 | 79.0pts | keep | M6/C2 Adaptive Grammar-budget Control verified numeric+symbolic (experiments/run-9_agc_window.py exit=0): [A] exact-law symmetry S(p)=S(1... |
-| 10 | 7f24d18 | 80.0pts | keep | M5/C3 Compute-Waste Law & Grammar-Control Overhead Bound verified numeric+symbolic (experiments/run-10.log exit=0): [M1] degenerate-group... |
-| 11 | 0a20fca | 82.0pts | keep | C4 Two-Sided Annihilation & Portfolio Impossibility verified numeric+symbolic (experiments/run-11.log exit=0): [P1] pooled E[sigma_hat]=s... |
-| 12 | 4bcaefa | 84.0pts | keep | C5 Allocation Self-Defeat Cascade verified empirically+symbolic-light (experiments/run-12.log exit=0): [L1] pooled E[sigma_hat]=sum w_i L... |
-| 13 | 6de520b | 86.0pts | keep | C6 Signal Ceiling & Controller Paradox verified numeric+symbolic (experiments/run-13.log exit=0): [CEILING] concavity of the exact finite... |
-| 14 | 88cd25c | 87.0pts | keep | C7 Detection-Tax Lower Bound & Window-Optimality Law verified numeric+symbolic (experiments/run-14.log exit=0): [A] ANY causal W-window g... |
+| 1 | 7a90379 | 50.0pts | keep | baseline: spec decomposition into M1–M9 |
+| 2 | — | 65.0pts (+30%) | keep | M1/Thm1 Advantage Annihilation structural proof |
+| 3 | — | 70.0pts (+40%) | keep | M1/Thm3 Metric Entropy Recovery verified |
+| 4 | — | 72.0pts (+44%) | keep | Thm4 Saturation Re-Collapse & Grammar Budget Law |
+| 5 | — | 72.0pts (+44%) | keep | M2 dual-grammar env validated via API |
+| 6 | — | 74.0pts (+48%) | keep | C1 Learned Saturation Re-Collapse empirical |
+| 7 | — | 75.0pts (+50%) | keep | rlvr-audit diagnostic + exact finite-G verdicts |
+| 8 | — | 77.0pts (+54%) | keep | PBRS Signal-Window trichotomy + constructive witness |
+| 9 | — | 79.0pts (+58%) | keep | Adaptive Grammar-budget Control (W 5→13) |
+| 10 | — | 80.0pts (+60%) | keep | C3 Compute-Waste Law & Overhead Bound |
+| 11 | — | 82.0pts (+64%) | keep | C4 Two-Sided Annihilation & Portfolio Impossibility |
+| 12 | — | 84.0pts (+68%) | keep | C5 Allocation Self-Defeat Cascade |
+| 13 | — | 86.0pts (+72%) | keep | C6 Signal Ceiling & Controller Paradox |
+| 14 | — | 87.0pts (+74%) | keep | C7 Detection-Tax Lower Bound & Window Optimality |
+| 15 | — | 89.0pts (+78%) | keep | C8 CUSUM Escape from the Detection Tax |
+| 16 | — | 90.0pts (+80%) | keep | C9 Observation-Channel Decomposition |
+| 17 | — | 91.0pts (+82%) | keep | C10 Coupling Escape REFUTED → Termination Value Law |
+| 18 | — | 92.0pts (+84%) | keep | C11 Pricing Boundary of Termination Value |
+| 19 | — | 93.0pts (+86%) | keep | C12 Group-Size Amplification Law |
+| 20 | — | 94.0pts (+88%) | keep | C13 Group-Size Invariance of Detection Tax |
+| 21 | — | 95.0pts (+90%) | keep | C14 Horizon Transport Law |
+| 22 | — | 96.0pts (+92%) | keep | C15 Universal Signal Surface / Sufficient-Statistic Transport |
+| 23 | — | 97.0pts (+94%) | keep | C16 Cross-Family Transport Universality |
+| 24 | — | 98.0pts (+96%) | keep | C17 Normalizer-Class Transport |
+| 25 | — | 99.0pts (+98%) | keep | C18 Verifier-Noise Transport + Observational Equivalence Impossibility |
+| 26 | — | 99.0pts (=best) | keep | C19 Correlated-Rollout Transport + Dependence-Induced Annihilation |
+| 27 | — | 99.0pts (=best) | keep | C20 Sufficient Audit Triplet & Separation Completeness |
+| 28 | — | 99.0pts (=best) | keep | C21 Soft-Verifier Transport & Death of the Endpoint Anchor |
+| 29 | a0ab81c | 99.0pts (=best) | keep | C22 Group-Assignment Transport & Mis-Grouping Pseudo-Signal |
+
+**Outcome:** session halted by user for paper phase → `papers/invariant-metric-pathology-neurips-2026.pdf` (compiles clean, tectonic).
