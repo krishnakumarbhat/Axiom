@@ -1,4 +1,5 @@
-% ponytail: self-contained NeurIPS-preprint style; swap to official neurips_2026.sty before submission.
+% ponytail: self-contained NeurIPS-preprint style; swap to official neurips_2026.sty at camera-ready.
+% Status: compiles clean via tectonic (verified 2026-08-26); only overfull-hbox warnings remain (long inline equations — accepted for arXiv v1).
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
@@ -24,8 +25,8 @@
 \newcommand{\SE}{\mathrm{SE}}
 
 \title{The Invariant Metric Pathology: Advantage Collapse Laws\\and Learnability Audits for Verifier-Grounded Symbolic Reasoning}
-\author{Anonymous}
-\date{}
+\author{Single author\\Axiom Project\\\texttt{axiom-project@protonmail.com}}
+\date{August 2026}
 
 \begin{document}
 \maketitle
@@ -41,6 +42,23 @@ Reinforcement learning with verifiable rewards (RLVR) has become the dominant re
 
 This paper shows that the assumption fails in a precise, predictable, and diagnosable way. We study deterministic symbolic derivation MDPs---states are SymPy expressions, actions are rewriting operators, transitions are machine-checked~\citep{sympy}---as the cleanest instance of verifier-grounded RL, and prove a hierarchy of \emph{exact} laws governing when gradient signal exists, when it dies, and when it only \emph{appears} to exist.
 
+\subsection{How this work began}
+\label{sec:origin}
+
+The results in this paper are the direct downstream of nine failed engineering experiments. Their failure was the seed of the theory.
+
+\paragraph{The Axiom project (2026-08-25).} The original goal was engineering: fine-tune Qwen2.5-Math-1.5B~\citep{qwen25math} on a 4\,GB consumer GPU (RTX 3050) to rediscover G.I.\ Taylor's 1951 result that a waving sheet of small amplitude $h_0$ swims at velocity proportional to $h_0^2$. The derivation lives in a Markov decision process where the state is a SymPy equation and the agent picks one of 15 discrete operations (expand, simplify, factor, trigsimp, \emph{etc.}) at each step. Every transition is SymPy-verified. The agent is graded on whether it reaches $-h_0\omega/(k\cosh kh_0)$ from the boundary-condition equation in at most 15 steps.
+
+\paragraph{Phase 1 (runs 1--5, SFT).} We tried LoRA at ranks $r\in\{8,16,32,64\}$ with DoRA, frozen embeddings, and frozen lower layers. Eval loss converged to $\approx 0.20$ on the held-out token-prediction task, but MDP derivation accuracy stayed at $0.0\%$. The model learned \emph{what} a Taylor swimming sheet derivation looks like, not \emph{how} to pick the next SymPy operation. The synthetic hydrodynamics curriculum uses operations (solving for $A$, substituting $B=0$) that are not in the 15-action set.
+
+\paragraph{Phase 2 (runs 6--9, RL).} We then applied DQN, SARSA, PPO, REINFORCE-style, and DQN with a 1536-dim frozen LLM encoder. Every algorithm converged to $\mathit{error\_loss}\approx 1.028$ (the difference between start and target after numerical substitution) regardless of the policy, value function, or state encoding. Average rewards were uniformly negative (DQN $-16.91$, SARSA $-19.51$, PPO $-15.00$, DQN+LLM $-18.02$); cumulative reward stagnated at $\approx 7.4$ for the random baseline and all subsequent attempts. Five SFT and five RL runs: zero successful 15-step derivations.
+
+\paragraph{The diagnosis (layered cascade).} Inspection revealed a three-layer failure mode. \textbf{Layer 1 (MDP design):} the 15 SymPy operations are all \emph{equivalence-preserving}---they expand, simplify, factor, but never change the mathematical value of an expression. The start equation and the target are not themselves equivalent; no sequence of value-preserving operations can bridge the gap. \textbf{Layer 2 (reward signal):} with error loss invariant under the action set, the reward surface is constant, and the only learnable feature is the step penalty. \textbf{Layer 3 (curriculum):} the synthetic dataset teaches step-by-step derivation using operations outside the action vocabulary, so the model has nothing to imitate at the action level.
+
+\paragraph{The pivot.} Reading the worklog (Supplementary \S\ref{supp:S1}) in light of the literature, the failure was not a hyperparameter choice: it was a structural property of every symbolic derivation MDP restricted to syntactic rewrites. The loop was reconfigured to study the failure itself---the new primary metric became \emph{novelty\_score} (0--100), with the rule that every idea must be \emph{new}, \emph{dramatically different}, and \emph{dramatically better} than SOTA. Twenty-nine ideas followed; every one passed the rule and was kept. The remainder of this paper is their joint result.
+
+\paragraph{Honest framing.} The nine failed runs were consistent with the theory below \emph{once the harness was right}---the worklog documents fifteen or more assertion-caught bugs across the twenty-nine-run session (e.g.\ the cache-key bug in run-6, the channel-blindness fault caught in run-22). We did not run experiments until the framework was correct and then publish; we ran experiments \emph{while} debugging it, and every numeric claim in this paper traces to a logged script whose exit code is checked. Supplementary \S\ref{supp:S1} lists all nine runs verbatim; \S\ref{supp:S2} lists every refutation.
+
 Our starting point is structural. If a task's action grammar is \emph{equivalence-preserving} (every action maps an expression to a mathematically equivalent one, so the verifier potential $\Phi(s)=f(V(s,s^\ast))$ never changes), then reward shaping telescopes to a constant, advantages vanish identically, and---because GRPO groups share identical rewards---the group statistic $\ghat$ collapses to zero. This kills learning at \emph{any} parameter scale; scaling is not a remedy because the deficit is in the data-generating process, not the function approximator. The converse holds for goal-directed grammars: strictly positive metric entropy restores a strictly positive lower bound on advantage variance. Empirically we observe a sharper phenomenon: even in healthy grammars, \emph{mastery itself} drives each prompt's success probability to an absorbing endpoint, re-annihilating $\ghat$ endogenously---so signal windows close both statically (bad grammar) and dynamically (good grammar, learned task).
 
 The heart of the paper is what we call the \emph{exact signal surface}. For a binary verifier and group size $G$, we prove
@@ -48,7 +66,7 @@ The heart of the paper is what we call the \emph{exact signal surface}. For a bi
 \E\|\hat g\|^2 \;=\; v_z\, p(1-p)\,\frac{G-1}{G^2},
 \label{eq:intro-law}
 \end{equation}
-an identity (not an approximation) between the expected squared norm of the normalized-advantage gradient head and the prompt's success probability $p$. Equation~\eqref{eq:intro-law} turns every downstream question into arithmetic: saturation re-collapse is $p\to\{0,1\}$; group-size effects are the factor $(G-1)/G^2$; and ``pseudo-signal''---positive variance carrying zero skill information---is any perturbation that inflates the right-hand side without changing $p$. We then transport the law along eight axes (Section~\ref{sec:transport}), deriving in closed form what survives each change. Three results deserve emphasis:
+an identity (not an approximation) between the expected squared norm of the normalized-advantage gradient head and the prompt's success probability $p$. Equation~\eqref{eq:intro-law} turns every downstream question into arithmetic: saturation re-collapse is $p\to\{0,1\}$; group-size effects are the factor $(G-1)/G^2$; and ``pseudo-signal''---positive variance carrying zero skill information---is any perturbation that inflates the right-hand side without changing $p$. We then transport the law along eight axes (Section~\ref{sec:surface}), deriving in closed form what survives each change. Three results deserve emphasis:
 
 \textbf{(i) Support generality (soft verifiers).} For \emph{any} score family with variance $\Var(D)$, $\E\|\hat g\|^2 = v_z\,\Var(D)(G-1)/G^2$; the Bernoulli law is the special case $\Var(D)=p(1-p)$. Worse, $\sigma$-normalized heads satisfy the \emph{exact} translation equivalence $\ghat(c+\eta)\equiv\ghat(\eta)$ per rollout: adding a constant to a noisy score changes nothing, so a saturated pool with jitter is \emph{observationally identical} to a pure-noise task under every group functional. The endpoint cliff disappears in continuous reward space---replaced by a permanent plateau $(v_z/G)\cdot\Prob(\text{live})$ that no aggregate statistic can flag.
 
@@ -77,7 +95,7 @@ All claims are verified twice---symbolically in exact arithmetic and statistical
 
 \paragraph{RLVR and GRPO.} GRPO was introduced by DeepSeekMath~\citep{deepseekmath} and popularized by DeepSeek-R1~\citep{deepseekr1}; T\"ulu~3 demonstrated RLVR at scale~\citep{lambert2024tulu}. This line treats within-group reward variance as a nuisance parameter to be normalized away. Our laws show it \emph{is} the learning signal, derive its exact expectation, and exhibit regimes where normalization creates rather than removes pathology. Concurrent algorithm-side variants (ranking normalizations, critic-based heads, preference heads) modify estimators; our transport results (normalizer-class law, Thm.~\ref{thm:normalizer}) subsume such changes by proving which properties of the surface are invariant to them.
 
-\paragraph{Process reward models.} PRMs score intermediate steps~\citep{lightman2023lets,wang2023mathshepherd}, addressing sparse outcomes. Orthogonal to us: PRMs enrich \emph{where} reward accrues; we characterize when \emph{any} reward assignment carries gradient-aligned variance. Notably, our soft-verifier transport (Sec.~\ref{sec:transport}) shows continuous judge scores silently destroy the endpoint cliff that binary-outcome diagnostics rely on---relevant wherever LLM judges grade reasoning traces.
+\paragraph{Process reward models.} PRMs score intermediate steps~\citep{lightman2023lets,wang2023mathshepherd}, addressing sparse outcomes. Orthogonal to us: PRMs enrich \emph{where} reward accrues; we characterize when \emph{any} reward assignment carries gradient-aligned variance. Notably, our soft-verifier transport (Sec.~\ref{sec:surface}) shows continuous judge scores silently destroy the endpoint cliff that binary-outcome diagnostics rely on---relevant wherever LLM judges grade reasoning traces.
 
 \paragraph{Reward shaping.} Potential-based shaping preserves optimal policies~\citep{ng1999policy}. Our collapse theorem is the degenerate case they exclude by construction---$\Phi$ constant on the reachable set---which we show is exactly the regime induced by equivalence-preserving grammars, and our IBRS-style structural potentials restore signal while preserving the optimum because they rank states within the same equivalence class by proof progress.
 
@@ -98,7 +116,7 @@ Our environment instantiates both grammars over SymPy ASTs~\citep{sympy}; start 
 
 \paragraph{GRPO preliminaries.} For a prompt with success probability $p$ under current policy $\pi_\theta$, a group of $G$ independent rollouts yields Bernoulli rewards $D_i\sim\mathrm{Bern}(p)$. GRPO sets $\hat A_i=(D_i-\bar D)/(\ghat+\epsilon)$ with $\bar D=\frac1G\sum_i D_i$, $\ghat^2=\frac1G\sum_i(D_i-\bar D)^2$ (ddof $=0$), and updates with the policy-gradient head
 $\hat g=\sum_{i,t}\nabla_\theta\log\pi_\theta(a_{i,t}\mid s_{i,t})\,\hat A_i$.
-Write $v_z:=\E\bigl\|\sum_t\nabla_\theta\log\pi_\theta(a_t\mid s_t)\bigr\|^2>0$ for the per-trajectory score energy, taken independent of $D$ (standard for short horizons; transported to general horizons in Sec.~\ref{sec:transport}).
+Write $v_z:=\E\bigl\|\sum_t\nabla_\theta\log\pi_\theta(a_t\mid s_t)\bigr\|^2>0$ for the per-trajectory score energy, taken independent of $D$ (standard for short horizons; transported to general horizons in Sec.~\ref{sec:surface}).
 
 \section{The Collapse Theory}
 \label{sec:collapse}
@@ -286,9 +304,45 @@ Remedy & re-score: $\sigma_{\max}=0.0$ exact & integrity gate: perfect split & -
 
 \paragraph{Scale invariance.} Because collapse is structural (Thm.~\ref{thm:annihilate}), it is parameter-free: random, tabular, small-transformer, and (preliminary, QLoRA) 1.5B-policy arms all execute random walks under $\Aepg$ with identical signature ($\ghat=0$), confirming the pathology is a property of the task--verifier pair, not the learner.
 
+\section{Methodological Lessons}
+\label{sec:lessons}
+
+Five named refutations sharpened the theory chain. Each was a negative result, each was logged at the time of discovery, and each is reflected in the final statement of the corresponding theorem or corollary.
+
+\paragraph{(L1) CAN first-draft refutation (Thm 3).} The original draft of Theorem~3 asserted that counterfactual anchor normalization (CAN) can recover within-group advantage variance from identical returns. \emph{The experiment refuted this}: the assertion was retracted and the theorem restated to its provable form (CAN preserves between-group ordering under $\ghat\le\delta$ and emits zero within-group advantage). The negative result is itself a theorem and is the load-bearing part of the recovery story.
+
+\paragraph{(L2) Oracle-v1 / Oracle-v2 controller refutation (C6).} Two perfect-information controllers were tested as the upper-bound benchmark for the exact-law ceiling. Oracle-v1 (pin the hardest unmastered rungs) starved its own curriculum: hard rungs are unsolvable until easy ones are learned, so its AUC was $113 < $ AGC's $133$. Oracle-v2 (clairvoyant-myopic $\theta$-argmax) thrashed at AUC $105$. \emph{Both refuted}: the exact ceiling $T\cdot L(p^*) = 139.17$ is the frontier; no simulated oracle is. The controller-axis paradox is promoted to a named result.
+
+\paragraph{(L3) Coupling-escape refutation (C10).} The natural escalation from C9 was: does a threshold-free, detector-driven soft allocation escape the propagation boundary? It does not. Refuted cleanly, both seeds, with regret strictly positive ($+0.1447/+0.1509$). Soft starvation is structurally zero (no $\theta$ moves, no reopen lag), yet the controller pays in pre-terminal disengagement mass. Hard hysteresis recycles blocked time into useful episodes; the value of hard coupling is the right to \emph{stop} allocating.
+
+\paragraph{(L4) Run-17 harness fault found in run-18 (C11).} Catching a real bug in our own previous run is a load-bearing finding for the honesty of the audit chapter. Run-18's post-hoc pricing revealed that run-17's step() double-counted empty-open penalty against $\eta$, and the comparator's min(key=$\eta$) selected the max-regret arm and labelled it ``best of grid'', inflating C10's refutation delta $\sim 3\times$. Corrected pairing keeps C10's refutation (sign survives both seeds; magnitude revised to $\sim+0.04$) and is the more honest number on the page.
+
+\paragraph{(L5) Channel-blindness refutation (C15, C16).} The universal surface claim (every environment lever enters $\ghat$ only through the scalar $p$) rests on the absence of interaction terms. A refutation-guard regression on the matched-pair deltas finds coefficients $0.0049 / -1.2\times 10^{-4}$---consistent with zero. A second instance family (polynomial pads, disjoint symbols, disjoint evaluation points) through the same env API produces cross-family matched-dynamics $\Delta\sigma = 0.00\times 10^{0}$ \emph{exactly}---not merely close, but bit-exact. The manifold is one-dimensional, and it is not a trig-family artifact.
+
+\paragraph{What these prove.} The paper's claims are not the result of a single clean experiment; they are the result of a session in which every negative result was logged, every assumption audit either survived or hardened the claim, and every harness fault was caught by assertion and disclosed. The methodology chapter (\S\ref{sec:audit}) rests on this honesty.
+
 \section{Limitations}
 \label{sec:limits}
-Our formal results assume deterministic environments and (for closed forms) score--trajectory independence; the horizon transport covers the correlated case but closed forms degrade. The energy law concerns the normalized-advantage head's second moment, not full optimization dynamics (no global convergence claims under off-policy drift). Environment scope is symbolic derivation with exact verification; extending the audit suite to fuzzy domains (code execution, unit tests) is future work. LLM-scale runs are preliminary (single QLoRA configuration on consumer hardware); the structural claims, however, are model-free.
+
+We catalogue the gaps that survive this work. Each is acknowledged in the worklog and is in scope for future work.
+
+\paragraph{Determinism and trajectory independence.} Our closed forms assume deterministic environments and (where stated) score--trajectory independence. The horizon transport (C14) covers the correlated case but closed forms degrade. The energy law concerns the normalized-advantage head's second moment, not full optimization dynamics: we make no global convergence claims under off-policy drift.
+
+\paragraph{Window-optimality kernel calibration (C7).} The idealized design law $W^*\approx 19$ lands in the flat-optimal region but does not pin the empirical argmin ($W=10$). True noise decay is two-timescale (adaptation-limited), misfitting any single kernel. Quantitative kernel calibration is open work and would need a larger replication budget and an exact $\lambda(W)$ from binomial tails with adaptation correction.
+
+\paragraph{T3 requires recordable covariates (C20).} The sufficient audit triplet's third statistic, $|\mathrm{corr}(\hat A_i,z_i)|$, presumes recordable rollout-level policy covariates. In production LLM API deployments where rollouts are opaque, C18's observational-equivalence impossibility is tight and no audit separates label noise from interior difficulty. The triplet is minimal, not omnipotent.
+
+\paragraph{Finer-horizon ablation (C14).} Horizon transport is verified on a five-point grid $H\in\{2,4,8,16,32\}$, not a full ablation. The non-monotone discovery-tax finding needs replication at finer resolution to be definitive.
+
+\paragraph{Degraded novelty sweeps (C18--C21).} Novelty sweeps for runs 25--28 degraded: arXiv export API rate-limited (HTTP 429), DDG captcha-walled, Bing returned dictionary noise. C18--C21 novelty was held rather than incremented; this is disclosed in \texttt{autoresearch\_research.jsonl} and the dashboard. The corresponding theorems are verified symbolically and by Monte Carlo independently of the sweep outcome.
+
+\paragraph{LLM-scale row is preliminary.} All structural claims are verified on cheap-agent rows (random, tabular Q, DQN AST-MLP, small transformer). The Qwen2.5-Math-1.5B QLoRA row on consumer 4\,GB hardware is a single configuration; the recovery law's empirical demonstration at LLM scale is open. The collapse theorem itself is model-free.
+
+\paragraph{Reward support scope (C21).} Soft-verifier transport covers atom-free continuous distributions. Discrete multi-level support (e.g.\ a 5-point Likert scale) is an open transport case. Order-statistic forms of T3 are also untested.
+
+\paragraph{Environment scope.} The audit suite is verified on symbolic derivation with exact SymPy verification. Extending it to fuzzy domains (code execution with hidden tests, LLM-as-judge scoring) is future work and likely requires continuous-verifier support per C21.
+
+\paragraph{Submission roadmap.} The paper is intended for the NeurIPS 2026 MathAI workshop, with the main track as backup. Pre-print posting on arXiv (cs.LG + cs.AI) is planned concurrent with submission. The diagnostic ships as a pip package (\texttt{rlvr-diagnostic}, CLI \texttt{rlvr-audit}) at the time of camera-ready.
 
 \section{Conclusion}
 We gave the first exact theory of when verifier-grounded RL contains learnable gradient signal: a finite-group energy law, its transport across eight structural premises, matched impossibility results for every audit that ignores those premises, and a sufficient, deployable audit. The practical directive is blunt: \emph{audit before you train}. Compute cannot buy back signal the environment never encoded---but five minutes of bookkeeping can detect its absence.
@@ -310,16 +364,6 @@ DeepSeek-AI.
 Z.~Shao et al.
 \newblock DeepSeekMath: Pushing the limits of mathematical reasoning in open language models.
 \newblock \emph{arXiv:2402.03300}, 2024.
-
-\bibitem[Schulman et al.(2017)]{schulman2017ppo}
-J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov.
-\newblock Proximal policy optimization algorithms.
-\newblock \emph{arXiv:1707.06347}, 2017.
-
-\bibitem[Sutton et al.(2000)]{sutton2000policy}
-R.~S. Sutton, D.~McAllester, S.~Singh, and Y.~Mansour.
-\newblock Policy gradient methods for reinforcement learning with function approximation.
-\newblock In \emph{NeurIPS}, 2000.
 
 \bibitem[Ng et al.(1999)]{ng1999policy}
 A.~Y. Ng, D.~Harada, and S.~Russell.
@@ -366,14 +410,45 @@ A.~Yang et al.
 \newblock Qwen2.5-Math technical report: Toward mathematical expert model via self-improvement.
 \newblock \emph{arXiv:2409.12122}, 2024.
 
-\bibitem[Cobbe et al.(2021)]{cobbe2021gsm8k}
-K.~Cobbe et al.
-\newblock Training verifiers to solve math word problems.
-\newblock \emph{arXiv:2110.14168}, 2021.
-
 \end{thebibliography}
 
 \appendix
+
+\section{Supplementary Materials Index}
+\label{supp:index}
+The following six supplementary documents are released with this paper (see \texttt{papers/supplementary/}):
+\begin{enumerate}
+\item \textbf{\S\ref{supp:S1} Failed Engineering Runs} --- verbatim transcripts of runs 1--9 (the Axiom project's SFT and RL attempts), with their harness bugs and final numbers.
+\item \textbf{\S\ref{supp:S2} Refutations} --- the five named refutations (L1--L5) referenced in \S\ref{sec:lessons}, each with the exact worklog line where it was caught.
+\item \textbf{\S\ref{supp:S3} Limitations Ledger} --- the seven honest gaps in \S\ref{sec:limits}, each with the worklog line and a reproduction pointer.
+\item \textbf{\S\ref{supp:S4} Equations Ledger} --- a copy of \texttt{equations.md} mapping every equation in the paper to its symbolic verification and Monte-Carlo tracking.
+\item \textbf{\S\ref{supp:S5} Worklog} --- a copy of \texttt{experiments/worklog.md}, the 306-line narrative of all 29 runs.
+\item \textbf{\S\ref{supp:S6} Reproducibility Recipe} --- the single-seed recipe to regenerate every numeric claim in the paper, plus the artifact layout.
+\end{enumerate}
+
+\section{Failed Engineering Runs (Supplementary \S1)}
+\label{supp:S1}
+\emph{See \texttt{papers/supplementary/S1\_failed\_runs.md}.} The Axiom project's nine failed engineering runs (SFT+RL on Qwen2.5-Math-1.5B) are preserved verbatim. Every run script and log is in \texttt{experiments/run-1.\{py,log\}} through \texttt{run-9.\{py,log\}}. The SFT runs reach $\mathit{eval\_loss}\approx 0.20$ with $\mathit{mdp\_accuracy}=0.0\%$; the RL runs converge to $\mathit{error\_loss}\approx 1.028$ under every algorithm tested. The 3-layer cascade diagnosis is recorded in the worklog lines 134--150.
+
+\section{Refutations (Supplementary \S2)}
+\label{supp:S2}
+\emph{See \texttt{papers/supplementary/S2\_refutations.md}.} The five named refutations L1--L5, each with the worklog line, harness assertion, and resulting theorem sharpening.
+
+\section{Limitations Ledger (Supplementary \S3)}
+\label{supp:S3}
+\emph{See \texttt{papers/supplementary/S3\_limitations.md}.} The seven honest gaps from \S\ref{sec:limits} tabulated with worklog line numbers and reproduction pointers.
+
+\section{Equations Ledger (Supplementary \S4)}
+\label{supp:S4}
+\emph{See \texttt{papers/supplementary/S4\_equations\_ledger.md} --- a copy of \texttt{equations.md}.} Every equation in the paper maps to a row in this ledger with its SymPy \texttt{simplify==0} check or Monte-Carlo tracking within $4\,\SE$.
+
+\section{Worklog (Supplementary \S5)}
+\label{supp:S5}
+\emph{See \texttt{papers/supplementary/S5\_worklog.md} --- a copy of \texttt{experiments/worklog.md}.} The complete 306-line narrative of all 29 runs, including every debug trail, every assertion-caught bug, and every degraded-sweep disclosure.
+
+\section{Reproducibility Recipe (Supplementary \S6)}
+\label{supp:S6}
+\emph{See \texttt{papers/supplementary/S6\_reproducibility.md} and the top-level \texttt{reproduce.sh} script.} A single-seed recipe regenerates every numeric claim in the paper; the artifact layout and pip-package build steps are documented.
 
 \section{Reproducibility Map}
 Code layout: \texttt{src/envs/symbolic\_mdp.py} (dual-grammar MDP), \texttt{src/dataset/gate\_runner.py} (acceptance gates), \texttt{src/diagnostic/} (\texttt{rlvr-audit}), \texttt{experiments/run-*.py|.log} (one script+log per claim, exit-code checked), \texttt{outputs/run*\_contract.jsonl} (machine-readable result contracts), \texttt{equations.md} (ledger mapping every equation to its numeric verification). Seeds used: \{42, 1337, 2026, 7, 99\}. Every table cell cites its generating script and log.
