@@ -33,7 +33,11 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "outputs",
                    "autoresearch.jsonl")
 
 ALGORITHMS = ["random", "dqn", "ppo"]
-ARMS = ["epg", "gated_etg", "over_empowered"]
+# ponytail: env arms are epg/gated/over_empowered; "gated_etg" is the spec's
+# display name for the gated arm, mapped at record-emit time.
+ARMS = ["epg", "gated", "over_empowered"]
+ARM_LABEL = {"epg": "EPG", "gated": "gated_etg",
+             "over_empowered": "over_empowered"}
 SEEDS = [42, 1337, 2026]
 N_GROUPS = 60
 G = 8
@@ -147,7 +151,7 @@ def emit_record(algo: str, arm: str, seed: int, sigma: float,
     return {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "experiment_id": "m5_cheap_agent_matrix",
-        "env_grammar": arm,
+        "env_grammar": ARM_LABEL.get(arm, arm),
         "algorithm": algo,
         "seed": seed,
         "step": 0,
