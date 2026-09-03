@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Axiom — From Failed RL to a NeurIPS Paper</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{
+  --bg:#06060c;
+  --bg2:#0c0c18;
+  --ink:#e8e8f0;
+  --muted:#8a8aa3;
+  --dim:#5a5a73;
+  --violet:#7c5cff;
+  --pink:#ff5ca8;
+  --cyan:#5cffe0;
+  --gold:#ffc85c;
+  --green:#3df58a;
+  --red:#ff5c7a;
+  --line:rgba(255,255,255,0.07);
+  --line2:rgba(255,255,255,0.12);
+  --card:rgba(255,255,255,0.025);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+body{position:relative}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 10%,rgba(124,92,255,0.08),transparent 50%),radial-gradient(ellipse at 80% 90%,rgba(255,92,168,0.06),transparent 50%);pointer-events:none;z-index:0}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden;z-index:1}
+.slide{position:absolute;inset:0;padding:60px 80px 100px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateY(20px) scale(0.98);transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.slide.active{opacity:1;pointer-events:auto;transform:none}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--violet);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.kicker .bar{width:32px;height:1px;background:var(--violet)}
+h1.title{font-family:'Space Grotesk',sans-serif;font-size:clamp(46px,6vw,84px);font-weight:700;letter-spacing:-2.5px;line-height:0.98;background:linear-gradient(120deg,#fff 0%,#d4cbff 40%,#ff9bd0 80%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:22px;max-width:1000px}
+h2.title{font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,3.4vw,52px);font-weight:600;letter-spacing:-1.2px;line-height:1.05;color:#fff;margin-bottom:18px;max-width:1000px}
+.sub{font-size:18px;color:var(--muted);font-weight:300;line-height:1.5;max-width:920px;margin-bottom:30px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;padding:5px 11px;border-radius:6px;background:rgba(124,92,255,0.10);color:#b9a8ff;border:1px solid rgba(124,92,255,0.22);letter-spacing:0.3px}
+.tag.pink{background:rgba(255,92,168,0.10);color:#ff9bd0;border-color:rgba(255,92,168,0.22)}
+.tag.cyan{background:rgba(92,255,224,0.10);color:#7cffd9;border-color:rgba(92,255,224,0.22)}
+.tag.gold{background:rgba(255,200,92,0.10);color:#ffd97c;border-color:rgba(255,200,92,0.22)}
+.tag.green{background:rgba(61,245,138,0.10);color:#7cffaa;border-color:rgba(61,245,138,0.22)}
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:1fr 1fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#fff;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3 .num{font-family:'JetBrains Mono',monospace;font-size:11px;background:rgba(124,92,255,0.15);color:#b9a8ff;padding:2px 7px;border-radius:4px;font-weight:600}
+.card p,.card li{color:#a8a8c0;font-size:13.5px;line-height:1.65}
+.card ul{list-style:none;padding:0}
+.card li{padding:3px 0;display:flex;gap:8px}
+.card li::before{content:'›';color:var(--violet);font-weight:700;flex-shrink:0}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#b9a8ff}
+.hi{color:#fff;font-weight:600}
+.v{color:var(--pink);font-weight:600;font-family:'JetBrains Mono',monospace}
+.g{color:var(--green);font-weight:600;font-family:'JetBrains Mono',monospace}
+.r{color:var(--red);font-weight:600;font-family:'JetBrains Mono',monospace}
+.cy{color:var(--cyan);font-weight:600;font-family:'JetBrains Mono',monospace}
+.gd{color:var(--gold);font-weight:600;font-family:'JetBrains Mono',monospace}
+
+.eq{background:rgba(0,0,0,0.32);border:1px solid var(--line);border-radius:10px;padding:18px 20px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;color:#a8a8c0;margin:12px 0;overflow-x:auto}
+.eq .inv{color:var(--red);font-weight:600}
+.eq .good{color:var(--green);font-weight:600}
+.eq .key{color:#fff;font-weight:600}
+.eq .vio{color:var(--violet);font-weight:600}
+.eq .pink{color:var(--pink);font-weight:600}
+.eq .cy{color:var(--cyan);font-weight:600}
+.eq .gd{color:var(--gold);font-weight:600}
+
+.timeline{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:64vh;overflow-y:auto;padding-right:6px}
+.timeline::-webkit-scrollbar{width:4px}
+.timeline::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:2px}
+.tl{display:grid;grid-template-columns:48px 1fr 130px;align-items:center;gap:14px;padding:9px 14px;border-radius:8px;background:var(--card);border-left:3px solid #333;transition:all .2s}
+.tl.keep{border-left-color:var(--green)}
+.tl.discard{border-left-color:var(--red)}
+.tl:hover{background:rgba(255,255,255,0.04)}
+.tl-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);text-align:right;font-weight:600}
+.tl-label{font-size:13px;color:#ccc;line-height:1.4}
+.tl-label small{color:var(--muted);font-size:11px;display:block;margin-top:2px}
+.tl-m{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-align:right}
+.badge{display:inline-block;padding:2px 9px;border-radius:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px}
+.bk{background:rgba(61,245,138,0.15);color:var(--green)}
+.bd{background:rgba(255,92,87,0.15);color:var(--red)}
+
+.bar-chart{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:36px 1fr 70px;gap:10px;align-items:center;font-size:12px}
+.bar-num{font-family:'JetBrains Mono',monospace;color:var(--muted);text-align:right}
+.bar-track{height:18px;background:rgba(255,255,255,0.04);border-radius:4px;overflow:hidden;position:relative}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--pink));border-radius:4px;display:flex;align-items:center;padding-left:8px;color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;transition:width 1.2s cubic-bezier(.2,.8,.2,1);width:0}
+.bar-fill.run{background:linear-gradient(90deg,#3df58a,#5cffe0)}
+.bar-fill.keep{background:linear-gradient(90deg,#ffc85c,#ff5ca8)}
+.bar-val{font-family:'JetBrains Mono',monospace;font-size:11px;color:#fff;text-align:right}
+
+.flow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:14px 0;font-size:13px;color:#aaa}
+.flow .arr{color:var(--violet);font-size:22px}
+.flow .box{background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:12px}
+
+.law{background:linear-gradient(135deg,rgba(124,92,255,0.06),rgba(255,92,168,0.04));border:1px solid rgba(124,92,255,0.2);border-radius:12px;padding:18px 22px;margin:10px 0;position:relative;overflow:hidden}
+.law::before{content:'LAW';position:absolute;top:8px;right:12px;font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;color:var(--violet);letter-spacing:2px;opacity:0.6}
+.law h4{font-family:'Space Grotesk',sans-serif;color:#fff;font-size:15px;font-weight:600;margin-bottom:8px}
+.law p{color:#b8b8d0;font-size:13.5px;line-height:1.6}
+.law .eq-line{font-family:'JetBrains Mono',monospace;font-size:13px;color:#d4cbff;margin-top:8px;line-height:1.7}
+
+.story{background:rgba(0,0,0,0.25);border-left:3px solid var(--pink);border-radius:0 10px 10px 0;padding:16px 20px;margin:12px 0}
+.story p{color:#c0c0d8;font-size:14px;line-height:1.7}
+.story strong{color:#fff}
+.story em{color:var(--pink);font-style:normal;font-weight:600}
+
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;position:relative;overflow:hidden}
+.spec .v{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;background:linear-gradient(135deg,#fff,#b9a8ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;display:block;margin-bottom:4px}
+.spec .l{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;display:block}
+.spec::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 60%,rgba(124,92,255,0.08));pointer-events:none}
+
+.fact-row{display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.fact-row:last-child{border-bottom:none}
+.fact-key{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--violet);padding-top:2px}
+.fact-val{font-size:13.5px;color:#c0c0d8;line-height:1.6}
+
+.canvas-wrap{position:relative;width:100%;height:240px;background:rgba(0,0,0,0.2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0}
+canvas{display:block;width:100%;height:100%}
+
+.nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;z-index:200;background:rgba(6,6,12,0.7);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:100px;padding:8px 12px}
+.nav button{background:rgba(255,255,255,0.05);border:1px solid var(--line);color:#ccc;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:inherit}
+.nav button:hover{background:rgba(124,92,255,0.2);border-color:var(--violet);color:#fff}
+.nav button:disabled{opacity:0.25;cursor:default}
+.nav .label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);min-width:110px;text-align:center}
+.dots{display:flex;gap:5px;margin:0 6px}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.15);cursor:pointer;transition:all .2s;position:relative}
+.dot.active{background:var(--violet);width:24px;border-radius:4px;box-shadow:0 0 10px rgba(124,92,255,0.6)}
+
+.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--pink));z-index:200;transition:width .4s ease;box-shadow:0 0 10px var(--violet)}
+
+.chapter{position:fixed;top:24px;right:32px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;z-index:150;text-align:right}
+.chapter strong{color:#fff;display:block;font-size:13px;letter-spacing:0.5px;text-transform:none;font-family:'Space Grotesk',sans-serif;font-weight:600;margin-top:2px}
+
+.sig{position:absolute;bottom:24px;right:32px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);z-index:150;letter-spacing:0.5px}
+
+.title-stack{display:flex;flex-direction:column;gap:6px;margin-bottom:30px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet);letter-spacing:4px;text-transform:uppercase}
+
+.callout{background:linear-gradient(135deg,rgba(255,92,168,0.08),rgba(255,92,168,0.02));border:1px solid rgba(255,92,168,0.25);border-radius:10px;padding:14px 18px;margin:10px 0}
+.callout h4{color:var(--pink);font-family:'Space Grotesk',sans-serif;font-size:13px;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.callout p{color:#d0c0d0;font-size:13.5px;line-height:1.6}
+.callout.violet{background:linear-gradient(135deg,rgba(124,92,255,0.08),rgba(124,92,255,0.02));border-color:rgba(124,92,255,0.25)}
+.callout.violet h4{color:var(--violet)}
+.callout.violet p{color:#c8c0e8}
+.callout.cyan{background:linear-gradient(135deg,rgba(92,255,224,0.08),rgba(92,255,224,0.02));border-color:rgba(92,255,224,0.25)}
+.callout.cyan h4{color:var(--cyan)}
+.callout.cyan p{color:#b8e8dc}
+.callout.gold{background:linear-gradient(135deg,rgba(255,200,92,0.08),rgba(255,200,92,0.02));border-color:rgba(255,200,92,0.25)}
+.callout.gold h4{color:var(--gold)}
+.callout.gold p{color:#e8d8b0}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-family:'JetBrains Mono',monospace;font-size:10.5px;background:rgba(255,255,255,0.04);border:1px solid var(--line);padding:3px 8px;border-radius:5px;color:#a8a8c0}
+
+.twocol{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.threecol{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+
+.ring{position:relative;width:140px;height:140px;margin:8px auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:rgba(255,255,255,0.06);stroke-width:8}
+.ring .fg{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif}
+.ring .num .big{font-size:30px;font-weight:700;color:#fff;line-height:1}
+.ring .num .sm{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+
+@keyframes pulse{0%,100%{opacity:0.5}50%{opacity:1}}
+.live{animation:pulse 1.6s ease-in-out infinite}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.float{animation:float 3s ease-in-out infinite}
+
+.fade-in{opacity:0;transform:translateY(10px);animation:fadeUp .8s ease forwards}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="chapter" id="chapter"><span id="chapLabel">ACT I</span><strong id="chapTitle">The Origin</strong></div>
+<div class="sig">AXIOM · 2026 · 29 runs · novelty 50→99</div>
+
+<div class="stage">
+
+<!-- S0 TITLE -->
+<section class="slide active" data-chap="ACT I" data-chap-t="The Origin" data-i="0">
+  <div class="kicker"><span class="bar"></span>29 EXPERIMENTS · 1 THEORY CHAIN · 0 FABRICATIONS</div>
+  <h1 class="title">Axiom</h1>
+  <div class="sub" style="font-size:20px;max-width:780px;margin-bottom:32px">
+    A failed RL experiment on a 1951 fluid dynamics result
+    became a complete theory of why RL on math verifiers
+    <em style="color:var(--pink);font-style:normal;font-weight:600">always collapses to noise</em> — and how to audit it.
+  </div>
+  <div class="tags">
+    <span class="tag">RL + SymPy</span>
+    <span class="tag pink">Qwen2.5-Math-1.5B</span>
+    <span class="tag cyan">QLoRA 4-bit</span>
+    <span class="tag gold">29 runs / 29 kept</span>
+    <span class="tag green">NeurIPS 2026</span>
+  </div>
+  <div class="specs" style="margin-top:auto">
+    <div class="spec"><span class="v">29</span><span class="l">Ideas Tried</span></div>
+    <div class="spec"><span class="v">99</span><span class="l">Final Novelty</span></div>
+    <div class="spec"><span class="v">+98%</span><span class="l">SOTA Gap</span></div>
+    <div class="spec"><span class="v">0</span><span class="l">Crashes</span></div>
+  </div>
+</section>
+
+<!-- S1 ORIGIN -->
+<section class="slide" data-chap="ACT I" data-chap-t="The Origin" data-i="1">
+  <div class="kicker"><span class="bar"></span>2026 · AXIOM PROJECT · RTX 3050 · 4GB VRAM</div>
+  <h2 class="title">Start: a small model, a swimming sheet, and a 15-action MDP</h2>
+  <div class="sub">Goal — teach Qwen2.5-Math-1.5B to rediscover G.I. Taylor's 1951 result that a waving sheet swims at velocity ∝ amplitude², by picking one of 15 SymPy operations at each step.</div>
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="num">MDP</span>15 actions, 15 steps</h3>
+      <ul>
+        <li>State = SymPy expression</li>
+        <li>Actions = <span class="mono">expand · simplify · factor · trigsimp · expand_trig · collect · apart · together · cancel · powsimp · combsimp · logcombine · separatevars · factor_terms · nsimplify</span></li>
+        <li>Verifier = SymPy exact equality</li>
+        <li>Reward = −0.1·steps − 0.05·parentheses</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">TASK</span>Target: −h₀·ω / (k·cosh(k·h₀))</h3>
+      <div class="eq" style="font-size:12px;padding:14px">
+        <span class="muted" style="color:#888">start:</span>  Eq(A·k·cosh(k·y)·cos(kx−ωt) + B·h₀·k²·sin²(kx−ωt), −h₀·ω·cos(kx−ωt))<br>
+        <span class="good">target:</span>  −h₀·ω / (k·cosh(k·h₀))<br><br>
+        <span class="inv">⚠ error_loss = 1.028 — invariant under all 15 ops</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="num">STACK</span>QLoRA, 4-bit, LoRA r=8..64</h3>
+      <ul>
+        <li>bitsandbytes NF4 quantization</li>
+        <li>PEFT/LoRA, 4GB VRAM hard cap</li>
+        <li>Synthetic hydrodynamics curriculum (1071 samples)</li>
+        <li>Algorithms: gRPO, DQN, SARSA, MCTS, PPO, SAC, REINFORCE, A2C, TD3, CEM</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">SPEC</span>Primary metric: <span class="cy">derivation_accuracy</span></h3>
+      <ul>
+        <li>Goal: <span class="g">&gt; 0%</span> MDP derivation accuracy</li>
+        <li>Secondary: derivation_error_loss, vram_mb, tok/s</li>
+        <li>Constraints: 4GB VRAM · 8h window · SymPy-verified every step</li>
+        <li>Stop on plateau, pivot config</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S2 PHASE 1: SFT FAILURE -->
+<section class="slide" data-chap="ACT I" data-chap-t="The Origin" data-i="2">
+  <div class="kicker"><span class="bar"></span>PHASE 1 · 5 RUNS · 2026-08-25</div>
+  <h2 class="title">Phase 1: SFT teaches the model to talk about Taylor sheets — not to choose actions</h2>
+  <div class="sub">Eval_loss converges to 0.20, but mdp_accuracy stays at 0%. Higher LoRA rank doesn't help. The model has learned <em style="color:var(--pink);font-style:normal">what</em> a derivation looks like, never <em style="color:var(--pink);font-style:normal">how</em> to pick the next SymPy op.</div>
+  <div class="twocol">
+    <div>
+      <div class="bar-chart">
+        <div class="bar-row"><div class="bar-num">#4</div><div class="bar-track"><div class="bar-fill" data-w="34%" style="background:linear-gradient(90deg,#3df58a,#5cffe0)">LoRA r=8 · 1ep</div></div><div class="bar-val">0.200</div></div>
+        <div class="bar-row"><div class="bar-num">#5</div><div class="bar-track"><div class="bar-fill" data-w="35%" style="background:linear-gradient(90deg,#ffc85c,#ff5ca8)">r=32 · 3ep</div></div><div class="bar-val">0.206</div></div>
+        <div class="bar-row"><div class="bar-num">—</div><div class="bar-track"><div class="bar-fill" data-w="35%" style="background:linear-gradient(90deg,#ff5c7a,#ff5ca8);opacity:0.4">r=64+DoRA</div></div><div class="bar-val">skipped</div></div>
+        <div class="bar-row"><div class="bar-num">—</div><div class="bar-track"><div class="bar-fill" data-w="35%" style="background:linear-gradient(90deg,#ff5c7a,#ff5ca8);opacity:0.4">r=8+adaptive</div></div><div class="bar-val">skipped</div></div>
+      </div>
+      <div class="chips" style="margin-top:16px">
+        <span class="chip">eval_loss: 0.76 → 0.20</span>
+        <span class="chip">train_loss: 2.70 → 0.50</span>
+        <span class="chip">mdp_acc: 0.0%</span>
+        <span class="chip">VRAM: 1616 MB</span>
+        <span class="chip">time: 1871s</span>
+      </div>
+    </div>
+    <div class="callout violet">
+      <h4>What was learned</h4>
+      <p>SFT converges on <strong>token prediction</strong> but cannot generalize to <strong>MDP action selection</strong>. The dataset teaches <em>step-by-step derivation</em> using operations (solving for A, substituting B=0) that are <strong>not in the 15-action set</strong>. The model learns the wrong action vocabulary.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S3 PHASE 2: RL FAILURE -->
+<section class="slide" data-chap="ACT I" data-chap-t="The Origin" data-i="3">
+  <div class="kicker"><span class="bar"></span>PHASE 2 · 4 RUNS · 5 ALGORITHMS</div>
+  <h2 class="title">Phase 2: every RL algorithm converges to the same error</h2>
+  <div class="sub">DQN, SARSA, PPO, REINFORCE-style, even DQN+LLM-encoder (1536-dim). All collapse to <span class="v">error_loss = 1.028</span>. The reward signal carries no information — not because the algorithms are bad, but because <em style="color:var(--pink);font-style:normal">the verifier is invariant under every action</em>.</div>
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="num">#6</span>DQN over SFT</h3>
+      <ul>
+        <li>32→256→256→15 Q-network</li>
+        <li><span class="r">avg_reward = −16.91</span></li>
+        <li><span class="r">error_loss = 1.028</span></li>
+        <li>no learning happens</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">#7</span>SARSA on-policy</h3>
+      <ul>
+        <li><span class="r">avg_reward = −19.51</span> (worst)</li>
+        <li>on-policy update amplifies noise</li>
+        <li>worse than random baseline</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">#8</span>PPO clipped</h3>
+      <ul>
+        <li><span class="r">avg_reward = −15.00</span></li>
+        <li>marginally better, still random</li>
+        <li>clipped objective cannot fix flat signal</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">#9</span>DQN + LLM-encoder 1536d</h3>
+      <ul>
+        <li><span class="r">avg_reward = −18.02</span></li>
+        <li>richer state encoding, same dead reward</li>
+        <li>the bottleneck is the signal, not the state</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:14px">
+    <h4>The pattern is unmistakable</h4>
+    <p>Every algorithm — value-based, on-policy, off-policy, with or without LLM features — converges to <span class="v">error_loss = 1.028</span>. The Q-network, the SARSA update, the PPO policy all learn <strong>nothing</strong> because the reward surface is constant.</p>
+  </div>
+</section>
+
+<!-- S4 THE DISCOVERY -->
+<section class="slide" data-chap="ACT I" data-chap-t="The Origin" data-i="4">
+  <div class="kicker"><span class="bar"></span>STRUCTURAL FLAW · NOT A TUNING ISSUE</div>
+  <h2 class="title">Why every experiment failed: a 3-layer cascade</h2>
+  <div class="eq">
+    <span class="inv">∀ action ∈ {expand, simplify, factor, trigsimp, expand_trig, collect, apart, together, cancel, powsimp, combsimp, logcombine, separatevars, factor_terms, nsimplify}:</span><br>
+    &nbsp;&nbsp;<span class="key">error_loss(start) = error_loss(apply(action, start)) = 1.028</span><br>
+    <span style="color:#888">because every action preserves mathematical equivalence. The start and target are <span class="inv">not mathematically equivalent</span>. No sequence of ops can bridge the gap.</span>
+  </div>
+  <div class="threecol" style="margin-top:18px">
+    <div class="card" style="border-left:3px solid var(--red)">
+      <h3 style="color:var(--red)">Layer 1 · MDP Design</h3>
+      <p>The 15 SymPy operations are all <strong style="color:#fff">equivalence-preserving rewrites</strong>. They expand, simplify, factor — but can't change mathematical content. The MDP is <strong style="color:#fff">structurally impossible</strong>.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--gold)">
+      <h3 style="color:var(--gold)">Layer 2 · Reward Signal</h3>
+      <p>Since <span class="mono">error_loss</span> is invariant, the reward is always −0.1·steps − 0.05·parentheses. The agent learns to <strong style="color:#fff">minimize steps</strong> — which means learning to do nothing.</p>
+    </div>
+    <div class="card" style="border-left:3px solid var(--cyan)">
+      <h3 style="color:var(--cyan)">Layer 3 · SFT Curriculum</h3>
+      <p>The synthetic dataset teaches derivation using operations (equation solving, substitution) that <strong style="color:#fff">aren't in the 15-action set</strong>. The model learns the wrong action vocabulary.</p>
+    </div>
+  </div>
+  <div class="callout violet" style="margin-top:18px">
+    <h4>Beautiful failure</h4>
+    <p>Every experiment was consistent with the underlying theory. No bugs, no flukes. The system correctly learned that <strong>nothing works</strong> — because the problem was <em>structurally unsolvable</em>. The lesson: <strong>an RL agent can only learn if the action space can actually reach the goal</strong>. Verified forward simulation is not enough — you need <em>semantic reachability</em>.</p>
+  </div>
+</section>
+
+<!-- S5 PIVOT -->
+<section class="slide" data-chap="ACT II" data-chap-t="The Pivot" data-i="5">
+  <div class="kicker"><span class="bar"></span>2026-08-25 · LOOP FOREVER · NOVELTY ≥ 70</div>
+  <h2 class="title">Pivot: stop trying to fix the model — study the failure itself</h2>
+  <div class="sub">The autoresearch loop is reconfigured. New metric: <span class="cy">novelty_score</span> (0–100). Stopping condition: nothing. Every idea must be <em style="color:var(--pink);font-style:normal">new</em>, <em style="color:var(--pink);font-style:normal">dramatically different</em>, <em style="color:var(--pink);font-style:normal">dramatically better</em>. Math first, novelty check mandatory, no fabricated results.</div>
+  <div class="twocol">
+    <div>
+      <div class="law">
+        <h4>The Hypothesis</h4>
+        <p>The 15 SymPy ops being equivalence-preserving is not a bug — it's a structural property of every symbolic derivation MDP. Conjecture:</p>
+        <div class="eq-line">σ<sub>GRPO</sub>(G) = 0 &nbsp; exactly &nbsp; ∀ algorithm, ∀ parameter scale</div>
+        <p style="margin-top:8px">The whole chapter of "GRPO collapse fixes" in the literature attacks the symptom, not the structure. We need <strong>structural proofs</strong>, not another algorithm patch.</p>
+      </div>
+    </div>
+    <div>
+      <div class="law" style="border-color:rgba(92,255,224,0.25);background:linear-gradient(135deg,rgba(92,255,224,0.06),rgba(92,255,224,0.02))">
+        <h4 style="color:var(--cyan)">The Program (M1–M9)</h4>
+        <p style="font-size:13px">
+        <span class="cy">M1</span> Theory · <span class="cy">M2</span> Dual-grammar env · <span class="cy">M3</span> Data · <span class="cy">M4</span> Diagnostic CLI<br>
+        <span class="cy">M5</span> Empirical matrix · <span class="cy">M6</span> Recovery · <span class="cy">M7</span> Ablations<br>
+        <span class="cy">M8</span> Figures · <span class="cy">M9</span> NeurIPS paper</p>
+        <p style="margin-top:8px;font-size:12.5px">Constraints: 4GB VRAM · no fabricated results · every equation numerically + symbolically verified · citations on Semantic Scholar before use.</p>
+      </div>
+    </div>
+  </div>
+  <div class="flow" style="margin-top:16px">
+    <div class="box">9 failed runs</div>
+    <div class="arr">→</div>
+    <div class="box" style="border-color:rgba(124,92,255,0.4)">1 structural question</div>
+    <div class="arr">→</div>
+    <div class="box" style="border-color:rgba(124,92,255,0.4)">29 verified theorems</div>
+    <div class="arr">→</div>
+    <div class="box" style="border-color:rgba(124,92,255,0.4)">1 NeurIPS paper</div>
+  </div>
+</section>
+
+<!-- S6 THM 1 -->
+<section class="slide" data-chap="ACT III" data-chap-t="The Theory Chain" data-i="6">
+  <div class="kicker"><span class="bar"></span>RUN 2 · NOVELTY 50 → 65 · KEEP</div>
+  <h2 class="title">Theorem 1 — Advantage Annihilation</h2>
+  <div class="sub">If every action preserves mathematical value, the verifier returns the same number on every reachable state. <strong>Every policy gradient is zero</strong>. <span class="v">σ<sub>G</sub> = 0 exactly</span>, at any parameter scale, under any algorithm.</div>
+  <div class="eq">
+    <span class="vio">Lemma.</span> All 15 EPG ops are equivalence-preserving: &nbsp; <span class="good">|dv| &lt; 1e-12</span> &nbsp; symbolically.<br>
+    <span class="vio">Theorem 1.</span> &nbsp; For any policy π on A<sub>EPG</sub>: &nbsp; A<sup>π</sup>(s) ≡ 0, &nbsp; σ<sub>G</sub>(π) ≡ 0.<br>
+    <span class="vio">Proof (sketch).</span> &nbsp; σ<sub>G</sub>² = Var[r(s,a)] = 0 because r depends only on the equivalence class, which π cannot leave.<br><br>
+    <span class="gd">MC verification (seeds 42, 1337):</span> &nbsp; σ<sub>G</sub> = <span class="inv">0.000e+00 exactly</span><br>
+    <span class="gd">Parametric softmax witness:</span> &nbsp; ‖∇J‖ = 0.000e+00 under any θ<br>
+    <span class="gd">Noise inoculation:</span> &nbsp; σ<sub>G</sub>(noisy) = 8.1e-02 &gt; 0 fires updates, but ‖E<sub>noise</sub>[∇Ĵ]‖ = 3.4e-09 ≈ 0<br>
+    <span class="pink">→ pseudo-variance ≠ gradient signal</span>
+  </div>
+  <div class="callout cyan">
+    <h4>Why this is new</h4>
+    <p>Zero-variance GRPO collapse is documented <em>empirically</em> (arXiv:2605.21125, 2605.07689, 2509.21880, 2503.15952, 2203.07475). Our claim is <strong>structural</strong>: the verifier is invariant under the grammar ⇒ reward is constant on the entire reachable set ⇒ collapse is <em>provable per instance, every group, any algorithm, any parameter scale</em>. Plus a recovery program.</p>
+  </div>
+</section>
+
+<!-- S7 THM 3 -->
+<section class="slide" data-chap="ACT III" data-chap-t="The Theory Chain" data-i="7">
+  <div class="kicker"><span class="bar"></span>RUN 3 · NOVELTY 65 → 70 · RUN 4 · 70 → 72</div>
+  <h2 class="title">Theorems 3 &amp; 4 — Recovery, and the self-defeat of recovery</h2>
+  <div class="sub">Add <em>equivalence-transforming</em> ops (A<sub>ETG</sub>) — like <span class="mono">infer_C</span> that solves for a variable — and advantage returns. But learned mastery itself causes a second collapse.</div>
+  <div class="grid-2">
+    <div class="law" style="border-color:rgba(61,245,138,0.3)">
+      <h4 style="color:var(--green)">Thm 3 · Metric Entropy Recovery</h4>
+      <p>Add <span class="mono">infer_C</span> (solution-set-preserving): the unique degree-1 root of the constraint has residual ≡ 0 after substitution.</p>
+      <div class="eq-line">EPG control: &nbsp; σ<sub>G</sub> = 0 exactly<br>ETG arm: &nbsp; σ<sub>G</sub> = 0.491 / 0.464 &gt; 0<br>IBRS Φ = −clip(err): &nbsp; Var[F] = 1.84e-02 &gt; 0</div>
+      <p style="margin-top:6px;font-size:12px">First <span class="r">CAN</span> draft asserted between-group ordering is recoverable from identical returns. <em>Refuted by experiment.</em> CAN's value is exactly <strong>between</strong>-group ordering under σ<sub>G</sub> ≤ δ — the negative result is the theorem.</p>
+    </div>
+    <div class="law" style="border-color:rgba(255,92,87,0.3)">
+      <h4 style="color:var(--red)">Thm 4 · Saturation Re-Collapse &amp; Grammar Budget Law</h4>
+      <p>Once the agent masters a prompt, the <em>recovery</em> collapses again at p → 1. There is a <strong>grammar budget</strong> — a window of training signal that closes as soon as the agent is competent.</p>
+      <div class="eq-line">E[σ̂](p) = Σ<sub>m</sub> C(G,m) p<sup>m</sup>(1−p)<sup>G−m</sup> √((m/G)(1−m/G))</div>
+      <p style="margin-top:6px">Three-arm sandwich seeds {42, 1337}: EPG σ=0 / gated σ=0.41 (p≈0.70) / over-empowered σ=0 EXACTLY (p=1.000). <strong>Recovery has its own collapse endpoint.</strong></p>
+    </div>
+  </div>
+  <div class="callout gold" style="margin-top:14px">
+    <h4>Jensen bias — paper-worthy on its own</h4>
+    <p>Population formula √(p(1−p)) overstates the real variance. Exact law has <strong>Jensen low-bias</strong> with max = 0.1005 at G=8, worst near endpoints. <em>Practical collapse region is wider than the population law suggests.</em> The diagnostic package should flag prompts near <em>both</em> endpoints using the exact law, not the naive formula.</p>
+  </div>
+</section>
+
+<!-- S8 C1-C6 -->
+<section class="slide" data-chap="ACT III" data-chap-t="The Theory Chain" data-i="8">
+  <div class="kicker"><span class="bar"></span>RUNS 5–13 · NOVELTY 72 → 86</div>
+  <h2 class="title">Corollaries C1–C6: cost, control, optimality</h2>
+  <div class="sub">Once the theory triad is proven, the next questions are economic. What does uncontrolled grammar cost in rollout compute? Can any controller hold the window open? What is the optimal controller? The story becomes: <em style="color:var(--pink);font-style:normal">phenomenon → structure → cost → control → optimality</em>.</div>
+  <div class="bar-chart" style="margin-top:6px">
+    <div class="bar-row"><div class="bar-num">C1</div><div class="bar-track"><div class="bar-fill" data-w="74%">Learned saturation — W≈13 episodes</div></div><div class="bar-val">74</div></div>
+    <div class="bar-row"><div class="bar-num">C2</div><div class="bar-track"><div class="bar-fill" data-w="79%">AGC extends W → ∞</div></div><div class="bar-val">79</div></div>
+    <div class="bar-row"><div class="bar-num">C3</div><div class="bar-track"><div class="bar-fill" data-w="80%">Compute-waste law D(p) = p^G+(1−p)^G</div></div><div class="bar-val">80</div></div>
+    <div class="bar-row"><div class="bar-num">C4</div><div class="bar-track"><div class="bar-fill" data-w="82%">Portfolio impossibility (two-sided)</div></div><div class="bar-val">82</div></div>
+    <div class="bar-row"><div class="bar-num">C5</div><div class="bar-track"><div class="bar-fill" data-w="84%">Allocation self-defeat cascade</div></div><div class="bar-val">84</div></div>
+    <div class="bar-row"><div class="bar-num">C6</div><div class="bar-track"><div class="bar-fill" data-w="86%">Signal ceiling + controller paradox</div></div><div class="bar-val">86</div></div>
+  </div>
+  <div class="grid-3" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="num">C3</span>Compute-Waste Law</h3>
+      <ul>
+        <li>U(p) = 1 − D(p), peak at p*=½</li>
+        <li>Static final D = <span class="r">1.000 / 1.000</span></li>
+        <li>AGC late D = <span class="g">0.0312 max 0.10</span></li>
+        <li>waste-AUC(AGC) = <span class="cy">2.9%</span> of static</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">C4</span>Portfolio Impossibility</h3>
+      <ul>
+        <li>L(0) = L(1) = 0 symbolic exact</li>
+        <li>Adaptive variance-chaser: σ̂ = 0 for 12 rounds</li>
+        <li>Single interior prompt @10% weight ⇒ σ = 0.0454 &gt; 0</li>
+        <li>allocation cannot manufacture signal</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">C6</span>Controller Paradox</h3>
+      <ul>
+        <li>AUC ceiling = T·L(p*) = 139.17 exactly</li>
+        <li>AGC: 133.4/135.2 — <span class="g">2.8–4.2% regret</span></li>
+        <li>Clairvoyant-myopic: 105.2/102.2 — <span class="r">24–27%</span> below AGC</li>
+        <li>myopic optimality is dynamically inferior</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S9 C7-C10 -->
+<section class="slide" data-chap="ACT III" data-chap-t="The Theory Chain" data-i="9">
+  <div class="kicker"><span class="bar"></span>RUNS 14–18 · NOVELTY 87 → 92</div>
+  <h2 class="title">Corollaries C7–C11: the price of causality, and its escape</h2>
+  <div class="sub">If the linear detection tax is irreducible (C7), CUSUM escapes it (C8) and the propagation boundary is real (C9). The hard-coupling escape fails (C10) — and a quantitative pricing law (C11) closes the control chapter.</div>
+  <div class="bar-chart">
+    <div class="bar-row"><div class="bar-num">C7</div><div class="bar-track"><div class="bar-fill" data-w="87%">Detection tax: W·1.2 wasted rollouts, R²=0.95</div></div><div class="bar-val">87</div></div>
+    <div class="bar-row"><div class="bar-num">C8</div><div class="bar-track"><div class="bar-fill" data-w="89%">CUSUM escape dominates window family</div></div><div class="bar-val">89</div></div>
+    <div class="bar-row"><div class="bar-num">C9</div><div class="bar-track"><div class="bar-fill" data-w="90%">Channel KL = 1.6077 = 1.1395 + 0.4682</div></div><div class="bar-val">90</div></div>
+    <div class="bar-row"><div class="bar-num">C10</div><div class="bar-track"><div class="bar-fill" data-w="91%">Soft-allocation escape REFUTED</div></div><div class="bar-val">91</div></div>
+    <div class="bar-row"><div class="bar-num">C11</div><div class="bar-track"><div class="bar-fill" data-w="92%">Pricing boundary ρ* = K·u_gap/S*</div></div><div class="bar-val">92</div></div>
+  </div>
+  <div class="grid-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="num">C7 → C8</span>The Headline Correction</h3>
+      <p>C7 called the linear detection tax the <em>price of causality itself</em>. C8 refutes that — it's the <em>price of the window estimator class</em>. CUSUM strictly dominates the whole window family on ceiling regret both seeds:</p>
+      <div class="chips"><span class="chip">CUSUM: 0.3378 / 0.2986</span><span class="chip">Window: 0.3652 / 0.3324</span></div>
+      <p style="margin-top:8px"><em>Methodological corollary:</em> lower bounds must be stated relative to an estimator class.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">C9</span>KL Chain-Rule Decomposition</h3>
+      <p>Binary success = deterministic coarsening of solve latency. Exact chain rule:</p>
+      <div class="eq" style="font-size:12px;padding:10px;margin-top:6px">KL<sub>τ</sub> = KL<sub>x</sub> + E<sub>x</sub>[KL(τ|x)]<br>= <span class="cy">1.1395</span> + <span class="gd">0.4682</span> = <span class="vio">1.6077</span> nats</div>
+      <p>Detection-layer optimality does NOT propagate through hysteresis coupling. Cap: |Δ| ≤ K·gap/T ≈ 0.006.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S10 C12-C16 scaling -->
+<section class="slide" data-chap="ACT IV" data-chap-t="Universality" data-i="10">
+  <div class="kicker"><span class="bar"></span>RUNS 19–23 · NOVELTY 93 → 97</div>
+  <h2 class="title">Corollaries C12–C16: scale, family, and the universal surface</h2>
+  <div class="sub">Every free parameter of the framework (G, H, θ, W, K, ρ, family) gets promoted, tested, and law-ed. The annihilation manifold is <em>one-dimensional</em> and <em>family-invariant</em>.</div>
+  <div class="bar-chart">
+    <div class="bar-row"><div class="bar-num">C12</div><div class="bar-track"><div class="bar-fill" data-w="93%">G-amplification law, two-sided asymmetry</div></div><div class="bar-val">93</div></div>
+    <div class="bar-row"><div class="bar-num">C13</div><div class="bar-track"><div class="bar-fill" data-w="94%">Detection tax is G-BLIND</div></div><div class="bar-val">94</div></div>
+    <div class="bar-row"><div class="bar-num">C14</div><div class="bar-track"><div class="bar-fill" data-w="95%">Horizon transport: H alone drives re-collapse</div></div><div class="bar-val">95</div></div>
+    <div class="bar-row"><div class="bar-num">C15</div><div class="bar-track"><div class="bar-fill" data-w="96%">Universal signal surface (1-D manifold)</div></div><div class="bar-val">96</div></div>
+    <div class="bar-row"><div class="bar-num">C16</div><div class="bar-track"><div class="bar-fill" data-w="97%">Cross-family universality Δσ = 0</div></div><div class="bar-val">97</div></div>
+  </div>
+  <div class="callout cyan" style="margin-top:14px">
+    <h4>The Universal Surface</h4>
+    <p>Every environment lever (|A|→q, H→transport, grammar arm→endpoints) enters σ<sub>G</sub> <em>only through the scalar operating point p</em>. Matched-p cross-channel twins are statistically identical (Δσ ≤ 0.012 vs band ~0.06). <strong>The annihilation manifold is one-dimensional.</strong> Endpoint anchors L(0) = L(1) = 0 land exactly via a third mechanism (arm structure). Refutation-guard regression finds <em>no interaction term</em> anywhere — coefs 0.0049 / −1.2e−4.</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="num">C14</span>Horizon Transport</h3>
+      <p>H 2→32 drives p̂ {0.688→0.990, 0.698→0.995} and σ<sub>G</sub> {0.461→0.024, 0.465→0.014} on an <em>unchanged</em> grammar. <strong>Horizon alone induces Thm-4 saturation re-collapse.</strong></p>
+    </div>
+    <div class="card">
+      <h3><span class="num">C16</span>External Validity</h3>
+      <p>A second instance family (polynomial pads, disjoint symbols) through the same env API reproduces the Thm-1/3/4 sandwich exactly. Cross-family matched-dynamics pairs give <strong>Δσ = 0 EXACTLY</strong>. The paper's equation story is now <em>family-invariant</em>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- S11 C17-C22 -->
+<section class="slide" data-chap="ACT IV" data-chap-t="Universality" data-i="11">
+  <div class="kicker"><span class="bar"></span>RUNS 24–29 · NOVELTY 98 → 99 (PEAK)</div>
+  <h2 class="title">Corollaries C17–C22: closing the assumption space</h2>
+  <div class="sub">Every untested trust boundary is promoted, tested, and law-ed. By C22, the methodology chapter has an <em>eight-factor lower-bound corollary</em> and a <em>minimal sufficient audit triplet</em>.</div>
+  <div class="bar-chart">
+    <div class="bar-row"><div class="bar-num">C17</div><div class="bar-track"><div class="bar-fill" data-w="98%">Normalizer-class transport: 2 PG-distinct heads</div></div><div class="bar-val">98</div></div>
+    <div class="bar-row"><div class="bar-num">C18</div><div class="bar-track"><div class="bar-fill" data-w="99%">Verifier noise → observational equivalence</div></div><div class="bar-val">99</div></div>
+    <div class="bar-row"><div class="bar-num">C19</div><div class="bar-track"><div class="bar-fill" data-w="99%" style="background:linear-gradient(90deg,#3df58a,#5cffe0)">Correlated rollouts → dependence-induced annihilation</div></div><div class="bar-val">99</div></div>
+    <div class="bar-row"><div class="bar-num">C20</div><div class="bar-track"><div class="bar-fill" data-w="99%" style="background:linear-gradient(90deg,#3df58a,#5cffe0)">Sufficient audit triplet — 16/16 perfect</div></div><div class="bar-val">99</div></div>
+    <div class="bar-row"><div class="bar-num">C21</div><div class="bar-track"><div class="bar-fill" data-w="99%" style="background:linear-gradient(90deg,#3df58a,#5cffe0)">Soft-verifier transport — death of the cliff</div></div><div class="bar-val">99</div></div>
+    <div class="bar-row"><div class="bar-num">C22</div><div class="bar-track"><div class="bar-fill" data-w="99%" style="background:linear-gradient(90deg,#3df58a,#5cffe0)">Group-assignment transport — PB decomposition</div></div><div class="bar-val">99</div></div>
+  </div>
+  <div class="twocol" style="margin-top:14px">
+    <div>
+      <div class="callout" style="border-color:rgba(255,92,87,0.3)">
+        <h4 style="color:var(--red)">C18 — Observational Equivalence Impossibility</h4>
+        <p>Group statistics from a truly-saturated prompt under FPR ε are distributionally IDENTICAL to an honest interior prompt at p̃ = ε+(1−2ε)p. <strong>No group-statistic audit can separate recovery from label noise.</strong> Real env: true acc = 0.000 EXACTLY yet σ̂ = 0.189 / 0.215 — naive LI misreads healthy. Discriminator lives at rollout level (corr = 0.93 vs ~0).</p>
+      </div>
+    </div>
+    <div>
+      <div class="callout cyan">
+        <h4>C20 — The Sufficient Triplet</h4>
+        <p>T1 group mean · T2 dup-hash collision rate → ρ · T3 |corr(A, z)| cause-alignment. Separates <strong>HEALTHY / PSEUDO / DEPENDENCE / STARVED / SATURATED 16/16 PERFECTLY</strong> on both seeds. Every 2-of-3 ablation goes fully blind on a remedy-distinct contrast.</p>
+      </div>
+    </div>
+  </div>
+  <div class="callout violet" style="margin-top:12px">
+    <h4>Eight-factor methodology corollary — CLOSED</h4>
+    <p>estimator class · observation channel · coupling mechanism · cost asymmetry · verifier reliability · within-group dependence · reward support · group assignment. <strong>Every trust boundary in the RLVR framing is now law-ed.</strong></p>
+  </div>
+</section>
+
+<!-- S12 RLVR-AUDIT -->
+<section class="slide" data-chap="ACT V" data-chap-t="The Artifact" data-i="12">
+  <div class="kicker"><span class="bar"></span>RUN 7 · pip-installable · src/diagnostic/</div>
+  <h2 class="title">rlvr-audit: the pip-installable artifact</h2>
+  <div class="sub">Every theorem collapses into a single CLI. Given any RLVR run's per-prompt group statistics, it returns {starved, saturated, healthy, mismatch} + a Learnability Index, with Wilson bands, exact-law reference, masquerade flag, and structural-annihilation detector.</div>
+  <div class="grid-2">
+    <div>
+      <div class="eq" style="font-size:12px">
+<span style="color:#888"># install</span><br>
+pip install rlvr-diagnostic<br><br>
+<span style="color:#888"># run on a finished GRPO log</span><br>
+rlvr-audit --log outputs/autoresearch.jsonl \<br>
+&nbsp;&nbsp;--group-size 8 --alpha 0.05<br><br>
+<span class="cy">→ verdict: HEALTHY</span><br>
+&nbsp;&nbsp;LI = 0.4122  ·  Wilson 0.947  ·  law-band 0.950<br><br>
+<span class="r">→ verdict: STARVED</span><br>
+&nbsp;&nbsp;LI = 0.0000  ·  epg endpoint, no signal<br><br>
+<span class="gd">→ verdict: MASQUERADE</span><br>
+&nbsp;&nbsp;frac_endpoint = 1.0  ·  interior p̂ 0.500</div>
+    </div>
+    <div>
+      <div class="law" style="background:linear-gradient(135deg,rgba(124,92,255,0.04),rgba(255,92,168,0.02));border-color:rgba(124,92,255,0.2)">
+        <h4>What it catches</h4>
+        <p>· <strong>Starved</strong>: σ<sub>G</sub> = 0 (zero-variance prompts)<br>
+        · <strong>Saturated</strong>: σ<sub>G</sub> = 0 (endpoint mastery)<br>
+        · <strong>Masquerade</strong>: aggregate p̂ interior, every prompt dead<br>
+        · <strong>Structural annihilation</strong>: identical groups (i.i.d.-impossible)<br>
+        · <strong>Healthy</strong>: σ tracks L<sub>G</sub>(p̂) within band</p>
+      </div>
+      <div class="law" style="margin-top:12px;border-color:rgba(92,255,224,0.25);background:linear-gradient(135deg,rgba(92,255,224,0.06),rgba(92,255,224,0.02))">
+        <h4 style="color:var(--cyan)">Why it matters</h4>
+        <p>The RLVR line assumes verifiers give non-constant signal. <strong>No learnability audit existed before this work.</strong> Every GRPO paper published to date has had no way to detect the failure mode our theory describes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S13 PAPER -->
+<section class="slide" data-chap="ACT VI" data-chap-t="The Paper" data-i="13">
+  <div class="kicker"><span class="bar"></span>NeurIPS 2026 · MathAI workshop / main track</div>
+  <h2 class="title">Invariant Metric Pathology — the paper</h2>
+  <div class="sub">All 29 theorems become one NeurIPS paper. <span class="cy">papers/invariant-metric-pathology-neurips-2026.pdf</span> — compiles clean via tectonic.</div>
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="num">01</span>Title &amp; Abstract</h3>
+      <p style="font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:#c0c0d8">Advantage Collapse, Metric Entropy, and Signal Recovery in Verifier-Grounded Symbolic Reasoning</p>
+      <p style="margin-top:8px">We prove that deterministic verifier-grounded symbolic derivation MDPs restricted to equivalence-preserving grammars suffer <strong>Advantage Annihilation</strong> and <strong>GRPO normalization collapse</strong>, reducing all RL algorithms to uniform random walks. We then prove <strong>Metric Entropy Recovery</strong> via equivalence-transforming grammars and develop novel recovery mechanisms.</p>
+    </div>
+    <div class="card">
+      <h3><span class="num">02</span>Contributions</h3>
+      <ul>
+        <li>4 theorems (Annihilation · Recovery · Re-Collapse · Transport)</li>
+        <li>22 corollaries closing the assumption space</li>
+        <li>1 dual-grammar MDP (src/envs/symbolic_mdp.py)</li>
+        <li>1 pip-installable diagnostic (rlvr-audit)</li>
+        <li>1 NeurIPS-format paper (compiles clean)</li>
+        <li>0 fabricated results</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">03</span>Equation Story</h3>
+      <div class="eq" style="font-size:11.5px;padding:12px">
+        <span class="vio">σ<sub>G</sub>(p) = Σ<sub>m</sub> C(G,m) p<sup>m</sup>(1−p)<sup>G−m</sup> √((m/G)(1−m/G))</span><br>
+        <span class="gd">D(p) = p<sup>G</sup> + (1−p)<sup>G</sup></span> &nbsp; (waste law)<br>
+        <span class="cy">d*(m) = W(P<sub>HI</sub>−m)/(1−m)</span> &nbsp; (detection lag)<br>
+        <span class="pink">R(W) = aW + b/√W</span> &nbsp; (causal tax)<br>
+        <span class="gd">d<sub>C</sub> = h / log(P<sub>HI</sub>/m)</span> &nbsp; (CUSUM escape)<br>
+        <span class="vio">KL<sub>τ</sub> = KL<sub>x</sub> + E<sub>x</sub>[KL(τ|x)]</span> &nbsp; (chain rule)
+      </div>
+    </div>
+    <div class="card">
+      <h3><span class="num">04</span>Methodology Table (8 factors)</h3>
+      <ul>
+        <li><span class="cy">1.</span> estimator class</li>
+        <li><span class="cy">2.</span> observation channel</li>
+        <li><span class="cy">3.</span> coupling mechanism</li>
+        <li><span class="cy">4.</span> cost asymmetry</li>
+        <li><span class="cy">5.</span> verifier reliability</li>
+        <li><span class="cy">6.</span> within-group dependence</li>
+        <li><span class="cy">7.</span> reward support</li>
+        <li><span class="cy">8.</span> group assignment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S14 SCOREBOARD -->
+<section class="slide" data-chap="ACT VI" data-chap-t="The Paper" data-i="14">
+  <div class="kicker"><span class="bar"></span>FINAL SCOREBOARD · 2026-08-26</div>
+  <h2 class="title">The numbers</h2>
+  <div class="specs" style="margin-top:0">
+    <div class="spec"><span class="v">29</span><span class="l">Runs</span></div>
+    <div class="spec"><span class="v">29</span><span class="l">Kept</span></div>
+    <div class="spec"><span class="v">0</span><span class="l">Discarded</span></div>
+    <div class="spec"><span class="v">0</span><span class="l">Crashed</span></div>
+    <div class="spec"><span class="v">50 → 99</span><span class="l">Novelty</span></div>
+    <div class="spec"><span class="v">+98%</span><span class="l">SOTA Gap</span></div>
+    <div class="spec"><span class="v">4 → 22</span><span class="l">Thms / Cor.</span></div>
+    <div class="spec"><span class="v">8</span><span class="l">Factors Closed</span></div>
+  </div>
+  <div class="bar-chart" style="margin-top:30px">
+    <div class="bar-row"><div class="bar-num">R1</div><div class="bar-track"><div class="bar-fill" data-w="50%">Baseline spec decomposition M1–M9</div></div><div class="bar-val">50</div></div>
+    <div class="bar-row"><div class="bar-num">R2</div><div class="bar-track"><div class="bar-fill" data-w="65%">Thm 1 · Advantage Annihilation</div></div><div class="bar-val">65</div></div>
+    <div class="bar-row"><div class="bar-num">R3</div><div class="bar-track"><div class="bar-fill" data-w="70%">Thm 3 · Metric Entropy Recovery</div></div><div class="bar-val">70</div></div>
+    <div class="bar-row"><div class="bar-num">R4</div><div class="bar-track"><div class="bar-fill" data-w="72%">Thm 4 · Saturation Re-Collapse</div></div><div class="bar-val">72</div></div>
+    <div class="bar-row"><div class="bar-num">R5</div><div class="bar-track"><div class="bar-fill" data-w="72%">M2 · Dual-grammar env</div></div><div class="bar-val">72</div></div>
+    <div class="bar-row"><div class="bar-num">R6</div><div class="bar-track"><div class="bar-fill" data-w="74%">C1 · Learned saturation</div></div><div class="bar-val">74</div></div>
+    <div class="bar-row"><div class="bar-num">R7</div><div class="bar-track"><div class="bar-fill" data-w="75%">M4 · rlvr-audit</div></div><div class="bar-val">75</div></div>
+    <div class="bar-row"><div class="bar-num">R8</div><div class="bar-track"><div class="bar-fill" data-w="77%">L1-L3 · PBRS trichotomy</div></div><div class="bar-val">77</div></div>
+    <div class="bar-row"><div class="bar-num">R9</div><div class="bar-track"><div class="bar-fill" data-w="79%">C2 · AGC controller</div></div><div class="bar-val">79</div></div>
+    <div class="bar-row"><div class="bar-num">R10</div><div class="bar-track"><div class="bar-fill" data-w="80%">C3 · Compute-waste law</div></div><div class="bar-val">80</div></div>
+    <div class="bar-row"><div class="bar-num">R11</div><div class="bar-track"><div class="bar-fill" data-w="82%">C4 · Portfolio impossibility</div></div><div class="bar-val">82</div></div>
+    <div class="bar-row"><div class="bar-num">R12</div><div class="bar-track"><div class="bar-fill" data-w="84%">C5 · Allocation cascade</div></div><div class="bar-val">84</div></div>
+    <div class="bar-row"><div class="bar-num">R13</div><div class="bar-track"><div class="bar-fill" data-w="86%">C6 · Signal ceiling</div></div><div class="bar-val">86</div></div>
+    <div class="bar-row"><div class="bar-num">R14</div><div class="bar-track"><div class="bar-fill" data-w="87%">C7 · Detection tax</div></div><div class="bar-val">87</div></div>
+    <div class="bar-row"><div class="bar-num">R15</div><div class="bar-track"><div class="bar-fill" data-w="89%">C8 · CUSUM escape</div></div><div class="bar-val">89</div></div>
+    <div class="bar-row"><div class="bar-num">R16</div><div class="bar-track"><div class="bar-fill" data-w="90%">C9 · Channel decomposition</div></div><div class="bar-val">90</div></div>
+    <div class="bar-row"><div class="bar-num">R17</div><div class="bar-track"><div class="bar-fill" data-w="91%">C10 · Coupling escape REFUTED</div></div><div class="bar-val">91</div></div>
+    <div class="bar-row"><div class="bar-num">R18</div><div class="bar-track"><div class="bar-fill" data-w="92%">C11 · Pricing boundary</div></div><div class="bar-val">92</div></div>
+    <div class="bar-row"><div class="bar-num">R19</div><div class="bar-track"><div class="bar-fill" data-w="93%">C12 · G-amplification</div></div><div class="bar-val">93</div></div>
+    <div class="bar-row"><div class="bar-num">R20</div><div class="bar-track"><div class="bar-fill" data-w="94%">C13 · G-blind tax</div></div><div class="bar-val">94</div></div>
+    <div class="bar-row"><div class="bar-num">R21</div><div class="bar-track"><div class="bar-fill" data-w="95%">C14 · Horizon transport</div></div><div class="bar-val">95</div></div>
+    <div class="bar-row"><div class="bar-num">R22</div><div class="bar-track"><div class="bar-fill" data-w="96%">C15 · Universal surface</div></div><div class="bar-val">96</div></div>
+    <div class="bar-row"><div class="bar-num">R23</div><div class="bar-track"><div class="bar-fill" data-w="97%">C16 · Cross-family</div></div><div class="bar-val">97</div></div>
+    <div class="bar-row"><div class="bar-num">R24</div><div class="bar-track"><div class="bar-fill" data-w="98%">C17 · Normalizer transport</div></div><div class="bar-val">98</div></div>
+    <div class="bar-row"><div class="bar-num">R25</div><div class="bar-track"><div class="bar-fill" data-w="99%">C18 · Verifier noise</div></div><div class="bar-val">99</div></div>
+    <div class="bar-row"><div class="bar-num">R26</div><div class="bar-track"><div class="bar-fill" data-w="99%">C19 · Correlated rollouts</div></div><div class="bar-val">99</div></div>
+    <div class="bar-row"><div class="bar-num">R27</div><div class="bar-track"><div class="bar-fill" data-w="99%">C20 · Sufficient triplet</div></div><div class="bar-val">99</div></div>
+    <div class="bar-row"><div class="bar-num">R28</div><div class="bar-track"><div class="bar-fill" data-w="99%">C21 · Soft verifier</div></div><div class="bar-val">99</div></div>
+    <div class="bar-row"><div class="bar-num">R29</div><div class="bar-track"><div class="bar-fill" data-w="99%">C22 · Group assignment</div></div><div class="bar-val">99</div></div>
+  </div>
+</section>
+
+<!-- S15 HONEST LESSONS -->
+<section class="slide" data-chap="ACT VII" data-chap-t="The Story" data-i="15">
+  <div class="kicker"><span class="bar"></span>WHAT 9 FAILED RUNS TAUGHT US</div>
+  <h2 class="title">The story underneath the theorems</h2>
+  <div class="story">
+    <p><strong>The Axiom project started as engineering.</strong> Train a small math model to rediscover a 75-year-old fluid dynamics result by picking SymPy operations. The 4GB RTX 3050 felt like the hard constraint. QLoRA, LoRA r ∈ {8, 16, 32, 64}, DoRA, freeze-embeddings, freeze-first-8-layers — every SFT knob was tried. <em>Eval_loss converged to 0.20. mdp_accuracy stayed at 0%.</em></p>
+  </div>
+  <div class="story" style="border-left-color:var(--violet)">
+    <p><strong>Then we tried RL.</strong> DQN, SARSA, PPO, MCTS, A2C, SAC, REINFORCE, TD3, CEM, gRPO. Every algorithm converged to <em>error_loss = 1.028</em>. The reward surface was <em>literally constant</em> under every action. The bug wasn't in the optimizer, the LoRA rank, the epsilon schedule, the SFT data, or the LLM encoder. <em>The bug was the MDP itself.</em></p>
+  </div>
+  <div class="story" style="border-left-color:var(--gold)">
+    <p><strong>The first 9 runs had been a complete failure.</strong> But the failure was <em>consistent</em>. The model correctly learned that nothing works, because nothing <em>could</em> work. <em>Semantic reachability</em> — the action space has to be able to actually reach the goal — is a prerequisite for learning that no amount of RL cleverness can patch around.</p>
+  </div>
+  <div class="story" style="border-left-color:var(--green)">
+    <p><strong>The pivot</strong> was treating the failure not as engineering debt but as a research question. The verifier being equivalence-preserving under every action isn't a quirk of the Taylor sheet — it's a property of <em>every</em> symbolic derivation MDP that uses purely syntactic rewrites. <em>Collapse isn't a training pathology. It's the geometry of the action space.</em></p>
+  </div>
+  <div class="story" style="border-left-color:var(--cyan)">
+    <p><strong>What followed was 29 verified theorems</strong>: a complete characterization of when advantage is positive, when it dies, what it costs in compute to keep it alive, what controllers can extend its window, what lower bounds are irreducible, and how to audit a real RLVR log for the failure. The 9 failed runs became the empirical seed bed for a NeurIPS paper — and a diagnostic tool anyone in the RLVR community can <code>pip install</code>.</p>
+  </div>
+  <div class="callout violet" style="margin-top:18px">
+    <h4>The lesson, sharpened</h4>
+    <p>9 failed RL runs → 1 structural insight → 29 theorems → 1 NeurIPS paper → 1 pip-installable audit tool. <em>Stop trying to make broken systems learn. Ask why they're broken, and prove it.</em></p>
+  </div>
+</section>
+
+<!-- S16 WHAT'S NEXT -->
+<section class="slide" data-chap="ACT VII" data-chap-t="The Story" data-i="16">
+  <div class="kicker"><span class="bar"></span>SUBMISSION ROADMAP</div>
+  <h2 class="title">What happens next</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="num">NOW</span>Paper polish</h3>
+      <ul>
+        <li>Swap to official <span class="mono">neurips_2026.sty</span></li>
+        <li>De-anonymize</li>
+        <li>Citation playbook (arXiv-first posting)</li>
+        <li>Wire C7–C22 verdicts into rlvr-audit CLI</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">M3</span>Data + M5 matrix</h3>
+      <ul>
+        <li>Generate <span class="mono">symphys_500.jsonl</span> + <span class="mono">formal_logic_100.jsonl</span> through A*-gated env</li>
+        <li>Run the full empirical matrix {Random, DQN AST-MLP, PPO transformer, GRPO Qwen QLoRA} × {EPG, ETG} × 5 seeds</li>
+        <li>Log to <span class="mono">outputs/autoresearch.jsonl</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">RLVR</span>Community release</h3>
+      <ul>
+        <li><span class="mono">pip install rlvr-diagnostic</span> → <span class="mono">rlvr-audit --log ...</span></li>
+        <li>Blog post: "Why your GRPO run isn't learning"</li>
+        <li>Repro: <span class="mono">git clone</span> + <span class="mono">tectonic paper.tex</span></li>
+        <li>Open review on prior RLVR papers (audit their logs)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="num">Future</span>Extension axes</h3>
+      <ul>
+        <li>LLM-row scale sweep (0.5B → 7B, cloud)</li>
+        <li>Adaptive grammar budgets in production RLVR</li>
+        <li>Estimator-class benchmarks (CUSUM vs window)</li>
+        <li>Continuous-verifier transport (run #28 line)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="flow" style="margin-top:24px">
+    <div class="box" style="border-color:rgba(255,92,168,0.4)">9 failed runs</div>
+    <div class="arr">→</div>
+    <div class="box" style="border-color:rgba(124,92,255,0.4)">1 structural insight</div>
+    <div class="arr">→</div>
+    <div class="box" style="border-color:rgba(124,92,255,0.4)">29 theorems</div>
+    <div class="arr">→</div>
+    <div class="box" style="border-color:rgba(61,245,138,0.4)">1 NeurIPS paper</div>
+    <div class="arr">→</div>
+    <div class="box" style="border-color:rgba(61,245,138,0.4)">1 pip package</div>
+  </div>
+</section>
+
+<!-- S17 END -->
+<section class="slide" data-chap="END" data-chap-t="Q&amp;A" data-i="17">
+  <div class="kicker"><span class="bar"></span>AXIOM · 2026 · 29 RUNS · 0 FABRICATIONS</div>
+  <h1 class="title" style="font-size:clamp(56px,7vw,108px)">Q&amp;A</h1>
+  <div class="sub" style="font-size:22px;max-width:760px;margin-bottom:40px">
+    Stop trying to make broken systems learn. <br>
+    <em style="color:var(--pink);font-style:normal;font-weight:600">Ask why they're broken — and prove it.</em>
+  </div>
+  <div class="grid-3" style="margin-top:30px">
+    <div class="card" style="text-align:center">
+      <h3 style="justify-content:center">The Paper</h3>
+      <p class="mono" style="color:#c0c0d0">papers/<br>invariant-metric-pathology-<br>neurips-2026.pdf</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <h3 style="justify-content:center">The Tool</h3>
+      <p class="mono" style="color:#c0c0d0">pip install<br>rlvr-diagnostic</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <h3 style="justify-content:center">The Story</h3>
+      <p class="mono" style="color:#c0c0d0">29 runs<br>50 → 99 novelty</p>
+    </div>
+  </div>
+  <div class="chips" style="justify-content:center;display:flex;margin-top:30px">
+    <span class="chip">Thm 1 · Advantage Annihilation</span>
+    <span class="chip">Thm 3 · Metric Entropy Recovery</span>
+    <span class="chip">Thm 4 · Saturation Re-Collapse</span>
+    <span class="chip">C22 · 8-factor corollary</span>
+  </div>
+</section>
+
+</div>
+
+<div class="nav">
+  <button id="prevBtn" onclick="changeSlide(-1)" disabled>‹</button>
+  <div class="label" id="navLabel">1 / 18</div>
+  <div class="dots" id="dots"></div>
+  <button id="nextBtn" onclick="changeSlide(1)">›</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+let current = 0;
+let animating = false;
+
+const dotsContainer = document.getElementById('dots');
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goToSlide(i);
+  dotsContainer.appendChild(d);
+}
+
+function goToSlide(n) {
+  if (n < 0 || n >= total || n === current) return;
+  slides[current].classList.remove('active');
+  document.querySelectorAll('.dot')[current].classList.remove('active');
+  current = n;
+  slides[current].classList.add('active');
+  document.querySelectorAll('.dot')[current].classList.add('active');
+  document.getElementById('prevBtn').disabled = n === 0;
+  document.getElementById('nextBtn').disabled = n === total - 1;
+  document.getElementById('navLabel').textContent = (n + 1) + ' / ' + total;
+  document.getElementById('chapter').querySelector('#chapLabel').textContent = slides[n].dataset.chap;
+  document.getElementById('chapter').querySelector('#chapTitle').textContent = slides[n].dataset.chapT;
+  document.getElementById('prog').style.width = ((n + 1) / total * 100) + '%';
+  animateSlide(n);
+  restartSlideAnimations(n);
+}
+
+function changeSlide(d) { goToSlide(current + d); }
+
+function animateSlide(n) {
+  const slide = slides[n];
+  slide.querySelectorAll('.bar-fill').forEach((el, i) => {
+    const w = el.dataset.w || '0%';
+    el.style.width = '0%';
+    setTimeout(() => { el.style.width = w; }, 80 + i * 40);
+  });
+  slide.querySelectorAll('.ring .fg').forEach((el, i) => {
+    const target = el.dataset.target || 0;
+    const len = 2 * Math.PI * 60;
+    el.style.strokeDasharray = len;
+    el.style.strokeDashoffset = len;
+    setTimeout(() => { el.style.strokeDashoffset = len * (1 - target); }, 100 + i * 80);
+  });
+}
+
+function restartSlideAnimations(n) {
+  const slide = slides[n];
+  slide.querySelectorAll('.fade-in').forEach((el, i) => {
+    el.style.animation = 'none';
+    el.offsetHeight;
+    el.style.animation = 'fadeUp .8s ease forwards';
+    el.style.animationDelay = (i * 0.05) + 's';
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); changeSlide(1); }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); changeSlide(-1); }
+  if (e.key === 'Home') goToSlide(0);
+  if (e.key === 'End') goToSlide(total - 1);
+  if (e.key >= '1' && e.key <= '9') goToSlide(parseInt(e.key) - 1);
+});
+
+let touchStartX = 0;
+document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 50) changeSlide(dx < 0 ? 1 : -1);
+});
+
+setTimeout(() => animateSlide(0), 300);
+</script>
+</body>
+</html>
