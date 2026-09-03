@@ -1,0 +1,38 @@
+=== run-31 / C24: Aggregator-Fingerprint Detection & Audit-Quartet Extension ===
+H=8 G=8 SEEDS=(42, 1337) N_MC=50000
+
+[1/4] symbolic signature checks ...
+[M1] terminal vs identity: (r, T4c) joint identical; T4d separates (E: 1 vs 1/H, Var: 0 vs (H-1)/H^2)
+[M2] mean_pool: P(non-binary r) = -p**8 - (1 - p)**8 + 1 > 0; or_agg: r always binary -- T4e separates
+[M3] T1/T4c separator at T1=1/2: diff=0.0205 > 0; at T1=1/4: diff=0.0041 > 0 -- line/curve disjoint
+[S4] decision rule: (i) non-binary -> mean_pool; (ii) T4c=T1/H -> {terminal, identity}; (iii) T4c=1-(1-T1)^(1/H) -> or_agg; (iv) T4d=0 -> terminal, T4d~Bern(1/H) -> identity_uniform
+
+[2/4] MC signature grid (4 aggs x 9 p-points x 2 seeds) ...
+[E1] s42           terminal worst|obs-pred|/band T1=0.08 T4c=0.01 T4d=0.00 T4e=0.00
+[E1] s42   identity_uniform worst|obs-pred|/band T1=0.09 T4c=0.01 T4d=0.08 T4e=0.00
+[E1] s42             or_agg worst|obs-pred|/band T1=0.04 T4c=0.05 T4d=0.10 T4e=0.00
+[E1] s42          mean_pool worst|obs-pred|/band T1=0.03 T4c=0.03 T4d=0.12 T4e=0.05
+[E1] s1337           terminal worst|obs-pred|/band T1=0.17 T4c=0.02 T4d=0.00 T4e=0.00
+[E1] s1337   identity_uniform worst|obs-pred|/band T1=0.07 T4c=0.01 T4d=0.08 T4e=0.00
+[E1] s1337             or_agg worst|obs-pred|/band T1=0.19 T4c=0.05 T4d=0.14 T4e=0.00
+[E1] s1337          mean_pool worst|obs-pred|/band T1=0.07 T4c=0.07 T4d=0.14 T4e=0.08
+
+[3/4] env masquerade (same rollouts, 4 aggregators) ...
+  s42           terminal T1=0.3750 sigma=0.4370 T4c=0.0469 T4d=1.0000 T4e=0.0000
+  s42   identity_uniform T1=0.3750 sigma=0.4753 T4c=0.0469 T4d=0.1562 T4e=0.0000
+  s42             or_agg T1=1.0000 sigma=0.0000 T4c=0.4961 T4d=0.6250 T4e=0.0000
+  s42          mean_pool T1=0.4961 sigma=0.1744 T4c=0.4961 T4d=0.6250 T4e=1.0000
+  s1337           terminal T1=0.3750 sigma=0.4753 T4c=0.0469 T4d=1.0000 T4e=0.0000
+  s1337   identity_uniform T1=0.5312 sigma=0.4713 T4c=0.0664 T4d=0.2188 T4e=0.0000
+  s1337             or_agg T1=1.0000 sigma=0.0000 T4c=0.4727 T4d=0.6250 T4e=0.0000
+  s1337          mean_pool T1=0.4727 sigma=0.1698 T4c=0.4727 T4d=0.6250 T4e=1.0000
+
+[4/4] novelty sweep ...
+  hit 'all:"process reward model" AND all:"audit"': 6 entries
+  hit 'all:"credit assignment" AND all:"GRPO" AND all:"detection"': 4 entries
+  hit 'all:"PRM" AND all:"masquerade" AND all:"variance"': 0 entries
+  hit 'all:"aggregator" AND all:"advantage" AND all:"detection"': 10 entries
+  hit 'all:"per-step reward" AND all:"audit" AND all:"advantage"': 0 entries
+  degraded=False
+
+contract records: 82 -> /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run31_contract.jsonl
