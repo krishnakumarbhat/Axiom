@@ -1,0 +1,72 @@
+\section{Theory chain I: phenomenon to control (runs 1--14)}
+\label{sec:theory1}
+\begin{theorem}[Advantage Annihilation, run 2]
+If the verifier is invariant under the grammar reachable set, rewards are
+constant on it, so $\mathrm{Var}_\pi[A] = 0$, $\hat\sigma_G = 0$ exactly,
+and $\nabla J = 0$ identically --- invariant to parameterization.
+\end{theorem}
+\noindent Gaussian reward-noise inoculation shows pseudo-variance with zero
+true signal: variance $\ne$ learnability from the first verified run.
+
+\begin{theorem}[Metric Entropy Recovery, run 3]
+The ETG operator \texttt{infer\_C} is solution-set-preserving (unique
+degree-1 root, constraint residue $0$ symbolically). The EPG arm gives
+$\sigma_G = 0$ exactly both seeds; the ETG arm restores
+$\sigma_G = 0.49/0.46$ at $59\%/69\%$ success: recovery is a grammar
+property, demonstrated, not assumed.
+\end{theorem}
+
+\begin{theorem}[Saturation Re-Collapse, run 4]
+The exact finite-$G$ law
+\begin{equation}
+\mathbb{E}[\hat\sigma_G](p) =
+\sum_m \tbinom{G}{m}p^m(1-p)^{G-m}\sqrt{\tfrac{m}{G}(1-\tfrac{m}{G})}
+\end{equation}
+tracks Monte Carlo to $4.25{\times}10^{-3}$; the Jensen cap
+$\mathbb{E}[\hat\sigma_G] \le \sqrt{p(1-p)(G-1)/G}$ proves the population
+approximation overstates signal by up to $0.1005$ at $G{=}8$ --- the
+practical collapse region is wider than $\sqrt{p(1-p)}$ suggests.
+\end{theorem}
+
+\paragraph{Runs 5--7 (M2/C1/M4).} The dual-grammar MDP
+(\texttt{src/envs/symbolic\_mdp.py}: 6 EPG ops + budget-gated
+\texttt{infer\_C}) validates the three-arm sandwich through the real API.
+Tabular Q-learning masters the gated arm by episodes $13$--$34$ while
+$\sigma_G$ humps ($0.10$--$0.15$) then collapses to exactly $0$:
+re-collapse is \emph{endogenous} to learning. Run 7 ships the first
+\texttt{rlvr-audit}: exact-law verdicts, Wilson bands, masquerade and
+structural-annihilation flags.
+
+\paragraph{Runs 8--9 (L1--L3/C2).} PBRS shaping decomposes by telescoping
+($6.9{\times}10^{-17}$): class-constant potentials are powerless regardless
+of values (L2), confluence kills variance among successes (L3), and a
+\texttt{rewrite\_cosh} witness breaks confluence constructively. The AGC
+ladder controller ratchets $\theta: 0.10{\to}1.00$, pinning $\hat p$
+interior through mastery.
+
+\paragraph{Runs 10--11 (C3/C4).} Degenerate-group fraction
+$D(p) = p^G+(1-p)^G$ is exact with unique interior optimum $p^\star=1/2$,
+$U(1/2) = 1-2^{1-G}$; dynamic-sampling overhead diverges at saturation while
+AGC bounds waste at $2.9\%$ AUC. Pooled
+$\mathbb{E}[\hat\sigma] = \sum w_i L(p_i)$ is linear on the simplex, so
+endpoint-dead pools give exactly $0$ under every composition --- and a
+$10\%$ weight on one interior prompt restores signal: diversity does not
+rescue, structure does. Discovery obeys
+$p_{\mathrm{succ}}(q,H) = 1-(1-q)^H$.
+
+\paragraph{Run 12 (C5).} Myopic-optimal allocation is a point mass on
+$\arg\max L(p_i)$ --- and under endogenous mastery \emph{every} allocator
+(greedy, uniform, $L$-proportional) cascades to pool-wide annihilation,
+with greedy dying first (lowest signal-AUC $0.40/0.37$ vs.\ uniform
+$0.73/0.53$). Per-prompt grammar gates rescue even greedy past round 315.
+Information without patience loses to feedback with hysteresis: the
+paradox that recurs at C6.
+
+\paragraph{Runs 13--14 (C6/C7).} Concavity makes
+$\mathrm{AUC} \le T{\cdot}L(p^\star) = 139.17$ an exact oracle-free
+benchmark. The clairvoyant-myopic controller scores $105/102$ vs.\ heuristic
+AGC $133/135$: perfect information with no patience is Pareto-dominated by
+causal hysteresis. Any causal $W$-window controller then pays the
+irreducible linear tax $d^\star(m,W) = W(P_{HI}-m)/(1-m)$ with
+$R^2 = 0.95$ waste slope, while estimation noise decays fast --- hence a
+structural interior optimum in $W$ ($W{=}10$ both seeds).

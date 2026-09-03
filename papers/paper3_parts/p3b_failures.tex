@@ -1,0 +1,45 @@
+\section{The nine failed engineering runs}
+\label{sec:failures}
+Goal: teach Qwen2.5-Math-1.5B (4-bit NF4, QLoRA) to rediscover Taylor's 1951
+swimming-sheet velocity. MDP: state = SymPy equation, 15 discrete ops,
+$\le 15$ steps; target $-h_0\omega/(k\cosh kh_0)$; SymPy exact-equality
+verifier; RTX 3050 4\,GB.
+
+\subsection{SFT phase (runs 1--5)}
+\begin{center}\footnotesize
+\begin{tabular}{lllr}
+\toprule
+Run & Description & Outcome & Status \\
+\midrule
+R1 & Random baseline & accuracy $0\%$, reward $7.40$ & keep \\
+R2 & DQN, 15 episodes, high $\varepsilon$ & reward $7.40$ ($\equiv$ random) & discard \\
+R3 & DQN, 30 episodes, 32-d features & reward $-16.28$, error $1.028$ & discard \\
+R4 & SFT LoRA $r{=}8$, 1 epoch & eval loss $0.20$, accuracy $0\%$ & keep \\
+R5 & SFT LoRA $r{=}32$, 3 epochs & eval loss $0.206$ (plateau) & discard \\
+\bottomrule
+\end{tabular}
+\end{center}
+Run~4 on 1071 synthetic samples: training loss $2.70{\to}0.50$, eval loss
+$0.76{\to}0.20$, VRAM $1616\,$MB, $1871\,$s --- and $0.0\%$ action accuracy.
+SFT learns what a derivation \emph{looks like}, not how to pick the next op;
+worse, the synthetic data teaches steps (solving for $A$, $B{=}0$) outside
+the 15-action vocabulary.
+
+\subsection{RL phase (runs 6--9)}
+DQN/SARSA/PPO over SFT and DQN over a frozen 1536-d LLM encoder all converge
+to \texttt{error\_loss} $= 1.028$ exactly: the reward surface is constant
+under every action, so every algorithm learns nothing and minimizes steps.
+
+\subsection{The 3-layer cascade and the pivot}
+(1)~MDP design: the 15 ops are equivalence-preserving; start and target are
+not equivalent, so no value-preserving sequence bridges them. (2)~Reward:
+with error invariant, only the step penalty is learnable --- the agent learns
+to do nothing. (3)~Curriculum: the dataset teaches out-of-vocabulary ops.
+Worklog line~56 records the pivot: \emph{``Stop trying to make broken systems
+learn. Ask why they're broken, and prove it.''} The loop was reconfigured
+with primary metric \texttt{novelty\_score} (0--100). The most consequential
+harness fault of the whole project dates to this phase: the run-6
+\texttt{\_constraint\_sols} cache keyed on nothing while instances differ
+(the $\sin^2{+}\cos^2{-}1$ pad is not auto-simplified), returning wrong roots
+--- caught via a bimodal accuracy-by-instance pattern, the audit chapter's
+founding discipline: instrument everything, trust nothing.

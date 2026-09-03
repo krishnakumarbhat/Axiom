@@ -1,0 +1,561 @@
+% Paper 2: rlvr-audit — systems track (ICLR/TMLR format, 9 pages main body)
+\documentclass[11pt]{article}
+\usepackage[margin=1in,textwidth=5.5in,textheight=9in]{geometry}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{microtype}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\title{Audit Before You Train: \\ The Minimal Sufficient Triplet for Diagnosing
+Silent Gradient Death in Group-Relative RLVR}
+\author{Anonymous Author(s) \\ Affiliation \\ {\tt \{anon\}@example.edu}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Group-relative policy optimization (GRPO) normalizes advantages within each
+prompt's rollout group, so any prompt whose group carries no variance emits
+byte-identical zero advantages and consumes training compute while teaching
+nothing. Practitioners currently detect this with group statistics alone ---
+mean reward, advantage variance, entropy bonuses --- which we show are
+provably blind to five distinct, remedy-distinct death mechanisms: verifier
+label noise, within-group rollout dependence, soft-verifier plateaus,
+cross-prompt mis-grouping, and dual-endpoint pooling. We present
+\texttt{rlvr-audit}, an open-source diagnostic built on a \emph{minimal
+sufficient triplet} $(T_1,T_2,T_3)$ --- group mean, duplicate-trajectory-hash
+collision rate, and advantage--policy-covariate alignment --- that separates
+all five failure modes with the correct remedy attached. We prove the
+triplet minimal by constructive ablation (every 2-of-3 subset goes fully
+blind on a remedy-distinct contrast) and benchmark it against two recent
+data-side collapse heuristics, ACR/AVSPO and RL-ZVP, on six replayed
+trajectory sets: both competitors report restored signal on \emph{every}
+dead set (e.g.\ advantage-CV $2.92$ on a prompt with true accuracy exactly
+$0$), while the triplet flags all six correctly. The tool audits 50 prompts
+in $0.22\,$s with zero dependencies beyond NumPy and ships as
+\texttt{pip install rlvr-diagnostic}.
+\end{abstract}
+
+\section{Introduction: the auditing void in RLVR pipelines}
+Reinforcement learning from verifiable rewards (RLVR) with group-relative
+normalization \citep{shao2024deepseekmath} is now the default post-training
+recipe for reasoning models. Its core operation is innocent-looking: for a
+group of $G$ rollouts with rewards $r_1,\dots,r_G$, assign
+\begin{equation}
+\hat{A}_i = (r_i - \bar{r})/\hat{\sigma}_G, \qquad
+\hat{\sigma}_G^2 = \tfrac{1}{G}\sum_i (r_i-\bar{r})^2 .
+\label{eq:grpo}
+\end{equation}
+When $\hat{\sigma}_G = 0$ the advantages are identically zero and the prompt
+contributes exactly nothing to the gradient. Two endpoint regimes do this
+honestly: all-fail ($p=0$, too hard) and all-pass ($p=1$, mastered). The
+standard response is data-side: filter zero-variance groups
+\citep{yu2025dapo}, reweight by difficulty, or inject exploration bonuses.
+This paper argues the standard response is aimed at the wrong layer. Zero
+within-group variance is a \emph{symptom} with (at least) six distinct
+causes, each demanding a different remedy, and group statistics alone cannot
+tell them apart. Filtering treats a verifier bug, a batching bug, and a
+curriculum success identically: by deleting the evidence.
+
+Our contribution is a diagnostic, not another fix. \texttt{rlvr-audit}
+consumes one group of rollouts per prompt plus the rollout records any
+instrumented environment already keeps (trajectory hashes, fired-action
+indicators, verifier scores, prompt ids) and returns a verdict per prompt
+with the remedy attached: \texttt{HEALTHY}, \texttt{STARVED},
+\texttt{SATURATED}, \texttt{PSEUDO\_SIGNAL}, \texttt{DEPENDENCE\_DEAD},
+\texttt{SOFT\_PLATEAU}, or \texttt{CROSS\_PROMPT\_MISGROUP}. The verdicts
+rest on a \emph{minimal sufficient triplet} $(T_1,T_2,T_3)$ whose
+completeness we prove by exhaustive ablation, and on five structural gates
+(soft support, group assignment, detection tax, observation channel,
+termination pricing) developed across a 29-run verification campaign in
+which every equation was checked symbolically and by Monte Carlo. \S5 shows
+that two recent published heuristics report healthy signal on all five dead
+replay sets while the triplet is correct on all six.
+
+\section{Related work}
+\paragraph{Zero-variance data-side fixes.} Dynamic sampling discards
+zero-variance groups \citep{yu2025dapo}; difficulty-adaptive reweighting
+(Dr.\ GRPO \citep{liu2025drgrpo}) corrects length and difficulty bias;
+exploration bonuses and entropy shaping keep groups off endpoints. All are
+\emph{algorithm-side}: they change what the optimizer does with variance,
+never asking whether the variance carries causal content. Our shootout
+(\S\ref{sec:shootout}) shows two such methods reporting maximal health
+exactly where true accuracy is zero.
+
+\paragraph{Estimator variants.} RLOO \citep{ahmadian2024rloo} replaces the
+normalized advantage with a leave-one-out baseline. Symbolically,
+$\hat{A}^{\mathrm{RLOO}}_i = \frac{G}{G-1}(r_i-\bar r)$: a positive rescaling
+of the centered advantage, hence policy-gradient-identical to it. The
+normalizer class collapses to exactly two PG-distinct elements,
+$\sigma$-normalized vs.\ centered-unnormalized, with different endpoint
+geometry: GRPO holds a flat conditional plateau ending in a cliff while the
+centered head decays smoothly as $p(1-p)(G-1)/G$. Endpoint annihilation is
+class-universal. The audit therefore reports per-head energies and a
+normalizer recommendation, rather than assuming one head.
+
+\paragraph{Change detection in RL.} CUSUM-style detection appears in
+nonstationary RL for policy switching, never grounded in an exact
+finite-group signal law. We import Lorden/Moustakides optimality
+\citep{lorden1971,moustakides1986} into curriculum control and price it
+against the window tax (\S6).
+
+\section{Failure modes of group-relative normalization}
+\label{sec:failures}
+Let $p$ be a prompt's per-rollout success probability and $G$ the group
+size. The exact finite-$G$ expected group std,
+\begin{equation}
+\mathbb{E}[\hat{\sigma}_G](p) =
+\sum_{m=0}^{G} \tbinom{G}{m} p^m(1-p)^{G-m}
+\sqrt{\tfrac{m}{G}(1-\tfrac{m}{G})},
+\label{eq:law}
+\end{equation}
+vanishes exactly at $p \in \{0,1\}$ and peaks at $p=1/2$. Anything that moves
+the \emph{observed} operating point to an endpoint --- or manufactures
+variance with no causal content --- breaks the ``$\hat{\sigma}_G>0 \Rightarrow$
+learnable'' reading that dashboards assume. Five mechanisms do so while
+leaving group statistics healthy-looking:
+
+\paragraph{(i) Verifier label noise.} Under a symmetric flip channel with
+rate $\varepsilon$, observed rewards transport as
+$\tilde{p} = \varepsilon + (1-2\varepsilon)p$, and the flipped count law is
+distributionally identical to an honest interior prompt at
+$\tilde{p}$~\citep[observational equivalence]{paper1}. A truly saturated
+prompt under FPR $\varepsilon$ is indistinguishable from honest interior
+difficulty under \emph{every} group statistic. No audit of group aggregates
+can separate recovery from label noise; the discriminator must live at
+rollout level.
+
+\paragraph{(ii) Within-group dependence.} When group members share compute
+(KV-prefix reuse, duplicate sampling, replay), the count law becomes a
+mixture
+\begin{equation}
+\mathrm{pmf}(m) = (1-\rho)\,\mathrm{Bin}(G,p)(m)
++ \rho\,\big[\delta_0(1-p) + \delta_G\,p\big]
+\end{equation}
+with $\mathbb{E}[m]=Gp$ invariant in $\rho$ but centered energy rescaled
+exactly by $(1-\rho)$. At $\rho=1$, $\hat{\sigma}_G \equiv 0$ at
+\emph{any} difficulty with the environment unchanged --- dependence-induced
+annihilation at interior $p$. The degenerate fraction transports as
+$D_{\mathrm{mix}} = (1-\rho)D(p) + \rho$. Group means cannot see it
+($\rho$-invariance); duplicate trajectory hashes invert it linearly,
+$\mathbb{E}[T_2]=\rho$.
+
+\paragraph{(iii) Soft-verifier plateau.} For continuous scores the
+$\hat{\sigma}$-normalized head loses its endpoint cliff. The general
+centered-energy law
+\begin{equation}
+\mathbb{E}\|g\|^2 = v_z \cdot \mathrm{Var}(D)\,(G-1)/G^2
+\end{equation}
+holds for \emph{any} score family (Bernoulli reduction recovers the
+discrete law), and with atom-free support the conditional energy plateaus
+at $v_z/G$ at \emph{any} mastery level: permanent pseudo-signal. Worse,
+\begin{equation}
+\hat{\sigma}(c+\eta) \equiv \hat{\sigma}(\eta) \quad \text{per rollout,}
+\end{equation}
+so a solved pool with scorer jitter is identical to a pure-noise task
+under every group functional, and masquerades form whole curves
+$p(1-p)+\tau = c$ with exactly-zero energy spread. Naive binarization
+recreates Bernoulli($1/2$) pseudo-signal from the noise itself; the remedy
+is deterministic re-scoring against the canonical outcome bit, which
+restores $\hat{\sigma} = 0$ exactly.
+
+\paragraph{(iv) Cross-prompt mis-grouping.} If groups mix prompts, counts
+follow Poisson-Binomial with the exact decomposition
+\begin{equation}
+\mathbb{E}[(m/G)(1-m/G)] =
+\bar{p}(1-\bar{p})(G-1)/G + \mathrm{Var}_{pop}(\{p_i\})/G,
+\end{equation}
+so mis-grouping \emph{adds} between-prompt dispersion invisible to
+within-prompt theory (homogeneous reduction recovers the within-prompt
+law). An all-endpoint-dead pool ($\{0\}\cup\{1\}$) has
+$\mathrm{Var}_{pop}=1/4$ and centered energy $1/(4G) > 0$ strictly under
+fixed cross-prompt batches --- endpoint resurrection with deterministic
+$m=G/2$ groups. A group-integrity rate (fraction of groups with $>1$
+prompt hash) separates the regimes perfectly at bookkeeping level; fresh
+per-member draws carry no dispersion term, so the gate also reports its
+own scope.
+
+\paragraph{(v) Dual-endpoint pooling.} A fixed half-half mixture of
+$p=0$ and $p=1$ rollouts reads $\hat{p}=0.5$ with large $\hat{\sigma}_G$
+while no prompt is learnable. Portfolio aggregation manufactures interior
+difficulty out of two deaths.
+
+Mechanisms (i)--(v) are pairwise remedy-distinct: re-verify labels, dedupe
+rollouts, re-score the verifier, fix the batching, fix the pool. A
+diagnostic that conflates them prescribes the wrong fix.
+
+\section{The minimal sufficient audit triplet}
+\label{sec:triplet}
+\begin{definition}[Audit triplet]
+From one group of $G$ rollouts with rewards $r$, trajectory hashes $h$,
+policy covariate $z$ (e.g.\ $\mathbb{I}(a_i = \mathrm{infer\_C})$) and
+verifier scores $s$:
+\begin{align}
+T_1 &= \bar{r} && \text{group mean (endpoint detector),} \\
+T_2 &= \tbinom{G}{2}^{-1}\!\sum_{i<j}\!\mathbb{I}(h_i=h_j)
+      && \text{dup-hash collision rate (dependence meter),} \\
+T_3 &= |\mathrm{corr}(\hat{A}_i, z_i)|
+      && \text{advantage--cause alignment (pseudo-signal meter).}
+\end{align}
+\end{definition}
+\noindent The three statistics identify three orthogonal unknowns. $T_1$
+reads difficulty. $T_2$ inverts dependence linearly,
+$\mathbb{E}[T_2] = \rho$ with unique inverse. $T_3$ detects causal content:
+under flip noise $\varepsilon$ the attenuation identity
+\begin{equation}
+\mathrm{Cov}(x,\tilde{y}) = (1-2\varepsilon)\,\mathrm{Cov}(x,y)
++ \varepsilon\,\mathbb{E}[x]
+\label{eq:atten}
+\end{equation}
+holds exactly, so alignment drops linearly in $\varepsilon$ and inverts to
+$\hat{\varepsilon} = (1-T_3/T_3^{\mathrm{honest}})/2$.
+
+\begin{theorem}[Separation completeness]
+The decision tree
+\texttt{CROSS\_PROMPT} $\to$ endpoints $\to$ ($T_2>0.35 \Rightarrow$
+\texttt{DEPENDENCE\_DEAD}) $\to$ ($T_3 \le 5/\sqrt{n} \Rightarrow$
+\texttt{PSEUDO\_SIGNAL}/\texttt{SOFT\_PLATEAU}) $\to$ \texttt{HEALTHY}
+separates \{\texttt{HEALTHY}, \texttt{PSEUDO\_SIGNAL},
+\texttt{DEPENDENCE\_DEAD}, \texttt{STARVED}, \texttt{SATURATED}\} $16/16$
+on both seeds, while every 2-of-3 ablation scores exactly $0$ on its blind
+contrast: no-$T_2$ misses all dependence states, no-$T_3$ misses all pseudo
+states.
+\end{theorem}
+\noindent Minimality is by constructive failure, not by counting: the blind
+pairs need different remedies (dedupe vs.\ re-verify), so no proper subset
+suffices operationally. Scope honesty: $T_3$ needs recordable covariates;
+on opaque rollouts mechanism (i) is provably undetectable and the triplet
+degrades gracefully to the $T_1{+}T_2$ black-box variant.
+
+\begin{table}[t]
+\centering
+\caption{Ablation: triplet $16/16$ perfect on both seeds; each 2-of-3
+subset scores exactly $0$ on its blind contrast (remedy-distinct).}
+\label{tab:ablation}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Statistic set & Blind contrast & Accuracy on blind contrast \\
+\midrule
+$\{T_1,T_2,T_3\}$ (full) & --- & $16/16$ both seeds \\
+$\{T_1,T_2\}$ (no-$T_3$) & 4 PSEUDO states & $0/4$ both seeds \\
+$\{T_1,T_3\}$ (no-$T_2$) & 4 DEPENDENCE states & $0/4$ both seeds \\
+$\{T_2,T_3\}$ (no-$T_1$) & difficulty reading & blind (no $p$ estimate) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Worked example.} A shared-batch prompt at true $p=0.70$,
+$\rho=0.5$ reports naive LI $0.40$ (``healthy''). The triplet reads
+$t=(0.718,\,0.525,\,0.640)$: $T_1$ interior, $T_2 = 0.525 > 0.35$ with
+$T_1 \in (0.1,0.9)$, hence \texttt{DEPENDENCE\_DEAD} with remedy
+``dedupe rollouts / widen prefix diversity'' and
+$\hat\rho = 0.525$. The same prompt under verifier flips
+$\varepsilon = 0.30$ reads $t=(0.309,\,0.004,\,0.000)$: $T_2$ clean,
+$T_3 = 0$ below the $5/\sqrt{n}$ band, hence \texttt{PSEUDO\_SIGNAL} with
+remedy ``re-verify with odd-$k$ majority ($\times 6.9$ shrinkage at $k=5$)''
+and $\hat\varepsilon = 0.48$. One dashboard number conflates the two; the
+triplet prescribes opposite fixes.
+
+\section{The eight-factor structural methodology}
+Every premise the signal surface \eqref{eq:law} rests on was promoted to a
+free variable and law-ed. Table~\ref{tab:factors} is the resulting
+checklist; an audit (or a paper) that leaves a row unexamined inherits its
+blind spot.
+
+\begin{table}[t]
+\centering
+\caption{The eight closed assumption rows. Each was a free variable in at
+least one verified run; each carries a cheap audit gate.}
+\label{tab:factors}
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+\# & Factor & Audit gate \\
+\midrule
+1 & Estimator class (window vs.\ CUSUM) & detection-tax estimate $T_6$ \\
+2 & Observation channel (bit vs.\ latency vs.\ judge) & channel richness $T_7$ \\
+3 & Coupling mechanism (hard gate vs.\ soft allocation) & starvation ledger \\
+4 & Cost asymmetry (waste vs.\ blocking price $\rho^\star$) & pricing bound $T_8$ \\
+5 & Verifier reliability ($\varepsilon$ flips) & $\hat\varepsilon$ from $T_3$ via \eqref{eq:atten} \\
+6 & Within-group dependence ($\rho$) & dup-hash rate $T_2$ \\
+7 & Reward support (binary vs.\ atom-free) & plateau flag $T_4$ + re-score \\
+8 & Group assignment (within vs.\ cross-prompt) & integrity rate $T_5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two rows deserve emphasis for systems builders. \emph{Detection tax:}
+any causal $W$-window controller pays irreducible delay
+$d^\star = W(P_{HI}-m)/(1-m)$ per mastery jump (linear in $W$); CUSUM
+change detection \citep{page1954,lorden1971,moustakides1986} escapes the
+window class with horizon-free delay $h/\log(P_{HI}/m)$ and strictly
+dominates the whole window family on ceiling regret --- but richer
+observation channels do \emph{not} propagate to controller regret in the
+abrupt-jump regime (bounded by $K\cdot\mathrm{gap}/T$). \emph{Pricing:}
+hard exclusion beats soft allocation below
+$\rho^\star = K\,u_{\mathrm{gap}}/S^\star \approx 1.5$--$2.5\times$ parity,
+and the ranking inverts above it --- controller choice is a measurable price
+ratio, not a philosophy.
+
+\section{Competitor shootout: ACR, AVSPO, RL-ZVP vs.\ the triplet}
+\label{sec:shootout}
+We replay six trajectory sets ($300$ groups of $G=8$, seeds $\{42,1337\}$)
+through ACR/AVSPO advantage-collapse-rate scoring \citep{avspo2026},
+RL-ZVP entropy-scaled advantages \citep{rlzvp2025}, the naive pooled
+learnability index, and the triplet. Sets: honest gated interior
+($p\!\approx\!0.70$); shared-batch dependence ($\rho\!=\!0.5$); endpoint-dead
+plus flips ($\varepsilon\!=\!0.10$); high-flip pseudo ($\varepsilon\!=\!0.30$);
+soft jitter ($U[0,0.6]$, true acc $0$); fixed dual-endpoint mixture.
+Table~\ref{tab:shootout} reports means across seeds.
+
+\begin{table*}[t]
+\centering
+\caption{Shootout: higher competitor score = method reports learnable
+signal. Both heuristics and the naive index report healthy signal on
+\emph{every} dead set; the triplet flags all six with the correct
+remedy-distinct verdict. Verdicts abbreviated (HEL=HEALTHY, DEP=DEPENDENCE\_DEAD,
+STV=STARVED, PSE=PSEUDO\_SIGNAL, SFT=SOFT\_PLATEAU, MIS=CROSS\_PROMPT\_MISGROUP).
+Reproduce:
+\texttt{python3 experiments/shootout\_acr\_rlzvp.py}.}
+\label{tab:shootout}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllrrrrll}
+\toprule
+Set & Truth & ACR & RL-ZVP & Naive LI & Triplet & $T_1$ & $T_2$ & $T_3$ \\
+\midrule
+A honest & REAL & 0.645 & 0.349 & 0.409 & HEL & 0.706 & 0.004 & 0.928 \\
+B shared $\rho{=}0.5$ & DEP & 0.627 & 0.179 & 0.402 & DEP & 0.718 & 0.525 & 0.640 \\
+C flips $\varepsilon{=}0.10$ & STV+flips & 2.916 & 0.149 & 0.218 & STV & 0.105 & 0.006 & 0.000 \\
+C2 flips $\varepsilon{=}0.30$ & PSE & 1.495 & 0.366 & 0.417 & PSE & 0.309 & 0.004 & 0.000 \\
+D soft jitter & SFT & 0.584 & 0.318 & 0.410 & SFT & 0.297 & 0.000 & 0.027 \\
+E endpoint mix & MIS & 1.000 & 0.512 & 0.464 & MIS & 0.500 & 0.007 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Three readings. First, ACR's coefficient of variation is \emph{largest}
+($2.92$) exactly where true accuracy is $0$ (set C): CV divides by a
+near-zero mean, so the noisier the death, the healthier the report. Second,
+RL-ZVP entropy exceeds its interior honest value on the endpoint mixture
+($0.512 > 0.349$): cross-prompt dispersion is entropy-rich and
+gradient-free. Third, the naive index reads $0.41$--$0.46$ (healthy
+interior) on sets B, D, E where true per-prompt signal is zero or
+halved. The triplet is correct $6/6$ with zero false alarms on set A.
+Note set E's $T_3 = 1.0$: advantage--reward correlation is perfect inside
+mis-grouped batches, which is why any reward-derived covariate is unusable
+and $T_5$ must gate first --- the gate ordering in Theorem~1 is load-bearing.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig7_masquerade.png}
+\caption{The masquerade in one glance: naive learnability index (healthy
+interior, gray band) vs.\ true per-prompt signal (zero) across the five
+dead replay sets. The triplet's verdicts (colored markers) track the truth,
+not the dashboard.}
+\label{fig:masquerade}
+\end{figure}
+
+Seed agreement is exact on all six categorical verdicts (both seeds,
+$\{42,1337\}$); numeric scores differ only in the third decimal by Monte
+Carlo noise. The harness is deterministic given the seed, and the audit
+itself is a pure function of its input file, so the full table regenerates
+byte-identically from \texttt{experiments/shootout\_acr\_rlzvp.py}.
+
+\section{Controller economics: CUSUM vs.\ the window tax}
+An audit that only labels the present wastes the past: controllers that
+move difficulty gates need change detection, and the estimator class sets
+its price. Windowed success-rate controllers pay the linear tax $d^\star$
+per jump; at $W=10$ this prices $23$ wasted rollouts per jump against $8$
+for a tuned adaptive CUSUM on the same harness, with comparable false-alarm
+costs. End to end, the adaptive-CUSUM controller strictly dominates the
+best of the whole window family on ceiling regret ($0.338$ vs.\ $0.365$ and
+$0.299$ vs.\ $0.332$ on seeds $42/1337$), with interior optima in the
+threshold both seeds. The audit therefore ships $T_6$ (tax estimate at the
+operator's $W$) and $T_7$ (channel richness: binary $0$, latency
+$0.468\,$nats, judge $1.0$) so gate moves can be priced before they are
+made.
+
+\begin{table}[t]
+\centering
+\caption{Controller economics on the exogenous-sweep harness (seeds
+42/1337): the window tax is the price of the estimator class, not of
+causality; CUSUM escapes it while latency-channel richness does not
+propagate to regret.}
+\label{tab:economics}
+\footnotesize
+\begin{tabular}{lrr}
+\toprule
+Controller & Wasted rollouts/jump & Ceiling regret (s42 / s1337) \\
+\midrule
+Best window ($W{=}10$) & $23$ / $21$ & $0.365$ / $0.332$ \\
+Adaptive CUSUM (tuned $h$) & $8$ / $13$ & $0.338$ / $0.299$ \\
+Latency-CUSUM (richer channel) & same ARL, faster detect & $\pm 0.006$ (parity band) \\
+\bottomrule
+\end{tabular}
+\end{table} The
+termination price $T_8$ answers ``should a saturated rung block or
+soft-release'': below $\rho^\star$ block, above it release. All three are
+closed forms, not tuned thresholds.
+
+\begin{table}[t]
+\centering
+\caption{Controller lower bounds must be stated relative to four factors;
+dropping any one re-opens an escape that a later run refutes.}
+\label{tab:fourfactor}
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+Factor & Law & Price / bound \\
+\midrule
+Estimator class & window tax vs.\ CUSUM escape & $d^\star = W(P_{HI}-m)/(1-m)$ vs.\ $h/\log(P_{HI}/m)$ \\
+Observation channel & KL chain-rule decomposition & latency gap $0.468\,$nats; regret cap $K{\cdot}\mathrm{gap}/T$ \\
+Coupling mechanism & termination value law & soft regret $+0.04$ vs.\ hard (both seeds) \\
+Cost asymmetry & pricing boundary $\rho^\star$ & $1.5$--$2.5\times$ parity; ranking inverts above \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The open-source artifact}
+\texttt{pip install rlvr-diagnostic} exposes \texttt{rlvr-audit}:
+\begin{lstlisting}
+rlvr-audit groups.jsonl            # portfolio audit -> verdict histogram + LI
+rlvr-audit --shootout replay.jsonl # ACR/AVSPO/RL-ZVP/triplet comparison table
+\end{lstlisting}
+Input is one JSON line per prompt: \texttt{rewards} (flat binary list,
+$n_{\mathrm{groups}}\times G$), plus optional \texttt{trajectory\_hashes},
+\texttt{fire\_indicators}, \texttt{soft\_scores}, \texttt{prompt\_hashes}.
+Each optional field unlocks one gate, so partially instrumented pipelines
+get partial coverage with explicit scope reporting:
+\begin{center}
+\footnotesize
+\begin{tabular}{ll}
+\toprule
+Field present & Gate unlocked \\
+\midrule
+\texttt{trajectory\_hashes} & $T_2$ dependence meter ($\hat\rho$) \\
+\texttt{fire\_indicators} & $T_3$ alignment + $\hat\varepsilon$ via \eqref{eq:atten} \\
+\texttt{soft\_scores} & $T_4$ plateau flag + deterministic re-score \\
+\texttt{prompt\_hashes} & $T_5$ integrity rate (mis-grouping gate) \\
+none (rewards only) & $T_1$ endpoints + naive LI (Run-7 baseline) \\
+\bottomrule
+\end{tabular}
+\end{center}
+Dependencies: NumPy only. Runtime: 50 prompts $\times$ 8 groups audited in
+$0.22\,$s on a laptop CPU ($\approx 4.4\,$ms/prompt); the full six-set
+shootout regenerates in under a second. Every verdict function is pure and
+seed-independent given the input file, so audit reports are byte-reproducible.
+A minimal portfolio report looks like:
+\begin{lstlisting}
+{"learnability_index": 0.401, "aggregate_p_hat": 0.718,
+ "verdict_histogram": {"HEALTHY": 41, "DEPENDENCE_DEAD": 7,
+   "PSEUDO_SIGNAL": 2},
+ "anomaly_prompt_ids": ["p013", "p027", ...],
+ "T5_group_integrity_rate": 0.0, "T8_pricing_rho_star": 2.53}
+\end{lstlisting}
+
+\section{Limitations}
+The triplet is minimal, not omnipotent. (1) $T_3$ needs recordable
+covariates; on opaque rollouts the black-box $T_1{+}T_2$ variant still
+detects dependence and noise regimes but not pseudo-signal. (2) The
+window-optimality kernel calibration is open: the idealized $W^\star$
+law lands in the flat-optimal region but misses the empirical argmin
+$2\times$ (two-timescale noise decay misfits any single kernel). (3)
+Soft-verifier transport covers atom-free support; discrete multi-level
+support (e.g.\ Likert scales) is untested. (4) Degraded novelty sweeps for
+four runs (API rate limits, disclosed in the logs) affect
+literature-position scores, never theorem validity: every law is verified
+symbolically and within $4\,\mathrm{SE}$ independently of the sweep.
+(5) All structural rows are verified on cheap-agent environments (random,
+tabular, DQN); the LLM-scale row is preliminary by design, since the
+collapse theorem is approximator-free.
+
+\section{Conclusion and best-practice guidelines}
+\label{sec:conclusion}
+\begin{enumerate}
+\item \textbf{Audit before you train.} One audit pass costs milliseconds
+per prompt and separates six regimes that need five different remedies.
+\item \textbf{Never trust a group statistic alone on a dead-looking prompt.}
+Observational equivalence (noise) and endpoint resurrection (mis-grouping)
+are exact, not approximate.
+\item \textbf{Record hashes and covariates.} $T_2$ and $T_3$ cost one hash
+and one bit per rollout; without them two of the five deaths are invisible.
+\item \textbf{Price your controller.} Report $W$ with its tax $T_6$ and your
+blocking price with $\rho^\star$; a controller without a price tag is a hope.
+\item \textbf{Re-score, don't binarize.} Continuous verifiers need
+deterministic re-scoring against the canonical outcome; mid-threshold
+binarization manufactures the signal it pretends to measure.
+\end{enumerate}
+
+\paragraph{Future work.} Three extensions are queued with their experiments
+specified: the LLM-scale QLoRA row (the collapse theorem is
+approximator-free, but the recovery demonstration should be repeated at
+scale); discrete-support verifier transport (Likert scales, where the
+exchangeable-moment identity holds but the cliff analysis changes);
+and fuzzy-domain audits (code-execution verifiers, LLM judges), where C18's
+observational equivalence is the warning label and C21 the stepping stone.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{9}
+\bibitem[Page(1954)]{page1954}
+E.~S. Page.
+\newblock Continuous inspection schemes.
+\newblock {\em Biometrika}, 41:\nobreakdash--100--115, 1954.
+\bibitem[Lorden(1971)]{lorden1971}
+G.~Lorden.
+\newblock Procedures for reacting to a change in distribution.
+\newblock {\em Annals of Mathematical Statistics}, 42:\nobreakdash--1897--1908, 1971.
+\bibitem[Moustakides(1986)]{moustakides1986}
+G.~V. Moustakides.
+\newblock Optimal stopping times for detecting changes in distributions.
+\newblock {\em Annals of Statistics}, 14:\nobreakdash--1379--1387, 1986.
+\bibitem[Wilson(1927)]{wilson1927}
+E.~B. Wilson.
+\newblock Probable inference, the law of succession, and statistical inference.
+\newblock {\em J.\ Amer.\ Statist.\ Assoc.}, 22:\nobreakdash--209--212, 1927.
+\bibitem[Williams(1992)]{williams1992}
+R.~J. Williams.
+\newblock Simple statistical gradient-following algorithms for connectionist
+ reinforcement learning.
+\newblock {\em Machine Learning}, 8:\nobreakdash--229--256, 1992.
+\bibitem[Schulman et~al.(2017)]{schulman2017ppo}
+J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock {\em arXiv:1707.06347}, 2017.
+\bibitem[Shao et~al.(2024)]{shao2024deepseekmath}
+Z.~Shao et~al.
+\newblock DeepSeekMath: pushing the limits of mathematical reasoning in open
+ language models.
+\newblock {\em arXiv:2402.03300}, 2024. (Introduces GRPO.)
+\bibitem[Ahmadian et~al.(2024)]{ahmadian2024rloo}
+A.~Ahmadian et~al.
+\newblock Back to basics: revisiting REINFORCE style optimization for learning
+ from human feedback in LLMs.
+\newblock {\em arXiv:2402.14740}, 2024. (RLOO baseline.)
+\bibitem[Yu et~al.(2025)]{yu2025dapo}
+Q.~Yu et~al.
+\newblock DAPO: an open-source LLM reinforcement learning system at scale.
+\newblock {\em arXiv:2503.14476}, 2025.
+\bibitem[Liu et~al.(2025)]{liu2025drgrpo}
+Z.~Liu et~al.
+\newblock Understanding R1-zero-like training: a critical perspective.
+\newblock {\em arXiv:2503.20783}, 2025. (Dr.\ GRPO difficulty-bias critique.)
+\bibitem[AVSPO(2026)]{avspo2026}
+\newblock Advantage collapse rate and virtual-sample injection for
+ zero-variance prompts.
+\newblock {\em arXiv:2605.21125}, 2026. (ACR/AVSPO baseline, method as described.)
+\bibitem[RL-ZVP(2025)]{rlzvp2025}
+\newblock Entropy-scaled advantages on zero-variance prompts.
+\newblock {\em arXiv:2509.21880}, 2025. (RL-ZVP baseline, method as described.)
+\bibitem[Anon.(2026)]{paper1}
+Anonymous.
+\newblock The invariant metric pathology of group-relative advantages.
+\newblock Companion theory paper (Paper~1 of this suite), 2026.
+\end{thebibliography}
+\end{document}

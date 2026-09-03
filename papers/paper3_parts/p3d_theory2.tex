@@ -1,0 +1,72 @@
+\section{Theory chain II: optimality to audit completeness (runs 15--29)}
+\label{sec:theory2}
+\paragraph{Runs 15--16 (C8/C9).} The window tax is demoted to the price of
+the \emph{window estimator class}: CUSUM LLR delay $d_C = h/\log(P_{HI}/m)$
+is horizon-free with $\mathrm{ARL} \sim e^h$ (log-slope $1.004$,
+$R^2{=}0.9997$) and strictly dominates the whole window family on ceiling
+regret ($0.338/0.299$ vs.\ $0.365/0.332$). But latency-CUSUM's detection
+gains do \emph{not} propagate through hysteresis coupling
+($\Delta$regret $+0.0039/-0.0064$, inside parity, capped by
+$K{\cdot}\mathrm{gap}/T \approx 0.006$): lower bounds must state estimator
+class \emph{and} channel \emph{and} coupling regime. The binary success bit
+is a deterministic coarsening of solve latency with exact KL split
+$1.6077 = 1.1395 + 0.4682$.
+
+\paragraph{Runs 17--18 (C10/C11).} Threshold-free soft allocation
+(zero structural starvation, idealized $M(\tau)$ tracking at $1.02$--$1.07
+\times$) is strictly dominated ($+0.145/+0.151$): non-exclusionary
+allocators waste $\sim 100\%$ of episodes post-saturation forever. The value
+of hard coupling is the right to \emph{stop}. Post-hoc exact pricing gives
+the affine crossover $\rho^\star = K(u_{h^\star}-u_{s^\star})/S_{h^\star}
+= 2.53/1.47$, only $1.5$--$2.5\times$ above parity. Run 18 also caught two
+faults in run 17 (blocking double-count; min/max comparator confusion
+inflating $\Delta$ $3\times$) --- the refutation survives at corrected
+$+0.04$, and the paper prints the honest number.
+
+\paragraph{Runs 19--21 (C12--C14).} Promoting $G$ to a free variable: Jensen
+cap rises in $G$, live window narrows as $c/G$ (log-log $-1.0051$), the tax
+is $G$-blind while noise decays $\exp(-cWG)$, so the optimal window slides
+to the $W{=}1$ causality floor ($G^{-1/3}$ law). Discovery
+$p_{\mathrm{succ}}$ is exactly $G$-independent: the left endpoint ignores
+group size while the right sharpens. Horizon $H$ acts only through the fire
+law, driving $p: 0.69{\to}0.99$ and $\sigma: 0.46{\to}0.02$ on an unchanged
+grammar --- a second uncontrolled lever --- while the step-discovery tax is
+non-monotone with an interior worst band.
+
+\paragraph{Runs 22--23 (C15/C16).} All levers compose through the scalar $p$
+(matched-pair $\Delta\sigma \le 0.012$ vs.\ band $0.06$; no interaction
+signature $0.0049/-10^{-4}$): the manifold is one-dimensional. A second
+instance family (polynomial pads, disjoint symbols and evaluation points)
+reproduces the sandwich with cross-family $\Delta\sigma = 0$ \emph{exactly}:
+zero information leakage beyond $p$.
+
+\paragraph{Run 24 (C17).} RLOO $\equiv \frac{G}{G-1} \times$ centered
+(symbolic), so the normalizer class has exactly two PG-distinct elements.
+Endpoint annihilation is class-universal; geometries differ (GRPO flat
+plateau + cliff vs.\ centered $p(1-p)(G-1)/G$ decay) with amplification
+$E_{\mathrm{grpo}}/E_{\mathrm{dr}}: 5.3{\to}8.9$ toward endpoints.
+
+\paragraph{Runs 25--26 (C18/C19).} Symmetric flips transport only through
+$\tilde p = \varepsilon+(1-2\varepsilon)p$ with GF identity, giving
+observational equivalence (6/6 matched pairs within band): saturated-under-noise
+$\equiv$ honest-interior distributionally. Rollout discriminator
+$\mathrm{corr} = 0.93$ vs.\ $\sim 0$; odd-$k$ majority shrinks $\varepsilon$
+$\times 6.9$ at $k{=}5$. Dependence mixture pmf is exact with
+$\mathbb{E}[m] = Gp$ $\rho$-invariant and energy $\times(1-\rho)$: $\rho{=}1$
+annihilates $\sigma$ at interior $p$ on an unchanged grammar (true acc
+$\sim 0.7$ constant, $\sigma: 0.41{\to}0.00$ exactly), while dup-hash rates
+$0.500/0.477$ track $\rho = 0.5$.
+
+\paragraph{Runs 27--29 (C20--C22).} The minimal sufficient triplet separates
+$16/16$ perfectly both seeds with every 2-of-3 ablation exactly blind on a
+remedy-distinct contrast; attenuation
+$\mathrm{Cov}(x,\tilde y) = (1-2\varepsilon)\mathrm{Cov}(x,y)+\varepsilon
+\mathbb{E}x$ is exact. Soft support kills the endpoint anchor (general
+energy law $v_z\mathrm{Var}(D)(G-1)/G^2$; exact translation equivalence
+$\hat\sigma(c+\eta)\equiv\hat\sigma(\eta)$; deterministic re-score restores
+$0$). Group assignment adds the Poisson-Binomial term
+$\mathrm{Var}_{pop}/G$: all-endpoint pools resurrect energy $1/(4G)$ under
+fixed cross-prompt batches, gated perfectly by the integrity rate. The
+eight-factor corollary closes: estimator class $\times$ channel $\times$
+coupling $\times$ pricing $\times$ verifier $\times$ dependence $\times$
+support $\times$ assignment.

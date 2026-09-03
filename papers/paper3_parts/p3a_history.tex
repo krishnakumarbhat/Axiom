@@ -1,0 +1,90 @@
+\section{Project history: five months, five phases}
+\label{sec:history}
+Table~\ref{tab:phases} reconstructs Axiom from \texttt{git log --reverse}:
+54 commits from the initial commit (2026-03-15) to the September sprint.
+
+\begin{table}[h]
+\centering
+\caption{Five phases of Axiom from git history.}
+\label{tab:phases}
+\footnotesize
+\begin{tabular}{lllp{2.2in}}
+\toprule
+Phase & Dates & Commits & Content \\
+\midrule
+P0 Plotting infra & Mar 15 & \texttt{06bd60f} & Initial commit; plotting scaffolding. \\
+P1 Math research & Apr 3 & \texttt{a36f0e3} & Detailed mathematical research explorations. \\
+P2 Consolidation & Jun 1--25 & \texttt{04d2f26--3520d51} & Readme; full project source
+(autoresearch, math\_llm, inference/training scripts); Taylor-sheet RL +
+SymPy experiment infrastructure. \\
+P3 Pivot + theory & Aug 25--26 & \texttt{cc5dfef--a0ab81c} & Legacy archived to
+\texttt{axom\_wate/}; invariant-metric-pathology session; runs 1--29
+(novelty $50{\to}99$); NeurIPS paper. \\
+P4 Publication & Aug 30 & \texttt{ba7ec0e--6f808c6} & Paper release: README,
+\texttt{reproduce.sh}, figures 1--10, v2/v3 decks, supplementaries S1--S6. \\
+P5 Sprint & Sep 3--4 & \texttt{5eb5f2f--} & Run-29 audit wiring, ACR/RL-ZVP
+shootout, M5 matrix, three-paper suite, QLoRA launch. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The milestone plan (M1--M9)}
+The August session opened with a nine-milestone plan that the 29 runs
+implement out of order but completely:
+M1 theory (Thm~1--4); M2 dual-grammar environment; M3 data generation;
+M4 \texttt{rlvr-audit} diagnostic; M5 empirical matrix; M6 recovery
+(IBRS/CAN); M7 ablations; M8 figures/tables; M9 paper. The 4\,GB VRAM
+constraint shaped the plan permanently: cheap-agent rows (random, tabular,
+DQN) carry the structural claims by design, since every collapse law is
+approximator-free; the LLM row is the headline demo, never the load-bearing
+proof.
+
+\subsection{The novelty journey $50 \to 99$}
+Table~\ref{tab:novelty} is the complete scoreboard. Novelty was held, never
+incremented, on runs with degraded literature sweeps (API rate limits,
+disclosed in the log) --- the score measures literature position, and the
+theorems are verified independently of it.
+
+\begin{table}[h]
+\centering
+\caption{All 29 runs: novelty, verdict, artifact. Full narratives in
+\texttt{experiments/worklog.md}; machine log in
+\texttt{autoresearch\_research.jsonl}.}
+\label{tab:novelty}
+\footnotesize
+\begin{tabular}{rllc}
+\toprule
+Run & Result & Artifact & Novelty \\
+\midrule
+1 & Baseline: M1--M9 decomposition & session state & 50 \\
+2 & Thm~1 Advantage Annihilation & \texttt{run-1\_thm1\_verification.py} & 65 \\
+3 & Thm~3 Metric Entropy Recovery & \texttt{run-3\_thm3\_recovery.py} & 70 \\
+4 & Thm~4 Saturation Re-Collapse + finite-$G$ law & \texttt{run-4\_thm4\_saturation.py} & 72 \\
+5 & M2 DualGrammarSymbolicMDP validated & \texttt{src/envs/symbolic\_mdp.py} & 72 \\
+6 & C1 Learned endogenous re-collapse & \texttt{run-6\_m5\_learned\_saturation.py} & 74 \\
+7 & M4 \texttt{rlvr-audit} + Jensen cap & \texttt{src/diagnostic/audit.py} & 75 \\
+8 & L1--L3 PBRS trichotomy + witness & \texttt{run-8\_m6\_pbrs\_window.py} & 77 \\
+9 & C2 Adaptive grammar-budget control & \texttt{run-9\_agc\_window.py} & 79 \\
+10 & C3 Compute-waste law $D(p)$ & \texttt{run-10\_waste\_law.py} & 80 \\
+11 & C4 Two-sided annihilation + portfolio & \texttt{run-11\_two\_sided\_annihilation.py} & 82 \\
+12 & C5 Allocation self-defeat cascade & \texttt{run-12\_allocation\_cascade.py} & 84 \\
+13 & C6 Signal ceiling + controller paradox & \texttt{run-13\_oracle\_regret.py} & 86 \\
+14 & C7 Detection-tax lower bound & \texttt{run-14\_detection\_tax.py} & 87 \\
+15 & C8 CUSUM escape from the tax & \texttt{run-15\_cusum\_escape.py} & 89 \\
+16 & C9 Channel decomposition + boundary & \texttt{run-16\_channel\_dominance.py} & 90 \\
+17 & C10 Termination value law (escape refuted) & \texttt{run-17\_coupling\_escape.py} & 91 \\
+18 & C11 Pricing boundary $\rho^\star$ (+run-17 fault) & \texttt{run-18\_pricing\_boundary.py} & 92 \\
+19 & C12 Group-size amplification law & \texttt{run-19\_g\_scaling.py} & 93 \\
+20 & C13 Tax $G$-invariance + floor sliding & \texttt{run-20\_g\_detection\_coupling.py} & 94 \\
+21 & C14 Horizon transport law & \texttt{run-21\_horizon\_transport.py} & 95 \\
+22 & C15 Universal (1-D) signal surface & \texttt{run-22\_universal\_surface.py} & 96 \\
+23 & C16 Cross-family universality & \texttt{run-23\_cross\_family\_universality.py} & 97 \\
+24 & C17 Normalizer-class transport & \texttt{run-24\_estimator\_transport.py} & 98 \\
+25 & C18 Verifier-noise equivalence & \texttt{run-25\_verifier\_noise\_transport.py} & 99 \\
+26 & C19 Correlated-rollout annihilation & \texttt{run-26\_correlated\_rollout\_transport.py} & 99 \\
+27 & C20 Sufficient triplet + completeness & \texttt{run-27\_audit\_completeness.py} & 99 \\
+28 & C21 Soft-verifier cliff death & \texttt{run-28\_soft\_verifier\_transport.py} & 99 \\
+29 & C22 Group-assignment transport & \texttt{run-29\_group\_assignment\_transport.py} & 99 \\
+\bottomrule
+\end{tabular}
+\end{table}

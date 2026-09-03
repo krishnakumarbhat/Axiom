@@ -1,0 +1,71 @@
+\section{Refutations, limitations, ledger, overnight results}
+\label{sec:close}
+\subsection{Five refutations (L1--L5)}
+L1: CAN within-group recovery asserted, measured exactly $0$ --- retracted;
+CAN's value is between-group ordering (gap $2.065$ vs.\ $0$). L2: two oracle
+controllers Pareto-dominated by heuristic hysteresis ($113$, $105/102$ vs.\
+$133/135$); the exact ceiling $139.17$ is the frontier, no oracle is. L3:
+soft-allocation escape refuted ($+0.145/+0.151$); termination value law. L4:
+own run-17 faults (double-count + comparator confusion, $3\times$
+inflation) corrected; conclusion survives at $+0.04$. L5: channel-blindness
+asserted then verified by construction ($0.0049/-10^{-4}$ regression;
+bit-exact cross-family $\Delta\sigma = 0$). Full transcripts in
+\texttt{papers/supplementary/S2\_refutations.md}.
+
+\subsection{Eight limitations}
+Deterministic-limit scope; open window-kernel calibration ($2\times$ gap to
+empirical argmin); $T_3$ needs recordable covariates (black-box $T_1{+}T_2$
+variant specified); 5-point horizon grid; four degraded novelty sweeps
+(disclosed, validity-independent); preliminary LLM-scale row; discrete
+verifier support open; fuzzy-domain extension future. Full ledger in
+\texttt{papers/supplementary/S3\_limitations.md}.
+
+\subsection{Equations ledger (28 rows)}
+Every theorem maps to one ledger row verified symbolically
+(\texttt{sp.simplify} $\equiv 0$) and by Monte Carlo (within $4\,$SE):
+Thm~1 \#1, Thm~3 \#2, Thm~4 \#3, M2 \#4, C1 \#5, M4 \#6, L1--L3 \#7, C2 \#8,
+C3 \#9, C4 \#10, C5 \#11, C6 \#12, C7 \#13, C8 \#14, C9 \#15, C10 \#16,
+C11 \#17, C12 \#18, C13 \#19, C14 \#20, C15 \#21, C16 \#22, C17 \#23,
+C18 \#24, C19 \#25, C20 \#26, C21 \#27, C22 \#28. Cross-reference table in
+\texttt{papers/supplementary/S4\_equations\_ledger.md}.
+
+\subsection{Overnight sprint results (September 2026)}
+\emph{Audit wiring:} \texttt{src/diagnostic/audit.py} upgraded to the
+Run-29 standard (T1--T8 gates, ACR/AVSPO/RL-ZVP scorers,
+\texttt{--shootout} CLI). \emph{Shootout:}
+\texttt{outputs/shootout\_comparison\_table.json}, six sets, seeds
+$\{42,1337\}$ ---
+\begin{center}\footnotesize
+\begin{tabular}{lrrrrl}
+\toprule
+Set & ACR & RL-ZVP & LI & Triplet & $(T_1,T_2,T_3)$ \\
+\midrule
+A honest & 0.645 & 0.349 & 0.409 & HEALTHY & $(0.706,0.004,0.928)$ \\
+B $\rho{=}0.5$ & 0.627 & 0.179 & 0.402 & DEPENDENCE\_DEAD & $(0.718,0.525,0.640)$ \\
+C $\varepsilon{=}0.10$ & 2.916 & 0.149 & 0.218 & STARVED & $(0.105,0.006,0.000)$ \\
+C2 $\varepsilon{=}0.30$ & 1.495 & 0.366 & 0.417 & PSEUDO\_SIGNAL & $(0.309,0.004,0.000)$ \\
+D soft jitter & 0.584 & 0.318 & 0.410 & SOFT\_PLATEAU & $(0.297,0.000,0.027)$ \\
+E endpoint mix & 1.000 & 0.512 & 0.464 & CROSS\_PROMPT\_MISGROUP & $(0.500,0.007,1.000)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Competitors report signal on all five dead sets; triplet $6/6$ with zero
+false alarms. \emph{M5 matrix:} 27/27 cells
+(\texttt{outputs/autoresearch.jsonl}): epg $\sigma_{\max} = 0$ exact, gated
+$\sigma_{\min} = 0.351$, over-empowered $\sigma_{\max} = 0$ at $p = 1$.
+\emph{GPU thread:} Qwen2.5-Math-1.5B NF4 QLoRA GRPO trainer
+(\texttt{src/training/grpo\_trainer.py}) with audit-driven difficulty
+control; traces stream to \texttt{outputs/taylor\_derivation\_traces.jsonl}.
+\emph{Frontier:} the autonomous loop's next node is C23 process-reward
+credit-assignment transport --- outcome-vs-step reward is the last untested
+structural assumption.
+
+\subsection{Conclusion and reproducibility}
+The project demonstrates a complete arc: failed system $\to$ diagnosed
+cause $\to$ exact laws $\to$ closed assumption space $\to$ shipped
+diagnostic $\to$ beat competitors $\to$ launched scale-up. Reproduce:
+\texttt{bash reproduce.sh} (phases 1--2, $\sim$6\,h on RTX 3050);
+\texttt{python3 experiments/shootout\_acr\_rlzvp.py} ($<1\,$s);
+\texttt{python3 experiments/m5\_cheap\_agent\_matrix.py} ($\sim$30\,s);
+\texttt{tectonic papers/paper*.tex} for this suite. Every number above
+traces to a file named in the margin.

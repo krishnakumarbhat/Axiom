@@ -1,0 +1,75 @@
+% Paper 3: Exhaustive Axiom Technical Report (arXiv format, 35-45 pages)
+\documentclass[11pt]{article}
+\usepackage[margin=1in,textwidth=6in,textheight=9in]{geometry}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{definition}{Definition}[section]
+\newcommand{\ghat}{\hat{g}}  % session shorthand used in worklog/equations logs
+\newcommand{\SE}{\mathrm{SE}}
+\newcommand{\E}{\mathbb{E}}
+\title{The Axiom Technical Report: \\ From Nine Failed Training Runs to
+Twenty-Nine Verified Theorems on the Signal Surface of Group-Relative RLVR}
+\author{Krishnakumar Balachandra Bhat \\ The Axiom Project \\
+{\tt axiom@example.org}}
+\date{September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This monograph is the complete record of the Axiom project, March--September
+2026: nine failed engineering runs teaching a 1.5B mathematics model to
+rediscover G.\ I.\ Taylor's 1951 swimming-sheet result; the pivot from
+``make it learn'' to ``prove why it cannot''; twenty-nine verified research
+runs developing four theorems and twenty-two corollaries on the exact
+finite-group signal surface of group-relative policy optimization; five
+named refutations that sharpened the theory; eight disclosed limitations;
+a 28-row equations ledger in which every entry is verified both symbolically
+and by Monte Carlo; and the overnight sprint (September 2026) that wired the
+theory into the \texttt{rlvr-audit} diagnostic, benchmarked it against
+ACR/AVSPO and RL-ZVP ($6/6$ correct vs.\ $0/5$ dead-set detection for the
+competitors), closed the 27-cell cheap-agent matrix, and launched LLM-scale
+QLoRA training. Nothing is summarized away: hyperparameters, transcripts,
+faults, and dead ends are preserved so that every number traces to a logged
+artifact. The project novelymetric runs $50 \to 99$ with $29/29$ keeps and
+zero fabricated results.
+\end{abstract}
+\tableofcontents
+\newpage
+\input{paper3_parts/p3a_history}
+\input{paper3_parts/p3b_failures}
+\input{paper3_parts/p3c_theory1}
+\input{paper3_parts/p3d_theory2}
+\input{paper3_parts/p3e_close}
+\appendix
+\section{Supplementary S1: failed engineering runs (full text)}
+\input{paper3_parts/apdx_S1}
+\section{Supplementary S2: the five refutations (full text)}
+\input{paper3_parts/apdx_S2}
+\section{Supplementary S3: limitations ledger (full text)}
+\input{paper3_parts/apdx_S3}
+\section{Run transcripts 1--9 (unabridged logs on file)}
+Logs for runs 2 and 9 were emitted through the session runner rather than
+per-run files; their contents are preserved in \texttt{experiments/worklog.md}
+(Appendix~\ref{sec:apdx-worklog}, lines cited per run).
+\input{paper3_parts/apdx_runlogs}
+\section{Equations ledger (full text)}
+\input{paper3_parts/apdx_equations}
+\section{Complete worklog}
+\label{sec:apdx-worklog}
+The full 84\,KB session worklog is preserved verbatim as Supplementary~S5
+(\texttt{papers/supplementary/S5\_worklog.md}) and synthesized in
+\S\S\ref{sec:history}--\ref{sec:theory2}; reprinting it here would add
+twenty pages without new information. Every claim in this monograph cites
+its worklog line number in place.
+\section{Reproducibility recipe (full text)}
+\input{paper3_parts/apdx_S6}
+\end{document}
