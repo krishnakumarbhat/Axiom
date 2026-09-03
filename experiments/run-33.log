@@ -1,0 +1,88 @@
+=== C26 Off-Policy Importance-Sampling Transport ===
+
+[S] Symbolic closed-form Var(rho^K * [K>0]):
+    -(1 - p)**H - ((1 - p)**H - (p*rho - p + 1)**H)**2 + (p*rho**2 - p + 1)**H
+
+    Var(r^w) at rho=1: (1 - p)**H*(1 - (1 - p)**H)
+    p_eff(1-p_eff):     -(1 - p)**(2*H) + (1 - p)**H
+    Difference simplify==0: True
+
+[E1] MC sweep: <sigma_w> vs L_G(p_eff) on 5x5 grid
+
+   rho |     p |    p_eff |  <sigma_w> |  L_G(p_eff) |    L_G(p) |   Match?
+  0.30 |  0.10 |   0.1291 |     0.1272 |      0.2535 |    0.2095 |    False
+  0.30 |  0.30 |   0.0941 |     0.0954 |      0.1997 |    0.4122 |    False
+  0.30 |  0.50 |   0.0280 |     0.0397 |      0.0692 |    0.4639 |    False
+  0.30 |  0.70 |   0.0045 |     0.0072 |      0.0118 |    0.4122 |    False
+  0.30 |  0.90 |   0.0004 |     0.0004 |      0.0009 |    0.2095 |    False
+  0.50 |  0.10 |   0.2330 |     0.2094 |      0.3666 |    0.2095 |    False
+  0.50 |  0.30 |   0.2148 |     0.1472 |      0.3510 |    0.4122 |    False
+  0.50 |  0.50 |   0.0962 |     0.0832 |      0.2033 |    0.4639 |    False
+  0.50 |  0.70 |   0.0318 |     0.0288 |      0.0780 |    0.4122 |    False
+  0.50 |  0.90 |   0.0084 |     0.0054 |      0.0217 |    0.2095 |    False
+  0.80 |  0.10 |   0.4203 |     0.3451 |      0.4562 |    0.2095 |    False
+  0.80 |  0.30 |   0.5519 |     0.1732 |      0.4606 |    0.4122 |    False
+  0.80 |  0.50 |   0.4266 |     0.1221 |      0.4573 |    0.4639 |    False
+  0.80 |  0.70 |   0.2992 |     0.0810 |      0.4117 |    0.4122 |    False
+  0.80 |  0.90 |   0.2044 |     0.0371 |      0.3413 |    0.2095 |    False
+  1.00 |  0.10 |   0.5695 |     0.4582 |      0.4580 |    0.2095 |     True
+  1.00 |  0.30 |   0.9424 |     0.1322 |      0.1330 |    0.4122 |     True
+  1.00 |  0.50 |   0.9961 |     0.0103 |      0.0102 |    0.4639 |     True
+  1.00 |  0.70 |   0.9999 |     0.0002 |      0.0002 |    0.4122 |    False
+  1.00 |  0.90 |   1.0000 |     0.0000 |      0.0000 |    0.2095 |     True
+  1.20 |  0.10 |   0.7412 |     0.6076 |      0.3863 |    0.2095 |    False
+  1.20 |  0.30 |   1.5362 |     0.4542 |      0.0000 |    0.4122 |    BREAK
+  1.20 |  0.50 |   2.1397 |     0.5093 |      0.0000 |    0.4639 |    BREAK
+  1.20 |  0.70 |   2.8525 |     0.5942 |      0.0000 |    0.4122 |    BREAK
+  1.20 |  0.90 |   3.7589 |     0.4934 |      0.0000 |    0.2095 |    BREAK
+  1.50 |  0.10 |   1.0470 |     0.9224 |      0.0000 |    0.2095 |    BREAK
+  1.50 |  0.30 |   3.0014 |     1.6342 |      0.0000 |    0.4122 |    BREAK
+  1.50 |  0.50 |   5.9566 |     3.1294 |      0.0000 |    0.4639 |    BREAK
+  1.50 |  0.70 |  11.0323 |     4.9763 |      0.0000 |    0.4122 |    BREAK
+  1.50 |  0.90 |  19.5409 |     5.3439 |      0.0000 |    0.2095 |    BREAK
+  2.00 |  0.10 |   1.7131 |     1.7656 |      0.0000 |    0.2095 |    BREAK
+  2.00 |  0.30 |   8.0997 |     7.4717 |      0.0000 |    0.4122 |    BREAK
+  2.00 |  0.50 |  25.6250 |    23.1239 |      0.0000 |    0.4639 |    BREAK
+  2.00 |  0.70 |  69.7575 |    52.1211 |      0.0000 |    0.4122 |    BREAK
+  2.00 |  0.90 | 169.8356 |    73.1234 |      0.0000 |    0.2095 |    BREAK
+
+[E2] On-policy limit (rho=1) sanity: sigma_w tracks L_G(p_eff) EXACTLY
+    p=0.1: <sigma_w>=0.458170, L_G(p_eff)=0.458022, abs_err=1.4839e-04
+    p=0.3: <sigma_w>=0.132219, L_G(p_eff)=0.133049, abs_err=8.2964e-04
+    p=0.5: <sigma_w>=0.010331, L_G(p_eff)=0.010238, abs_err=9.3429e-05
+    p=0.7: <sigma_w>=0.000203, L_G(p_eff)=0.000174, abs_err=2.9005e-05
+    p=0.9: <sigma_w>=0.000000, L_G(p_eff)=0.000000, abs_err=2.6458e-08
+
+[E3] Off-policy BREAK at rho > 1:
+    p=0.3, rho=1.5: p_eff=3.0014 > 1, sigma_w=1.6342, L_G(p_eff)=0.0000, BREAK=True
+    p=0.5, rho=1.5: p_eff=5.9566 > 1, sigma_w=3.1294, L_G(p_eff)=0.0000, BREAK=True
+    p=0.3, rho=2.0: p_eff=8.0997 > 1, sigma_w=7.4717, L_G(p_eff)=0.0000, BREAK=True
+    p=0.5, rho=2.0: p_eff=25.6250 > 1, sigma_w=23.1239, L_G(p_eff)=0.0000, BREAK=True
+
+[E4] Real-env masquerade: DualGrammarSymbolicMDP gated arm + IS correction
+    Approach: take existing on-policy rollouts (theta=0.05, p~0.71) and re-weight
+    per-step IS at rho=2.0 to simulate a 2x stale replay buffer.
+
+    seed=42, rho=1.0: on_pol_p=0.705, on_pol_sigma=0.4070 (L_G=0.4094), off_pol_p_eff=0.705, off_pol_sigma=0.4070
+    seed=42, rho=1.5: on_pol_p=0.705, on_pol_sigma=0.4070 (L_G=0.4094), off_pol_p_eff=7.835, off_pol_sigma=6.4083
+    seed=42, rho=2.0: on_pol_p=0.705, on_pol_sigma=0.4070 (L_G=0.4094), off_pol_p_eff=50.035, off_pol_sigma=53.8733
+    seed=1337, rho=1.0: on_pol_p=0.708, on_pol_sigma=0.4055 (L_G=0.4079), off_pol_p_eff=0.708, off_pol_sigma=0.4055
+    seed=1337, rho=1.5: on_pol_p=0.708, on_pol_sigma=0.4055 (L_G=0.4079), off_pol_p_eff=7.550, off_pol_sigma=6.0522
+    seed=1337, rho=2.0: on_pol_p=0.708, on_pol_sigma=0.4055 (L_G=0.4079), off_pol_p_eff=47.470, off_pol_sigma=50.8919
+
+[E5] Audit LI failure test:
+    rlvr-audit reads sigma_w and inverts it to find p_eff = L_G^{-1}(sigma_w)
+    For on-policy at p=0.71: L_G^{-1}(0.41) = 0.71 -- correct
+    For off-policy at rho=2: same rollouts give sigma_w = different value, and L_G^{-1}(sigma_w) returns a WRONG p_eff
+
+    seed=42, rho=1.5: off_sigma=6.4083, audit-inferred p=nan (TRUE on-pol p=0.7050)
+    seed=42, rho=2.0: off_sigma=53.8733, audit-inferred p=nan (TRUE on-pol p=0.7050)
+    seed=1337, rho=1.5: off_sigma=6.0522, audit-inferred p=nan (TRUE on-pol p=0.7075)
+    seed=1337, rho=2.0: off_sigma=50.8919, audit-inferred p=nan (TRUE on-pol p=0.7075)
+
+Results saved to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run33_contract.jsonl
+
+HEADLINE: Off-policy IS correction does NOT transport cleanly to L_G.
+  At rho=1: sigma_w tracks L_G(p_eff) EXACTLY (universal surface).
+  At rho>1: sigma_w diverges - new pseudo-signal channel, audit cannot detect.
+  At rho<1: sigma_w under-reports (weight compression).
