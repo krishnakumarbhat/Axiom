@@ -154,21 +154,68 @@ class DualGrammarSymbolicMDP:
         return self.state, reward, done, {
             "err": self.num_err(self.state), "steps": self.steps}
 
-    def rollout(self) -> float:
-        """One episode; terminal reward 1.0 iff final state verifies."""
+    def rollout(self, policy: Optional[str] = None,
+                policy_kwargs: Optional[Dict[str, float]] = None) -> float:
+        """One episode; terminal reward 1.0 iff final state verifies.
+
+        policy ∈ {None, "uniform", "rational", "epsilon_greedy",
+                  "softmax_q"} -- None preserves prior behavior (rational on
+        over_empowered arm else uniform random). policy_kwargs:
+          epsilon_greedy → {"epsilon": float in [0,1]}
+          softmax_q      → {"tau": float > 0, "delta": float >= 0}
+                           (rational when tau→0, uniform when tau→∞)
+        """
+        kw = dict(policy_kwargs or {})
+        if policy is None:
+            action_sel = lambda acts: ("infer_C" if (self.arm == "over_empowered"
+                                                     and "infer_C" in acts)
+                                       else self.rng.choice(acts))
+        elif policy == "uniform":
+            action_sel = lambda acts: self.rng.choice(acts)
+        elif policy == "rational":
+            action_sel = lambda acts: ("infer_C" if "infer_C" in acts
+                                       else self.rng.choice(acts))
+        elif policy == "epsilon_greedy":
+            eps = float(kw.get("epsilon", 0.0))
+            action_sel = lambda acts: ("infer_C" if "infer_C" in acts
+                                       and self.rng.random() > eps
+                                       else self.rng.choice(acts))
+        elif policy == "softmax_q":
+            tau = float(kw.get("tau", 1.0))
+            delta = float(kw.get("delta", 0.0))
+            # ponytail: synthetic Q-values with Q(infer_C) - Q(other) = delta.
+            # When delta > 0 and tau small, rational limit is recovered.
+            import math as _m
+            def _softmax(acts):
+                if "infer_C" in acts:
+                    w_inf = _m.exp(delta / tau) if tau > 0 else float("inf")
+                else:
+                    w_inf = 0.0
+                w_oth = 1.0
+                weights = [w_inf if a == "infer_C" else w_oth for a in acts]
+                s = sum(weights)
+                r = self.rng.random() * s
+                cum = 0.0
+                for a, w in zip(acts, weights):
+                    cum += w
+                    if cum >= r:
+                        return a
+                return acts[-1]
+            action_sel = _softmax
+        else:
+            raise ValueError(policy)
         self.reset()
         for _ in range(self.horizon):
             acts = self.actions()
-            # ponytail: over_empowered = rational policy always fires the
-            # available solver; a learned policy would learn this instantly.
-            action = "infer_C" if (self.arm == "over_empowered"
-                                   and "infer_C" in acts) else self.rng.choice(acts)
+            action = action_sel(acts)
             _, r, done, _ = self.step(action)
             if done:
                 break
         return 1.0 if self.solved(self.state) else 0.0
 
     def collect_group(self, n_groups: int = 150
+                      , policy: Optional[str] = None,
+                      policy_kwargs: Optional[Dict[str, float]] = None
                       ) -> Tuple[np.ndarray, float, float, float]:
         """GRPO-style groups.
 
@@ -177,7 +224,9 @@ class DualGrammarSymbolicMDP:
         """
         stds, means, rewards_all = [], [], []
         for _ in range(n_groups):
-            rewards = [self.rollout() for _ in range(self.group_size)]
+            rewards = [self.rollout(policy=policy,
+                                    policy_kwargs=policy_kwargs)
+                       for _ in range(self.group_size)]
             rewards_all.append(rewards)
             stds.append(float(np.std(rewards)))
             means.append(float(np.mean(rewards)))

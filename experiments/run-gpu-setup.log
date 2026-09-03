@@ -1,0 +1,213 @@
+WARNING: Ignoring invalid distribution -pencv-python (/media/pope/projecteo/python_libs/site-packages)
+WARNING: Ignoring invalid distribution -ympy (/media/pope/projecteo/python_libs)
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+paddlepaddle-gpu 3.3.0 requires cuda-python==13.0.3; platform_system == "Linux" and platform_machine == "x86_64", which is not installed.
+paddlepaddle-gpu 3.3.0 requires nvidia-cuda-cccl==13.0.85; platform_system == "Linux" and platform_machine == "x86_64", which is not installed.
+albucore 0.0.13 requires opencv-python-headless>=4.9.0.80, which is not installed.
+albumentations 1.4.10 requires opencv-python-headless>=4.9.0.80, which is not installed.
+asmtcdr 0.1.0 requires open3d>=0.17.0, which is not installed.
+easyocr 1.7.2 requires opencv-python-headless, which is not installed.
+nougat-ocr 0.1.17 requires opencv-python-headless, which is not installed.
+pdf2docx 0.5.8 requires opencv-python-headless>=4.5, which is not installed.
+qudida 0.0.4 requires opencv-python-headless>=4.0.1, which is not installed.
+surya-ocr 0.17.0 requires opencv-python-headless==4.11.0.86, which is not installed.
+litellm 1.82.6 requires fastuuid>=0.13.0, which is not installed.
+paddlepaddle-gpu 3.3.0 requires nvidia-cublas==13.0.2.14; platform_system == "Linux" and platform_machine == "x86_64", but you have nvidia-cublas 13.1.1.3 which is incompatible.
+paddlepaddle-gpu 3.3.0 requires nvidia-cuda-runtime==13.0.88; platform_system == "Linux" and platform_machine == "x86_64", but you have nvidia-cuda-runtime 13.0.96 which is incompatible.
+paddlepaddle-gpu 3.3.0 requires nvidia-cudnn-cu13==9.13.0.50; platform_system == "Linux" and platform_machine == "x86_64", but you have nvidia-cudnn-cu13 9.24.0.43 which is incompatible.
+paddlepaddle-gpu 3.3.0 requires nvidia-nccl-cu13==2.28.3; platform_system == "Linux" and platform_machine == "x86_64", but you have nvidia-nccl-cu13 2.30.7 which is incompatible.
+paddlepaddle-gpu 3.3.0 requires nvidia-nvjitlink==13.0.88; platform_system == "Linux" and platform_machine == "x86_64", but you have nvidia-nvjitlink 13.3.33 which is incompatible.
+albucore 0.0.13 requires numpy<2,>=1.24.4, but you have numpy 2.2.6 which is incompatible.
+albumentations 1.4.10 requires numpy<2,>=1.24.4, but you have numpy 2.2.6 which is incompatible.
+asmtcdr 0.1.0 requires numpy<2.0.0,>=1.23.0, but you have numpy 2.2.6 which is incompatible.
+chromadb 0.5.23 requires tokenizers<=0.20.3,>=0.13.2, but you have tokenizers 0.23.2 which is incompatible.
+fastembed 0.7.4 requires pillow<12.0,>=10.3.0; python_version >= "3.10" and python_version < "3.13", but you have pillow 12.3.0 which is incompatible.
+gtts 2.5.4 requires click<8.2,>=7.1, but you have click 8.5.0 which is incompatible.
+langchain 0.3.26 requires async-timeout<5.0.0,>=4.0.0; python_version < "3.11", but you have async-timeout 5.0.1 which is incompatible.
+langchain-chroma 0.2.6 requires chromadb>=1.0.20, but you have chromadb 0.5.23 which is incompatible.
+langchain-core 0.3.83 requires packaging<26.0.0,>=23.2.0, but you have packaging 26.3 which is incompatible.
+opentelemetry-exporter-otlp-proto-grpc 1.34.1 requires opentelemetry-exporter-otlp-proto-common==1.34.1, but you have opentelemetry-exporter-otlp-proto-common 1.44.0 which is incompatible.
+opentelemetry-exporter-otlp-proto-grpc 1.34.1 requires opentelemetry-proto==1.34.1, but you have opentelemetry-proto 1.44.0 which is incompatible.
+opentelemetry-exporter-otlp-proto-grpc 1.34.1 requires opentelemetry-sdk~=1.34.1, but you have opentelemetry-sdk 1.44.0 which is incompatible.
+opentelemetry-instrumentation 0.55b1 requires opentelemetry-semantic-conventions==0.55b1, but you have opentelemetry-semantic-conventions 0.65b0 which is incompatible.
+optimum-intel 1.26.1 requires transformers<4.56,>=4.45, but you have transformers 5.16.1 which is incompatible.
+optimum-onnx 0.0.3 requires transformers<4.56.0,>=4.36.0, but you have transformers 5.16.1 which is incompatible.
+paddlex 3.4.2 requires PyYAML==6.0.2, but you have pyyaml 6.0.3 which is incompatible.
+panda-gym 3.0.8 requires numpy<2, but you have numpy 2.2.6 which is incompatible.
+pytest-asyncio 1.4.0 requires pytest<10,>=8.4, but you have pytest 7.4.3 which is incompatible.
+surya-ocr 0.17.0 requires pillow<11.0.0,>=10.2.0, but you have pillow 12.3.0 which is incompatible.
+torchaudio 2.6.0+cu126 requires torch==2.6.0, but you have torch 2.14.0 which is incompatible.
+torchvision 0.26.0 requires torch==2.11.0, but you have torch 2.14.0 which is incompatible.
+unsloth 2026.8.19 requires datasets!=4.0.*,!=4.1.0,<4.4.0,>=3.4.1, but you have datasets 5.0.1 which is incompatible.
+unsloth 2026.8.19 requires torch<2.12.0,>=2.4.0, but you have torch 2.14.0 which is incompatible.
+unsloth 2026.8.19 requires transformers!=4.52.0,!=4.52.1,!=4.52.2,!=4.52.3,!=4.53.0,!=4.54.0,!=4.55.0,!=4.55.1,!=4.57.0,!=4.57.4,!=4.57.5,!=5.0.0,!=5.1.0,<=5.5.0,>=4.51.3, but you have transformers 5.16.1 which is incompatible.
+unsloth 2026.8.19 requires trl!=0.19.0,<=0.24.0,>=0.18.2, but you have trl 1.12.0 which is incompatible.
+unsloth-zoo 2026.8.13 requires datasets!=4.0.*,!=4.1.0,<4.4.0,>=3.4.1, but you have datasets 5.0.1 which is incompatible.
+unsloth-zoo 2026.8.13 requires torch<2.13.0,>=2.4.0; sys_platform != "darwin" or platform_machine != "arm64", but you have torch 2.14.0 which is incompatible.
+unsloth-zoo 2026.8.13 requires transformers!=4.52.0,!=4.52.1,!=4.52.2,!=4.52.3,!=4.53.0,!=4.54.0,!=4.55.0,!=4.55.1,!=4.57.4,!=4.57.5,!=5.0.0,!=5.1.0,<=5.5.0,>=4.51.3, but you have transformers 5.16.1 which is incompatible.
+unsloth-zoo 2026.8.13 requires trl!=0.19.0,<=0.24.0,>=0.18.2; sys_platform != "darwin" or platform_machine != "arm64", but you have trl 1.12.0 which is incompatible.
+xformers 0.0.31.post1 requires torch==2.7.1, but you have torch 2.14.0 which is incompatible.
+fastmcp 3.2.4 requires python-dotenv>=1.1.0, but you have python-dotenv 1.0.0 which is incompatible.
+fastmcp 3.2.4 requires uvicorn>=0.35, but you have uvicorn 0.34.3 which is incompatible.
+google-adk 1.31.1 requires opentelemetry-api<1.39.0,>=1.36.0, but you have opentelemetry-api 1.44.0 which is incompatible.
+google-adk 1.31.1 requires opentelemetry-sdk<1.39.0,>=1.36.0, but you have opentelemetry-sdk 1.44.0 which is incompatible.
+google-adk 1.31.1 requires starlette<1.0.0,>=0.49.1, but you have starlette 1.6.0 which is incompatible.
+google-adk 1.31.1 requires websockets<16.0.0,>=15.0.1, but you have websockets 16.1.1 which is incompatible.
+google-cloud-aiplatform 1.165.1 requires protobuf!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,<7.0.0,>=3.20.2, but you have protobuf 7.36.0 which is incompatible.
+opentelemetry-exporter-otlp-proto-http 1.38.0 requires opentelemetry-exporter-otlp-proto-common==1.38.0, but you have opentelemetry-exporter-otlp-proto-common 1.44.0 which is incompatible.
+opentelemetry-exporter-otlp-proto-http 1.38.0 requires opentelemetry-proto==1.38.0, but you have opentelemetry-proto 1.44.0 which is incompatible.
+opentelemetry-exporter-otlp-proto-http 1.38.0 requires opentelemetry-sdk~=1.38.0, but you have opentelemetry-sdk 1.44.0 which is incompatible.
+opentelemetry-instrumentation-sqlalchemy 0.59b0 requires opentelemetry-instrumentation==0.59b0, but you have opentelemetry-instrumentation 0.55b1 which is incompatible.
+opentelemetry-instrumentation-sqlalchemy 0.59b0 requires opentelemetry-semantic-conventions==0.59b0, but you have opentelemetry-semantic-conventions 0.65b0 which is incompatible.
+pyiceberg 0.11.1 requires rich<15.0.0,>=10.11.0, but you have rich 15.0.0 which is incompatible.
+realtime 2.28.2 requires websockets<16,>=11, but you have websockets 16.1.1 which is incompatible.
+traceloop-sdk 0.60.0 requires opentelemetry-exporter-otlp-proto-grpc<2,>=1.38.0, but you have opentelemetry-exporter-otlp-proto-grpc 1.34.1 which is incompatible.
+colcon-core 0.21.0 requires setuptools<80,>=30.3.0, but you have setuptools 84.0.0 which is incompatible.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/pytz already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/pytz-2026.3.post1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_cusparselt_cu13-0.8.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/mpmath already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/mpmath-1.3.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/cuda_toolkit-13.0.3.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/xxhash already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/xxhash-4.0.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/urllib3 already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/urllib3-2.7.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/tzdata already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/tzdata-2026.3.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/typing_extensions.py already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/typing_extensions-4.16.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/__pycache__ already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/triton already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/tqdm already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/tqdm-4.70.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/isympy.py already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/sympy already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/sympy-1.14.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/six.py already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/six-1.17.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/shellingham already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/shellingham-1.5.4.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/distutils-precedence.pth already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/_distutils_hack already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/setuptools already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/setuptools-84.0.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/safetensors already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/safetensors-0.8.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/regex already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/_yaml already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/yaml already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/pyyaml-6.0.3.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/pygments already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/pygments-2.21.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/pyarrow already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/pyarrow-25.0.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/psutil already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/psutil-7.2.2.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/propcache already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/propcache-0.5.2.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/packaging already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/packaging-26.3.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_nvtx-13.0.85.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_nvshmem_cu13-3.4.5.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_nvjitlink-13.3.33.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_curand-10.4.0.35.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_cufile-1.15.1.6.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_cuda_runtime-13.0.96.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_cuda_nvrtc-13.0.88.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_cuda_cupti-13.0.85.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/numpy already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/numpy-2.2.6.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/numpy.libs already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/networkx already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/networkx-3.4.2.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/mdurl already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/mdurl-0.1.2.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/markupsafe already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/markupsafe-3.0.3.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/idna already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/idna-3.19.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/hf_xet already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/hf_xet-1.6.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/h11 already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/h11-0.16.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/fsspec already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/frozenlist already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/frozenlist-1.8.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/filelock already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/dill already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/dill-0.4.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/cuda already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/click already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/charset_normalizer already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/charset_normalizer-3.5.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/certifi already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/certifi-2026.7.22.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/attr already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/attrs already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/attrs-26.1.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/async_timeout already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/async_timeout-5.0.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/annotated_doc-0.0.5.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/annotated_doc already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/aiohappyeyeballs already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/aiohappyeyeballs-2.7.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/requests already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/requests-2.34.2.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/dateutil already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/python_dateutil-2.9.0.post0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_cusparse-12.6.3.3.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_cufft-12.0.0.61.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_cublas-13.1.1.3.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/_multiprocess already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/multiprocess already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/multiprocess-0.70.19.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/multidict already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/multidict-6.7.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/markdown_it already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/markdown_it_py-4.2.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/jinja2 already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/jinja2-3.1.6.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/httpcore already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/httpcore-1.0.9.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/exceptiongroup already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/exceptiongroup-1.3.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/cuda_bindings-13.3.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/aiosignal already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/aiosignal-1.4.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/yarl already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/yarl-1.24.5.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/rich already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/rich-15.0.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/pandas already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/pandas-2.3.3.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/nvidia_cusolver-12.0.4.66.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/anyio already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/typer already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/httpx already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/httpx-0.28.1.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/aiohttp already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/aiohttp-3.14.3.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/functorch already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/torch already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/torchgen already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/huggingface_hub already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/tokenizers already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/datasets already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/bitsandbytes already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/accelerate already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/accelerate-1.14.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/transformers already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/trl already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/peft already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/peft-0.20.0.dist-info already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/bin already exists. Specify --upgrade to force replacement.
+WARNING: Target directory /media/pope/projecteo/python_libs/site-packages/share already exists. Specify --upgrade to force replacement.
+
+[notice] A new release of pip is available: 25.3 -> 26.2.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+---PIP DONE---
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 10 files:  10%|█         | 1/10 [00:00<00:03,  2.94it/s]Fetching 10 files:  20%|██        | 2/10 [00:00<00:01,  4.37it/s]Fetching 10 files:  40%|████      | 4/10 [00:00<00:00,  8.25it/s]Fetching 10 files:  70%|███████   | 7/10 [00:00<00:00, 13.19it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:01<00:00,  8.29it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:19<00:00,  8.29it/s]Fetching 10 files: 100%|██████████| 10/10 [02:43<00:00, 32.76s/it]Fetching 10 files: 100%|██████████| 10/10 [02:43<00:00, 16.33s/it]
+MODEL AT /home/pope/.cache/huggingface/hub/models--Qwen--Qwen2.5-Math-1.5B/snapshots/4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2

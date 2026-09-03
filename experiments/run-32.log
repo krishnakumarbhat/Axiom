@@ -1,0 +1,73 @@
+[SETUP] C25: Policy-Class Invariance of Universal Signal Surface
+  seeds=[42, 1337] G=8 H=8 n_groups=200
+[S1] seed=42: |A|=6 (incl. infer_C: False)
+[S1] closed-form q_eff verified: uniform=0.1667, softmax(0.1)=1.0000, softmax(20.0)=0.2043
+[S1] seed=1337: |A|=7 (incl. infer_C: True)
+[S1] closed-form q_eff verified: uniform=0.1429, softmax(0.1)=1.0000, softmax(20.0)=0.1763
+[S2] L_G depends on p only (verified at 5 p-points, all >0)
+
+[A] POLICY SWEEP over uniform + epsilon_greedy + softmax:
+  uniform      arm=gated            theta=0.05 pk={} s42: p_hat=0.707 sigma=0.415 dev/tol=0.20
+  uniform      arm=gated            theta=0.05 pk={} s1337: p_hat=0.696 sigma=0.418 dev/tol=0.12
+  uniform      arm=gated            theta=0.50 pk={} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  uniform      arm=gated            theta=0.50 pk={} s1337: p_hat=0.696 sigma=0.418 dev/tol=0.12
+  eps_greedy   arm=gated            theta=0.50 pk={'epsilon': 0.1} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  eps_greedy   arm=gated            theta=0.50 pk={'epsilon': 0.1} s1337: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  eps_greedy   arm=gated            theta=0.50 pk={'epsilon': 0.3} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  eps_greedy   arm=gated            theta=0.50 pk={'epsilon': 0.3} s1337: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  eps_greedy   arm=gated            theta=0.50 pk={'epsilon': 0.5} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  eps_greedy   arm=gated            theta=0.50 pk={'epsilon': 0.5} s1337: p_hat=0.999 sigma=0.003 dev/tol=0.00
+  eps_greedy   arm=gated            theta=0.50 pk={'epsilon': 0.7} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  eps_greedy   arm=gated            theta=0.50 pk={'epsilon': 0.7} s1337: p_hat=0.984 sigma=0.040 dev/tol=0.01
+  eps_greedy   arm=gated            theta=0.50 pk={'epsilon': 0.9} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  eps_greedy   arm=gated            theta=0.50 pk={'epsilon': 0.9} s1337: p_hat=0.871 sigma=0.254 dev/tol=0.01
+  softmax      arm=gated            theta=0.50 pk={'tau': 0.1, 'delta': 5.0} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=gated            theta=0.50 pk={'tau': 0.1, 'delta': 5.0} s1337: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=gated            theta=0.50 pk={'tau': 0.5, 'delta': 5.0} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=gated            theta=0.50 pk={'tau': 0.5, 'delta': 5.0} s1337: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=gated            theta=0.50 pk={'tau': 1.0, 'delta': 5.0} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=gated            theta=0.50 pk={'tau': 1.0, 'delta': 5.0} s1337: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=gated            theta=0.50 pk={'tau': 5.0, 'delta': 5.0} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=gated            theta=0.50 pk={'tau': 5.0, 'delta': 5.0} s1337: p_hat=0.956 sigma=0.101 dev/tol=0.10
+  softmax      arm=gated            theta=0.50 pk={'tau': 10.0, 'delta': 5.0} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=gated            theta=0.50 pk={'tau': 10.0, 'delta': 5.0} s1337: p_hat=0.861 sigma=0.267 dev/tol=0.00
+  softmax      arm=gated            theta=0.50 pk={'tau': 30.0, 'delta': 5.0} s42: p_hat=0.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=gated            theta=0.50 pk={'tau': 30.0, 'delta': 5.0} s1337: p_hat=0.762 sigma=0.373 dev/tol=0.06
+  uniform      arm=over_empowered   theta=0.05 pk={} s42: p_hat=0.707 sigma=0.415 dev/tol=0.20
+  uniform      arm=over_empowered   theta=0.05 pk={} s1337: p_hat=0.696 sigma=0.418 dev/tol=0.12
+  uniform      arm=over_empowered   theta=0.50 pk={} s42: p_hat=0.707 sigma=0.415 dev/tol=0.20
+  uniform      arm=over_empowered   theta=0.50 pk={} s1337: p_hat=0.696 sigma=0.418 dev/tol=0.12
+  eps_greedy   arm=over_empowered   theta=0.50 pk={'epsilon': 0.1} s42: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  eps_greedy   arm=over_empowered   theta=0.50 pk={'epsilon': 0.1} s1337: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  eps_greedy   arm=over_empowered   theta=0.50 pk={'epsilon': 0.3} s42: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  eps_greedy   arm=over_empowered   theta=0.50 pk={'epsilon': 0.3} s1337: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  eps_greedy   arm=over_empowered   theta=0.50 pk={'epsilon': 0.5} s42: p_hat=0.999 sigma=0.002 dev/tol=0.00
+  eps_greedy   arm=over_empowered   theta=0.50 pk={'epsilon': 0.5} s1337: p_hat=0.999 sigma=0.003 dev/tol=0.00
+  eps_greedy   arm=over_empowered   theta=0.50 pk={'epsilon': 0.7} s42: p_hat=0.978 sigma=0.055 dev/tol=0.04
+  eps_greedy   arm=over_empowered   theta=0.50 pk={'epsilon': 0.7} s1337: p_hat=0.984 sigma=0.040 dev/tol=0.01
+  eps_greedy   arm=over_empowered   theta=0.50 pk={'epsilon': 0.9} s42: p_hat=0.879 sigma=0.240 dev/tol=0.04
+  eps_greedy   arm=over_empowered   theta=0.50 pk={'epsilon': 0.9} s1337: p_hat=0.871 sigma=0.254 dev/tol=0.01
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 0.1, 'delta': 5.0} s42: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 0.1, 'delta': 5.0} s1337: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 0.5, 'delta': 5.0} s42: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 0.5, 'delta': 5.0} s1337: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 1.0, 'delta': 5.0} s42: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 1.0, 'delta': 5.0} s1337: p_hat=1.000 sigma=0.000 dev/tol=0.00
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 5.0, 'delta': 5.0} s42: p_hat=0.949 sigma=0.122 dev/tol=0.07
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 5.0, 'delta': 5.0} s1337: p_hat=0.956 sigma=0.101 dev/tol=0.10
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 10.0, 'delta': 5.0} s42: p_hat=0.848 sigma=0.285 dev/tol=0.02
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 10.0, 'delta': 5.0} s1337: p_hat=0.861 sigma=0.267 dev/tol=0.00
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 30.0, 'delta': 5.0} s42: p_hat=0.744 sigma=0.377 dev/tol=0.17
+  softmax      arm=over_empowered   theta=0.50 pk={'tau': 30.0, 'delta': 5.0} s1337: p_hat=0.762 sigma=0.373 dev/tol=0.06
+
+[B] q_eff → p_hat transport check:
+[B] transport closed-form validated at all 52 points
+
+[C] MIXED-POLICY BATCH test:
+  mixed-policy seed42: p_hat=0.000 sigma=0.000 L(p_hat)=0.000 dev=0.0000 tol=0.0000
+  mixed-policy seed1337: p_hat=0.896 sigma=0.224 L(p_hat)=0.217 dev=0.0078 tol=0.0516
+
+[D] CROSS-POLICY MATCHED-PAIR collapse:
+[D] cross-policy matched-pair worst delta/4SE = 0.15 over 122 pairs across 13 p_hat bins
+
+RUN32 VERDICT: ALL GREEN — universal signal surface L_G(p) is POLICY-CLASS INVARIANT: uniform, epsilon-greedy, and softmax-Q policies on the SAME env grammar all collapse onto the same finite-G curve; mixed-policy batches follow L_G at their policy-weighted p_hat. Policy signature does not leak into sigma_G beyond the scalar operating point p.
