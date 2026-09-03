@@ -1,0 +1,14 @@
+numpy>=1.24
+scipy>=1.10
+sympy>=1.12
+matplotlib>=3.7
+
+# Optional — for the LLM row (runs 6–9, requires model.safetensors)
+torch>=2.0
+transformers>=4.36
+peft>=0.7
+bitsandbytes>=0.41
+accelerate>=0.24
+
+# Optional — for building the paper
+# tectonic (system package, not pip) compiles .tex to PDF
