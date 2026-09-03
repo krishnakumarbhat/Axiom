@@ -1,0 +1,101 @@
+=== C28 Per-Step Weight-Schedule Transport on the Universal Surface ===
+
+[S1] Symbolic derivation (sympy):
+  Var_D_simplified: p*(1 - p)*Sum(w[t]**2, (t, 0, H - 1))
+  E_sig2_formula: p*(-p + 1 + p/G - 1/G)*Sum(w[t]**2, (t, 0, H - 1))
+  Var_D_depends_on: p, sum_t w(t)^2 (only)
+  E_sig2_depends_on: p, sum_t w(t)^2, G (only)
+
+[S2] Schedule audit table:
+               all_ones_terminal  l1=8.000  l2^2=8.0000  range=[1.00, 1.00]  flat=True  2-atom=False
+                  flat_mean_pool  l1=1.000  l2^2=0.1250  range=[0.12, 0.12]  flat=True  2-atom=False
+                spike_first_step  l1=1.000  l2^2=1.0000  range=[0.00, 1.00]  flat=False  2-atom=True
+                 spike_last_step  l1=1.000  l2^2=1.0000  range=[0.00, 1.00]  flat=False  2-atom=True
+                  spike_mid_step  l1=1.000  l2^2=1.0000  range=[0.00, 1.00]  flat=False  2-atom=True
+           linear_decay_1_to_125  l1=4.500  l2^2=3.1875  range=[0.12, 1.00]  flat=False  2-atom=False
+              linear_ramp_0_to_1  l1=4.000  l2^2=2.8571  range=[0.00, 1.00]  flat=False  2-atom=False
+                  geometric_g0.9  l1=5.695  l2^2=4.2879  range=[0.48, 1.00]  flat=False  2-atom=False
+                  geometric_g0.5  l1=1.992  l2^2=1.3333  range=[0.01, 1.00]  flat=False  2-atom=False
+          reverse_geometric_g0.9  l1=5.695  l2^2=4.2879  range=[0.48, 1.00]  flat=False  2-atom=False
+                oscillating_1_-1  l1=8.000  l2^2=8.0000  range=[-1.00, 1.00]  flat=False  2-atom=False
+
+[E1] MC sweep over schedules x p-grid x seeds (n_groups=100k):
+  110 cells. Worst rel_err E[sigma^2]: 4.3849e-03
+
+  At p=0.5 (H=8 G=8):
+                        schedule      l2^2    MC sigma    MC E[sig2]  pred E[sig2]
+               all_ones_terminal    8.0000      1.2808        1.7512        1.7500
+                  flat_mean_pool    0.1250      0.1601        0.0274        0.0273
+                spike_first_step    1.0000      0.4639        0.2187        0.2188
+                 spike_last_step    1.0000      0.4639        0.2187        0.2188
+                  spike_mid_step    1.0000      0.4639        0.2187        0.2188
+           linear_decay_1_to_125    3.1875      0.8102        0.6975        0.6973
+              linear_ramp_0_to_1    2.8571      0.7673        0.6247        0.6250
+                  geometric_g0.9    4.2879      0.9384        0.9386        0.9380
+                  geometric_g0.5    1.3333      0.5299        0.2914        0.2917
+          reverse_geometric_g0.9    4.2879      0.9382        0.9384        0.9380
+                oscillating_1_-1    8.0000      1.2811        1.7516        1.7500
+
+[E2] Schedule manifold at p=0.5 (G=8 H=8 n_groups=500k):
+               all_ones_terminal  l2^2= 8.0000  MC sigma=1.2809  pred=1.3229
+                  flat_mean_pool  l2^2= 0.1250  MC sigma=0.1601  pred=0.1654
+                spike_first_step  l2^2= 1.0000  MC sigma=0.4639  pred=0.4677
+                 spike_last_step  l2^2= 1.0000  MC sigma=0.4638  pred=0.4677
+                  spike_mid_step  l2^2= 1.0000  MC sigma=0.4639  pred=0.4677
+           linear_decay_1_to_125  l2^2= 3.1875  MC sigma=0.8102  pred=0.8350
+              linear_ramp_0_to_1  l2^2= 2.8571  MC sigma=0.7677  pred=0.7906
+                  geometric_g0.9  l2^2= 4.2879  MC sigma=0.9384  pred=0.9685
+                  geometric_g0.5  l2^2= 1.3333  MC sigma=0.5300  pred=0.5401
+          reverse_geometric_g0.9  l2^2= 4.2879  MC sigma=0.9384  pred=0.9685
+                oscillating_1_-1  l2^2= 8.0000  MC sigma=1.2796  pred=1.3229
+  L_G(0.5) reference = 0.4639 (only valid for flat w with ||w||^2 = 1/H = 0.125)
+  Sigma range across schedules at fixed p=0.5: 0.1601 - 1.2809
+  Factor spread at single p: 8.00x
+
+[S2] Invariance at spike (single-step) schedules recovers L_G(p):
+                  all_ones_terminal  l2^2= 8.0000  spike=False  MC=1.2809  L_G(0.5)=0.4639
+                     flat_mean_pool  l2^2= 0.1250  spike=False  MC=0.1601  L_G(0.5)=0.4639
+  **               spike_first_step  l2^2= 1.0000  spike=True  MC=0.4639  L_G(0.5)=0.4639
+  **                spike_last_step  l2^2= 1.0000  spike=True  MC=0.4638  L_G(0.5)=0.4639
+  **                 spike_mid_step  l2^2= 1.0000  spike=True  MC=0.4639  L_G(0.5)=0.4639
+              linear_decay_1_to_125  l2^2= 3.1875  spike=False  MC=0.8102  L_G(0.5)=0.4639
+                 linear_ramp_0_to_1  l2^2= 2.8571  spike=False  MC=0.7677  L_G(0.5)=0.4639
+                     geometric_g0.9  l2^2= 4.2879  spike=False  MC=0.9384  L_G(0.5)=0.4639
+                     geometric_g0.5  l2^2= 1.3333  spike=False  MC=0.5300  L_G(0.5)=0.4639
+             reverse_geometric_g0.9  l2^2= 4.2879  spike=False  MC=0.9384  L_G(0.5)=0.4639
+                   oscillating_1_-1  l2^2= 8.0000  spike=False  MC=1.2796  L_G(0.5)=0.4639
+
+[E3] Real-env masquerade: same rollouts, two schedules, two sigma readings:
+               all_ones_terminal vs                 flat_mean_pool  sigma_a=1.2886  sigma_b=0.1611  ratio(b/a)=0.0156  pred_ratio=0.0156
+                spike_first_step vs                 flat_mean_pool  sigma_a=0.4633  sigma_b=0.1611  ratio(b/a)=0.1268  pred_ratio=0.1250
+                  geometric_g0.9 vs               spike_first_step  sigma_a=0.9396  sigma_b=0.4633  ratio(b/a)=0.2313  pred_ratio=0.2332
+           linear_decay_1_to_125 vs                 geometric_g0.5  sigma_a=0.8074  sigma_b=0.5257  ratio(b/a)=0.4130  pred_ratio=0.4183
+
+[S4] T7 audit statistic recovery: ||w||_2 from (sigma, p):
+               all_ones_terminal  true_l2= 2.8284  recovered_l2= 2.7385  rel_err=0.0318
+                  flat_mean_pool  true_l2= 0.3536  recovered_l2= 0.3423  rel_err=0.0318
+                spike_first_step  true_l2= 1.0000  recovered_l2= 0.9919  rel_err=0.0081
+                 spike_last_step  true_l2= 1.0000  recovered_l2= 0.9918  rel_err=0.0082
+                  spike_mid_step  true_l2= 1.0000  recovered_l2= 0.9918  rel_err=0.0082
+           linear_decay_1_to_125  true_l2= 1.7854  recovered_l2= 1.7324  rel_err=0.0297
+              linear_ramp_0_to_1  true_l2= 1.6903  recovered_l2= 1.6406  rel_err=0.0294
+                  geometric_g0.9  true_l2= 2.0707  recovered_l2= 2.0065  rel_err=0.0310
+                  geometric_g0.5  true_l2= 1.1547  recovered_l2= 1.1330  rel_err=0.0188
+          reverse_geometric_g0.9  true_l2= 2.0707  recovered_l2= 2.0060  rel_err=0.0313
+                oscillating_1_-1  true_l2= 2.8284  recovered_l2= 2.7391  rel_err=0.0316
+  Worst rel_err: 0.0318
+
+======================================================================
+HEADLINE: C28 establishes the per-step weight schedule w(t) as a NEW
+variance-structural axis. The C15 universal signal surface L_G(p)
+is the FLAT-SCHEDULE special case. The general surface is 2-D over
+(p, ||w||_2) with the closed-form law:
+   E[sigma_hat^2] = p(1-p) * ||w||^2_2 * (G-1)/G      [EXACT]
+At p=0.5, G=8, schedules range from flat 1/H (sigma=0.16) to
+all-ones (sigma=1.28) - an 8x spread at a SINGLE operating point p.
+The audit's (T1, T2, T3, T4c, T4d, T4e) from C20/C24 cannot see this.
+T7 = ||w||_2 estimate from PRM trace DOES recover it.
+14-FACTOR methodology corollary closed: +PER-STEP WEIGHT SCHEDULE.
+======================================================================
+
+Results saved to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run35_contract.jsonl
