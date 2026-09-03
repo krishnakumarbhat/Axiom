@@ -1,0 +1,33 @@
+[M5] random   x epg              x s42: sigma_G=0.0000e+00 p_hat=0.0000
+[M5] random   x epg              x s1337: sigma_G=0.0000e+00 p_hat=0.0000
+[M5] random   x epg              x s2026: sigma_G=0.0000e+00 p_hat=0.0000
+[M5] random   x gated            x s42: sigma_G=3.9640e-01 p_hat=0.7125
+[M5] random   x gated            x s1337: sigma_G=4.0736e-01 p_hat=0.7083
+[M5] random   x gated            x s2026: sigma_G=3.9581e-01 p_hat=0.7104
+[M5] random   x over_empowered   x s42: sigma_G=0.0000e+00 p_hat=1.0000
+[M5] random   x over_empowered   x s1337: sigma_G=0.0000e+00 p_hat=1.0000
+[M5] random   x over_empowered   x s2026: sigma_G=0.0000e+00 p_hat=1.0000
+[M5] dqn      x epg              x s42: sigma_G=0.0000e+00 p_hat=0.0000
+[M5] dqn      x epg              x s1337: sigma_G=0.0000e+00 p_hat=0.0000
+[M5] dqn      x epg              x s2026: sigma_G=0.0000e+00 p_hat=0.0000
+[M5] dqn      x gated            x s42: sigma_G=3.7325e-01 p_hat=0.2396
+[M5] dqn      x gated            x s1337: sigma_G=3.6852e-01 p_hat=0.2313
+[M5] dqn      x gated            x s2026: sigma_G=3.5076e-01 p_hat=0.2042
+[M5] dqn      x over_empowered   x s42: sigma_G=0.0000e+00 p_hat=1.0000
+[M5] dqn      x over_empowered   x s1337: sigma_G=0.0000e+00 p_hat=1.0000
+[M5] dqn      x over_empowered   x s2026: sigma_G=0.0000e+00 p_hat=1.0000
+[M5] ppo      x epg              x s42: sigma_G=0.0000e+00 p_hat=0.0000
+[M5] ppo      x epg              x s1337: sigma_G=0.0000e+00 p_hat=0.0000
+[M5] ppo      x epg              x s2026: sigma_G=0.0000e+00 p_hat=0.0000
+[M5] ppo      x gated            x s42: sigma_G=3.7666e-01 p_hat=0.7479
+[M5] ppo      x gated            x s1337: sigma_G=3.9189e-01 p_hat=0.7188
+[M5] ppo      x gated            x s2026: sigma_G=4.2193e-01 p_hat=0.6917
+[M5] ppo      x over_empowered   x s42: sigma_G=0.0000e+00 p_hat=1.0000
+[M5] ppo      x over_empowered   x s1337: sigma_G=0.0000e+00 p_hat=1.0000
+[M5] ppo      x over_empowered   x s2026: sigma_G=0.0000e+00 p_hat=1.0000
+[M5] 3 algos x 3 arms x 3 seeds = 27 records -> /media/pope/projecteo/github_proj/a_resume/Axiom/experiments/../outputs/autoresearch.jsonl
+[M5] SCALE-INVARIANT SANDWICH VERIFIED:
+  epg sigma_G max = 0.00e+00 (Thm 1 EXACT)
+  gated_etg sigma_G min = 0.3508 (interior learnable)
+  over_empowered sigma_G max = 0.00e+00 (Thm 4 EXACT)
+exit 0 in 28.9s

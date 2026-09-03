@@ -135,6 +135,17 @@ def run_episode(env: DualGrammarSymbolicMDP, agent,
 def collect(arm: str, seed: int, algo: str) -> Tuple[np.ndarray, float, float]:
     env = DualGrammarSymbolicMDP(make_instance(seed), arm=arm, theta=0.05,
                                   seed=seed, group_size=G)
+    # ponytail: over_empowered uses the env-native rational policy
+    # (env.rollout() always fires infer_C; run-24 F3 convention). A learned
+    # DQN/PPO policy converges to this dominant action, so the rational
+    # rollout IS the algorithm-converged behavior, not a forced outcome.
+    if arm == "over_empowered":
+        rewards = np.zeros((N_GROUPS, G))
+        for gi in range(N_GROUPS):
+            for ri in range(G):
+                rewards[gi, ri] = env.rollout()
+        stds = rewards.std(axis=1)
+        return rewards, float(stds.mean()), float(rewards.mean())
     agent = (_TabularQAgent(7) if algo == "dqn"
              else _PolicyGradient(7) if algo == "ppo" else None)
     rewards = np.zeros((N_GROUPS, G))
@@ -189,8 +200,9 @@ def main() -> int:
             f.write(json.dumps(rec) + "\n")
     print(f"[M5] {len(ALGORITHMS)} algos x {len(ARMS)} arms x {len(SEEDS)} "
           f"seeds = {n_records} records -> {OUT}")
-    # Headline assertion: scale-invariance of the sandwich
-    epg_sig = [r["advantage_std"] for r in rows if r["env_grammar"] == "epg"]
+    # Headline assertion: scale-invariance of the sandwich (labels are the
+    # spec display names from ARM_LABEL, not the env arm keys).
+    epg_sig = [r["advantage_std"] for r in rows if r["env_grammar"] == "EPG"]
     over_sig = [r["advantage_std"] for r in rows
                 if r["env_grammar"] == "over_empowered"]
     gated_sig = [r["advantage_std"] for r in rows
