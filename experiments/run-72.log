@@ -1,0 +1,3 @@
+Wrote 30 records to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run72_c72_soft_partition_indicator.jsonl
+Verdict: all_pass=True, H1 3/3, H3 bootstrap_pass=True, H4 t22_soft=True
+T22_soft per seed: {'S1': 'infer_C', 'S2': 'infer_C', 'S3': 'infer_C'}
