@@ -1,0 +1,50 @@
+=== C55 Seed-Basin Mechanism Decomposition on the C54 Conifold (v3) ===
+Strategy: WITHIN-STEP ENTROPY-STRUCTURE × EARLY-STOPPING DYNAMICS
+Basin = sign(H_solved[5] - H_solved[6]) > 0 (boundary entropy-flip)
+
+=== [S1] Within-step entropy profile per seed ===
+S1: H_solved[5,6]=1.8857,1.8879 diff=-0.0023 (no-basin)
+S2: H_solved[5,6]=1.8942,1.9279 diff=-0.0337 (no-basin)
+S3: H_solved[5,6]=1.9352,1.9050 diff=+0.0302 (BASIN)
+
+=== [S2] Early-stopping dynamics ===
+S1: median_solved_t_stop=4, mean_solved=5.24
+S2: median_solved_t_stop=5, mean_solved=5.75
+S3: median_solved_t_stop=5, mean_solved=5.42
+
+=== [S3] TVD/JSD per-step profiles ===
+S1: TVD_argmax=6, JSD_argmax=6 (TVD_diff=-0.0702, JSD_diff=-0.0394)
+S2: TVD_argmax=5, JSD_argmax=5 (TVD_diff=+0.0791, JSD_diff=+0.0314)
+S3: TVD_argmax=5, JSD_argmax=6 *FLIP* (TVD_diff=+0.0373, JSD_diff=-0.0139)
+
+=== [S4] Basin diagnostic ===
+S1: H_solved[5]-H_solved[6]=-0.0023 -> NOT in basin
+S2: H_solved[5]-H_solved[6]=-0.0337 -> NOT in basin
+S3: H_solved[5]-H_solved[6]=+0.0302 -> IN BASIN
+
+=== [S5] Basin <-> C52 narrow-margin flip correspondence ===
+S1: in_basin=False, C52 flip present=False, correspondence=True
+S2: in_basin=False, C52 flip present=False, correspondence=True
+S3: in_basin=True, C52 flip present=True, correspondence=True
+
+=== [S6] Truncation counterfactual ===
+S1: median_stop=4, diff_truncated=-0.0023, diff_orig=-0.0023, flips_to_basin=False
+S2: median_stop=5, diff_truncated=-0.0337, diff_orig=-0.0337, flips_to_basin=False
+S3: median_stop=5, diff_truncated=+0.0302, diff_orig=+0.0302, flips_to_basin=False
+
+=== [S7] Synthetic iid-on-policy null ===
+Synthetic H_solved[5,6]=1.5930,1.5949 diff=-0.0019
+Synthetic range: 0.005386
+
+=== [S8] Hypothesis assertions ===
+[H1] BASIN DIAGNOSTIC: S3 in basin (diff>0), S1+S2 not (diff<=0) -> S1=-0.0023, S2=-0.0337, S3=+0.0302 -> PASS
+[H2] BASIN <-> C52 FLIP CORRESPONDENCE: every seed -> PASS
+[H3] SYNTHETIC iid-on-policy has H_solved[5]-H_solved[6] ~ 0: synth_diff=-0.0019 -> PASS
+[H4] REAL/SYNTH max diff > 0.01 (real has entropy structure): max_real_diff=+0.0337, synth_diff=-0.0019 -> PASS
+[H5] S3 truncated SOLVED trajectories STILL in basin: trunc_diff=+0.0302 -> PASS
+[H6] TRUNCATION INDUCES basin signature on at least one of S1+S2: S1 no flip, S2 no flip -> FAIL
+[H7] REAL/SYNTH H_solved range ratio > 5x (real per-step entropy profile is structural): ratio=9.4x -> PASS
+
+OVERALL: H1=True, H2=True, H3=True, H4=True, H5=True, H6=False, H7=True -> all_pass=False
+
+Wrote 4 records to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run55_c55_seed_basin_mechanism.jsonl
