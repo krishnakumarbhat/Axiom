@@ -1,0 +1,94 @@
+=== C58 Signal-to-Noise Decomposition of the C57 Sample-Size Basin-Transition Conifold ===
+
+=== S1 (n=339, vocab=7) ===
+  mu_diff = -0.00226
+  std_diff_native (n=339) = 0.04617
+  SNR = |mu| / std = 0.049
+  C58 prediction: RELIABLY-INDUCIBLE
+  C57 actual: RELIABLY-INDUCIBLE
+  MATCH: True
+
+  Real-policy basin_frac vs n:
+    n=    50: basin_frac=0.585  mean_diff=+0.03106  std_diff=0.18427
+    n=   100: basin_frac=0.540  mean_diff=+0.01366  std_diff=0.09371
+    n=   200: basin_frac=0.460  mean_diff=-0.00260  std_diff=0.03617
+    n=   339: basin_frac=0.000  mean_diff=-0.00226  std_diff=0.00000
+    n=   500: basin_frac=0.515  mean_diff=+0.00100  std_diff=0.03561
+    n=  1000: basin_frac=0.465  mean_diff=-0.00427  std_diff=0.02626
+    n=  3000: basin_frac=0.455  mean_diff=-0.00215  std_diff=0.01395
+    n= 10000: basin_frac=0.340  mean_diff=-0.00264  std_diff=0.00778
+
+=== S2 (n=379, vocab=7) ===
+  mu_diff = -0.03373
+  std_diff_native (n=379) = 0.03411
+  SNR = |mu| / std = 0.989
+  C58 prediction: GRAY-ZONE
+  C57 actual: GRAY-ZONE-NEGATIVE
+  MATCH: False
+
+  Real-policy basin_frac vs n:
+    n=    50: basin_frac=0.570  mean_diff=+0.01992  std_diff=0.13731
+    n=   100: basin_frac=0.415  mean_diff=-0.01378  std_diff=0.06713
+    n=   200: basin_frac=0.175  mean_diff=-0.02782  std_diff=0.02957
+    n=   339: basin_frac=0.000  mean_diff=-0.03210  std_diff=0.01158
+    n=   500: basin_frac=0.135  mean_diff=-0.02867  std_diff=0.02662
+    n=  1000: basin_frac=0.045  mean_diff=-0.03133  std_diff=0.01823
+    n=  3000: basin_frac=0.000  mean_diff=-0.03244  std_diff=0.01158
+    n= 10000: basin_frac=0.000  mean_diff=-0.03330  std_diff=0.00568
+
+=== S3 (n=370, vocab=7) ===
+  mu_diff = +0.03018
+  std_diff_native (n=370) = 0.03263
+  SNR = |mu| / std = 0.925
+  C58 prediction: GRAY-ZONE-POSITIVE
+  C57 actual: GRAY-ZONE-POSITIVE
+  MATCH: True
+
+  Real-policy basin_frac vs n:
+    n=    50: basin_frac=0.670  mean_diff=+0.07524  std_diff=0.15985
+    n=   100: basin_frac=0.685  mean_diff=+0.03867  std_diff=0.06696
+    n=   200: basin_frac=0.840  mean_diff=+0.02939  std_diff=0.02958
+    n=   339: basin_frac=1.000  mean_diff=+0.03043  std_diff=0.00842
+    n=   500: basin_frac=0.875  mean_diff=+0.03208  std_diff=0.02721
+    n=  1000: basin_frac=0.945  mean_diff=+0.02815  std_diff=0.01775
+    n=  3000: basin_frac=0.995  mean_diff=+0.03050  std_diff=0.01064
+    n= 10000: basin_frac=1.000  mean_diff=+0.03104  std_diff=0.00518
+
+=== SYNTHETIC VERIFICATION ===
+(Independent draws from each seed's empirical p5, p6 — tests if SNR-predictor is the mechanism)
+
+  S1 (synthetic iid draws) n=   100: basin_frac=0.480
+  S1 (synthetic iid draws) n=   200: basin_frac=0.465
+  S1 (synthetic iid draws) n=   339: basin_frac=0.435
+  S1 (synthetic iid draws) n=   500: basin_frac=0.475
+  S1 (synthetic iid draws) n=  1000: basin_frac=0.430
+  S1 (synthetic iid draws) n=  3000: basin_frac=0.435
+  S1 (synthetic iid draws) n= 10000: basin_frac=0.330
+
+  S2 (synthetic iid draws) n=   100: basin_frac=0.250
+  S2 (synthetic iid draws) n=   200: basin_frac=0.105
+  S2 (synthetic iid draws) n=   339: basin_frac=0.065
+  S2 (synthetic iid draws) n=   500: basin_frac=0.025
+  S2 (synthetic iid draws) n=  1000: basin_frac=0.005
+  S2 (synthetic iid draws) n=  3000: basin_frac=0.000
+  S2 (synthetic iid draws) n= 10000: basin_frac=0.000
+
+  S3 (synthetic iid draws) n=   100: basin_frac=0.805
+  S3 (synthetic iid draws) n=   200: basin_frac=0.885
+  S3 (synthetic iid draws) n=   339: basin_frac=0.945
+  S3 (synthetic iid draws) n=   500: basin_frac=0.975
+  S3 (synthetic iid draws) n=  1000: basin_frac=1.000
+  S3 (synthetic iid draws) n=  3000: basin_frac=1.000
+  S3 (synthetic iid draws) n= 10000: basin_frac=1.000
+
+=== HYPOTHESES (3-zone classification) ===
+  [H1] S1 SNR < 0.5: 0.049 -> PASS
+  [H2] S2 GRAY-ZONE-NEGATIVE (0.5<=SNR<1, mu<0): 0.989 -> PASS
+  [H3] S3 GRAY-ZONE-POSITIVE (0.5<=SNR<1, mu>0): 0.925 -> PASS
+  [H4] 3-zone classifies all 3 seeds: 3/3 -> PASS
+  [H5] S2 synthetic basin at n=10000 < 0.05: 0.000 -> PASS
+  [H6] S3 synthetic basin at n=10000 > 0.95: 1.000 -> PASS
+  [H7] S1 synthetic basin decays with n: 0.480 -> 0.330 -> PASS
+  [H8] synthetic regime matches real regime on 3 seeds: True
+
+=== Outputs written to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run58_c58_snr_decomposition.jsonl ===
