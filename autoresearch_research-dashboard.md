@@ -1,6 +1,6 @@
 # Autoresearch Research Dashboard: invariant-metric-pathology
 
-**Runs:** 46 | **Kept:** 46 | **Discarded:** 0 | **Crashed:** 0 (1 in-flight crash recovered same-run at iter 9)
+**Runs:** 47 | **Kept:** 47 | **Discarded:** 0 | **Crashed:** 0 (1 in-flight crash recovered same-run at iter 9)
 **Baseline:** novelty_score: 50.0pts (#1)
 **Best:** novelty_score: **99.0pts** (#25–#46, +98.0%)
 
@@ -52,5 +52,6 @@
 | 44 | 99.0pts | keep | C37 Multi-Seed Reproducibility of the C36 Live-Policy Empirical Sandwich (23-factor) |
 | 45 | 99.0pts | keep | C45 Audit-T13 Null Result — Within-Group Action-Diversity is a STRUCTURAL NULL (24-factor) |
 | 46 | 99.0pts | keep | C46 Negative-Result Chapter — Provable-Minimality of C33 Closure Extended (T14/T15/T16) (25-factor) |
+| 47 | 99.0pts | keep | C47 Per-Step Outcome-Conditional Decomposition on the C46 Real-Policy Violation Channel (26-factor) |
 
-**Latest:** 25-factor methodology corollary closed (+AUDIT-NEGATIVE-RESULT CHAPTER); C46 GENERAL THEOREM proven (symbolic): any f(a_1,...,a_G) is conditionally independent of sigma given m under iid Categorical x Bern; real Qwen2.5-Math-1.5B policy is OUTCOME-CONDITIONAL (JSD=0.0628) so T15/T16 correlate with sigma on real policy because POLICY-side structure (learned when to apply infer_C) — NOT audit signal. T4e remains the irreducible core of C33 audit closure.
+**Latest:** 26-factor methodology corollary closed (+PER-STEP OUTCOME-CONDITIONAL LOCALIZATION); C47 TRANSITIVE THEOREM proven (symbolic + MC): under iid-on-policy, per-step JSD_t = 0 EXACTLY for every t (direct corollary of C46 GENERAL THEOREM applied per step); real Qwen2.5-Math-1.5B policy outcome-conditional signal is BACK-LOADED (locus t=5, back:front ratio = 1.31), refuting the C35 front-loaded schedule hypothesis at the outcome-conditional axis (C35 was on w(t) = P(infer_C at t | solved), C47 is on q_infer_C[t] = P(infer_C at t | solved) - P(infer_C at t | unsolved)). Real T17 = 0.515 nats vs synthetic max 0.003 nats (157x ratio). T17 = sum_t JSD_t is a new candidate audit statistic with PROVABLE CI under iid-on-policy and STRONG diagnostic on outcome-conditional policies.
