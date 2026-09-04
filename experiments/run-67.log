@@ -1,0 +1,58 @@
+/media/pope/projecteo/github_proj/a_resume/Axiom/experiments/run-67_c67_truncation_artifact.py:122: RuntimeWarning: divide by zero encountered in log
+  kl_qm = np.sum(q * np.where(q > 0, np.log(q / np.where(m > 0, m, 1e-12)), 0.0))
+/media/pope/projecteo/github_proj/a_resume/Axiom/experiments/run-67_c67_truncation_artifact.py:121: RuntimeWarning: divide by zero encountered in log
+  kl_pm = np.sum(p * np.where(p > 0, np.log(p / np.where(m > 0, m, 1e-12)), 0.0))
+[S1] loaded 600 trajs: SOLVED=339 UNSOLVED=261
+  n_S(t)=[339, 279, 232, 193, 153, 130, 115, 90, 74, 56, 41, 28, 23, 15, 9]
+  n_U(t)=[261, 261, 261, 261, 261, 261, 261, 261, 261, 261, 261, 261, 261, 261, 261]
+  JSD(t)=[np.float64(0.0671), np.float64(0.06592), np.float64(0.06832), np.float64(0.08869), np.float64(0.05928), np.float64(0.06059), np.float64(0.1), np.float64(0.07154), np.float64(0.09918), np.float64(0.11948), np.float64(0.13193), np.float64(0.16388), np.float64(0.16998), np.float64(0.28499), np.float64(0.69315)]
+  tau(t)=[np.float64(1.084), np.float64(1.0649), np.float64(1.0407), np.float64(1.2322), np.float64(0.7333), np.float64(0.6908), np.float64(1.0724), np.float64(0.6787), np.float64(0.8532), np.float64(0.8941), np.float64(0.8448), np.float64(0.8672), np.float64(0.8152), np.float64(1.1038), np.float64(2.0794)]
+  computing matched-sample JSD (1000 trials/t)...
+  matched-sample JSD mean=[0.06778, 0.066, 0.07128, 0.0914, 0.06228, 0.06338, 0.10258, 0.07407, 0.1012, 0.12246, 0.13515, 0.16603, 0.17358, 0.28688, 0.69315]
+  computing iid null JSD (200 trials/t)...
+  iid null JSD mean=[0.00468, 0.00521, 0.00586, 0.00653, 0.00828, 0.00868, 0.00989, 0.01174, 0.01354, 0.01846, 0.0233, 0.03172, 0.04154, 0.067, 0.11342]
+  H1 tau envelope: 3.064 (<1.5 = truncation dominates)
+  H2 n_S(t) monotone: True
+  H3 matched-sample JSD monotone: False
+  H4 n_S(14)=9, terminal JSD(14)=0.6931471805599454
+  H5 real > null+2SE at t=14: True
+[S2] loaded 600 trajs: SOLVED=379 UNSOLVED=221
+  n_S(t)=[379, 328, 274, 235, 205, 171, 131, 109, 90, 78, 64, 46, 36, 23, 9]
+  n_U(t)=[221, 221, 221, 221, 221, 221, 221, 221, 221, 221, 221, 221, 221, 221, 221]
+  JSD(t)=[np.float64(0.05267), np.float64(0.06664), np.float64(0.05566), np.float64(0.05325), np.float64(0.06523), np.float64(0.09506), np.float64(0.06365), np.float64(0.07097), np.float64(0.0634), np.float64(0.07561), np.float64(0.13382), np.float64(0.09861), np.float64(0.16196), np.float64(0.32633), np.float64(0.69315)]
+  tau(t)=[np.float64(0.783), np.float64(0.9907), np.float64(0.8275), np.float64(0.7917), np.float64(0.9339), np.float64(1.2431), np.float64(0.7285), np.float64(0.7409), np.float64(0.6015), np.float64(0.6677), np.float64(1.0706), np.float64(0.6688), np.float64(0.9718), np.float64(1.565), np.float64(2.0794)]
+  computing matched-sample JSD (1000 trials/t)...
+  matched-sample JSD mean=[0.05408, 0.06745, 0.05641, 0.05352, 0.06771, 0.09818, 0.06667, 0.07361, 0.06648, 0.07916, 0.13792, 0.10241, 0.16628, 0.33026, 0.69315]
+  computing iid null JSD (200 trials/t)...
+  iid null JSD mean=[0.00544, 0.00549, 0.00617, 0.00675, 0.0071, 0.0076, 0.00914, 0.01031, 0.01291, 0.0132, 0.0155, 0.01975, 0.02813, 0.04286, 0.11574]
+  H1 tau envelope: 3.457 (<1.5 = truncation dominates)
+  H2 n_S(t) monotone: True
+  H3 matched-sample JSD monotone: False
+  H4 n_S(14)=9, terminal JSD(14)=0.6931471805599452
+  H5 real > null+2SE at t=14: True
+[S3] loaded 600 trajs: SOLVED=370 UNSOLVED=230
+  n_S(t)=[370, 313, 269, 229, 189, 156, 131, 102, 83, 64, 44, 28, 17, 7, 4]
+  n_U(t)=[230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230]
+  JSD(t)=[np.float64(0.06156), np.float64(0.0529), np.float64(0.06445), np.float64(0.07271), np.float64(0.06688), np.float64(0.07823), np.float64(0.09214), np.float64(0.07286), np.float64(0.09923), np.float64(0.15995), np.float64(0.16847), np.float64(0.18378), np.float64(0.27901), np.float64(0.30896), np.float64(0.69315)]
+  tau(t)=[np.float64(0.9337), np.float64(0.8022), np.float64(0.9774), np.float64(1.1003), np.float64(0.9194), np.float64(0.9771), np.float64(1.0545), np.float64(0.7358), np.float64(0.904), np.float64(1.2796), np.float64(1.1175), np.float64(0.9725), np.float64(1.1504), np.float64(0.8174), np.float64(1.3863)]
+  computing matched-sample JSD (1000 trials/t)...
+  matched-sample JSD mean=[0.06269, 0.05375, 0.06496, 0.07579, 0.06932, 0.08201, 0.09542, 0.07639, 0.10286, 0.16312, 0.17286, 0.18716, 0.28402, 0.30993, 0.69315]
+  computing iid null JSD (200 trials/t)...
+  iid null JSD mean=[0.00504, 0.00602, 0.00607, 0.00638, 0.00702, 0.00812, 0.00861, 0.01048, 0.0124, 0.01588, 0.02002, 0.03461, 0.05629, 0.14339, 0.22914]
+  H1 tau envelope: 1.884 (<1.5 = truncation dominates)
+  H2 n_S(t) monotone: True
+  H3 matched-sample JSD monotone: False
+  H4 n_S(14)=4, terminal JSD(14)=0.6931471805599453
+  H5 real > null+2SE at t=14: True
+
+=== CROSS-SEED SUMMARY ===
+H1 tau-envelope<1.5x: 0/3
+H2 n_S(t) monotone: 3/3
+H3 matched-sample JSD monotone: 0/3
+H5 real > iid null+2SE at t=14: 3/3
+
+Min n_S(14) across seeds: 4
+Min terminal JSD(14) across seeds: 0.6931471805599452
+
+wrote /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run67_c67_truncation_artifact.jsonl
+elapsed: 3.7s

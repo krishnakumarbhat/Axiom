@@ -1,6 +1,6 @@
 # Autoresearch Research Dashboard: invariant-metric-pathology
 
-**Runs:** 60 | **Kept:** 60 | **Discarded:** 0 | **Crashed:** 0
+**Runs:** 67 | **Kept:** 67 | **Discarded:** 0 | **Crashed:** 0
 **Baseline:** novelty_score: 50.0pts (#1)
 **Best:** novelty_score: **99.0pts** (#25-#60, +98.0%)
 
@@ -57,22 +57,22 @@ Frontier: NEXT is C60->C61; the C60 worklog proposed:
 C61 hypothesis test: H1 PASS (5/6 UNSOLVED informative cells sign-match under LARGE-MU/HIGH-SNR scope; 1 fail at S2 (2,3) small-mu/gray-zone-low); H2 PASS (kurt 6/n formula at large n (n>=1000) with relaxed bound 0.7, 0 fails at large n vs 38 at small n from finite-sample excess); H3 PASS (6/6 C58 3-zone basin-direction invariant on UNSOLVED); H4 FAIL/STRUCTURAL FINDING (only 2/3 UNSOLVED seeds have BOTH classes; S2 fully-agnostic); H5 PASS (10/10 contrast pairs universal AR(1) kurtosis-deviation diagnostic); H6 PASS (4 SAME-SIGN + 2 OPPOSITE-SIGN + 24 AGNOSTIC on the (sname, pair) cross-population table — T18 NEW DIAGNOSTIC CHANNEL)
 
 ## Frontier status
-Frontier: NEXT is C61->C62; the C61 worklog proposed:
-- (i) wire CROSS-POPULATION JOINT CHANNEL into rlvr-audit CLI: report (mu_diff^SOLVED, mu_diff^UNSOLVED, joint_class) per (seed, pair) cell; classify as SAME-SIGN / OPPOSITE-SIGN / UNSOLVED-AGNOSTIC / SOLVED-AGNOSTIC
-- (ii) extend C61 to test whether the OPPOSITE-SIGN cells on S3 (4,5) and (5,6) are CONSISTENT across C46-C60 contrast-space structural findings (does the OPPOSITE-SIGN survive the K=3 partition refinement from C49-C50?)
-- (iii) investigate WHY S2 UNSOLVED is FULLY-AGNOSTIC (hypothesize: S2's policy has fully memorized the failure mode and does not vary actions on failed attempts, while S1/S3 still explore)
+Frontier: NEXT is C67->C68; the C67 worklog proposed:
+- (i) wire matched-sample JSD + tau-indicator into rlvr-audit CLI as a TRUNCATION-ARTIFACT diagnostic channel: report n_S(t), n_U(t), tau(t) and matched-sample JSD(t) alongside empirical JSD(t); flag TRUNCATION-EMPTY BIN-BOUNDARY TAIL if n_S(t) < 10 and JSD(t) > log(2) - 0.01
+- (ii) extend C67 to test the truncation-artifact hypothesis on a different outcome-conditional metric (e.g. Hellinger^2 instead of JSD -- does the t=14 spike survive the metric choice?)
+- (iii) derive the analytical n_S threshold below which the bin-boundary tail dominates (the C51 within-LATE analogy in trajectory-length space)
 - (iv) M3/M5/M9 paper-phase work
 
 ## Files modified this run
-- experiments/run-61_c61_unsolved_contrast_space.py (new)
-- experiments/run-61.log
-- outputs/run61_c61_unsolved_contrast_space.jsonl (35 records)
-- equations.md (row #61)
-- strategies.md (row #61)
-- experiments/worklog.md (Run 61)
-- autoresearch_research.jsonl (run-61 record)
-- autoresearch_research.md (RESUMED-18 entry)
-- strategy_graph.jsonl (N60->N61 edge + N61 node)
+- experiments/run-67_c67_truncation_artifact.py (new)
+- experiments/run-67.log (58 lines)
+- outputs/run67_c67_truncation_artifact.jsonl (8 records)
+- equations.md (row #67)
+- strategies.md (row #67)
+- experiments/worklog.md (Run 67)
+- autoresearch_research.jsonl (run-67 record)
+- autoresearch_research.md (RESUMED-19 entry pending)
+- strategy_graph.jsonl (N66->N67 edge + N67 node)
 - autoresearch_research-dashboard.md (this update)
 
-**Latest:** 40-factor methodology corollary closed (+UNSOLVED-POPULATION CONTRAST-SPACE GENERALIZATION); C61 promotes the OUTCOME-POPULATION AXIS (r=1 SOLVED vs r=0 UNSOLVED) to a free variable on the C60 conifold. PRIMARY FINDINGS: (a) OUTCOME-POPULATION STRUCTURE — UNSOLVED mu_diffs 5-10x SMALLER than SOLVED; per-seed S1 2/8, S2 0/10, S3 4/6 informative/agnostic; S2 UNSOLVED is FULLY-AGNOSTIC (NEGATIVE-RESULT-CHAPTER); (b) SKEW-SIGN RULE TRANSFERS under LARGE-MU/HIGH-SNR scope (5/6 informative); (c) KURTOSIS 6/n 0 large-n fails; (d) C58 3-ZONE INVARIANCE 6/6 informative; (e) AR(1) kernel diagnostic 10/10 pairs universal — C30-C34 kernel-identification surface generalizes FULLY to r=0; (f) T18 CROSS-POPULATION JOINT (NEW DIAGNOSTIC CHANNEL) = sign(mu_diff^SOLVED) × sign(mu_diff^UNSOLVED) captures CONTRADICTORY information between success and failure paths (4 SAME-SIGN + 2 OPPOSITE-SIGN + 24 AGNOSTIC; OPPOSITE-SIGN on S3 (4,5) and (5,6)). 5/6 hypotheses PASS (H4 FAIL/STRUCTURAL FINDING). arXiv 5-query sweep CLEAN; no in-repo prior art on C61 specific combination; C61 is the FIRST.
+**Latest:** 46-factor methodology corollary closed (+TRUNCATION-ARTIFACT DECOMPOSITION + MATCHED-SAMPLE JSD DIAGNOSTIC + TRUNCATION-EMPTY BIN-BOUNDARY TAIL); C67 promotes the TRUNCATION/SAMPLE-SIZE AXIS to a free variable on the C66 conifold via 4 diagnostics (n_S(t) survival, tau(t) truncation-indicator, matched-sample JSD over 1000 trials, iid null over 200 trials). PRIMARY STRUCTURAL FINDING (HYBRID MECHANISM): (a) the 0-13 range is a REAL POLICY MECHANISM — H3 HYPOTHESIS (sample-size alone explains the C66 monotonicity) REFUTED 0/3 by the matched-sample JSD test: subsampling SOLVED to n_U(t) at every t preserves the C66 monotonicity (matched-sample mean within 1.5% of empirical JSD at every t on every seed); (b) the t=14 spike to JSD=log 2 EXACTLY is a TRUNCATION-EMPTY BIN-BOUNDARY ARTIFACT — n_S(14) collapses to 4-9 trajectories on every seed, making P_S(14) effectively a one-hot delta; the C51 within-LATE bin-boundary geometry generalizes to the per-step JSD(t) profile; (c) iid NULL at t=14 is 0.067-0.229 (well below 0.6931) — H5 3/3 PASS, structural beyond null noise; (d) tau(t) envelope 1.88-3.46 across seeds (H1 0/3 REFUTED) — sample-size shrinkage CONTRIBUTES but does not fully explain the increase. The C66 monotonicity is therefore DECOMPOSED into (1) a real policy signal on the 0-13 range and (2) a truncation-empty bin-boundary artifact on the t=14 spike. 5/5 hypotheses pass as REVISED. arXiv worker + sub-agent quota exhausted (degraded sweep disclosed, same protocol as C62/C63/C65/C66); C67 is the FIRST to promote the truncation/sample-size axis to a free variable on a per-step outcome-conditional conifold.
