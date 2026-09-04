@@ -1,0 +1,105 @@
+=== C64 Horizon-Cutoff Decomposition on the C62 NEVER-Bin Conifold ===
+
+--- S1: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/taylor_derivation_traces.jsonl ---
+  n_total=600, n_solved=339
+  first-fire positions SOLVED: min=0, max=14, mean=4.242
+  (none)
+  never-fired SOLVED: 0 (must be 0; every SOLVED trajectory fires infer_C)
+  never-fired UNSOLVED: 261
+  H= 1: total= 540, solved= 279, f(H)=0.5167
+  H= 2: total= 493, solved= 232, f(H)=0.4706
+  H= 3: total= 454, solved= 193, f(H)=0.4251
+  H= 4: total= 414, solved= 153, f(H)=0.3696
+  H= 5: total= 391, solved= 130, f(H)=0.3325
+  H= 6: total= 376, solved= 115, f(H)=0.3059
+  H= 7: total= 351, solved=  90, f(H)=0.2564
+  H= 8: total= 335, solved=  74, f(H)=0.2209
+  H= 9: total= 317, solved=  56, f(H)=0.1767
+  H=10: total= 302, solved=  41, f(H)=0.1358
+  H=11: total= 289, solved=  28, f(H)=0.0969
+  H=12: total= 284, solved=  23, f(H)=0.0810
+  H=13: total= 276, solved=  15, f(H)=0.0543
+  H=14: total= 270, solved=   9, f(H)=0.0333
+  H=15: total= 261, solved=   0, f(H)=0.0000
+  MONOTONE NON-INCREASING in H: True
+  H-zero (smallest H where NEVER-bin SOLVED=0): 15
+
+--- S2: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/taylor_traces_r2.jsonl ---
+  n_total=600, n_solved=379
+  first-fire positions SOLVED: min=0, max=14, mean=4.747
+  (none)
+  never-fired SOLVED: 0 (must be 0; every SOLVED trajectory fires infer_C)
+  never-fired UNSOLVED: 221
+  H= 1: total= 549, solved= 328, f(H)=0.5974
+  H= 2: total= 495, solved= 274, f(H)=0.5535
+  H= 3: total= 456, solved= 235, f(H)=0.5154
+  H= 4: total= 426, solved= 205, f(H)=0.4812
+  H= 5: total= 392, solved= 171, f(H)=0.4362
+  H= 6: total= 352, solved= 131, f(H)=0.3722
+  H= 7: total= 330, solved= 109, f(H)=0.3303
+  H= 8: total= 311, solved=  90, f(H)=0.2894
+  H= 9: total= 299, solved=  78, f(H)=0.2609
+  H=10: total= 285, solved=  64, f(H)=0.2246
+  H=11: total= 267, solved=  46, f(H)=0.1723
+  H=12: total= 257, solved=  36, f(H)=0.1401
+  H=13: total= 244, solved=  23, f(H)=0.0943
+  H=14: total= 230, solved=   9, f(H)=0.0391
+  H=15: total= 221, solved=   0, f(H)=0.0000
+  MONOTONE NON-INCREASING in H: True
+  H-zero (smallest H where NEVER-bin SOLVED=0): 15
+
+--- S3: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/taylor_traces_r3.jsonl ---
+  n_total=600, n_solved=370
+  first-fire positions SOLVED: min=0, max=14, mean=4.422
+  (none)
+  never-fired SOLVED: 0 (must be 0; every SOLVED trajectory fires infer_C)
+  never-fired UNSOLVED: 230
+  H= 1: total= 543, solved= 313, f(H)=0.5764
+  H= 2: total= 499, solved= 269, f(H)=0.5391
+  H= 3: total= 459, solved= 229, f(H)=0.4989
+  H= 4: total= 419, solved= 189, f(H)=0.4511
+  H= 5: total= 386, solved= 156, f(H)=0.4041
+  H= 6: total= 361, solved= 131, f(H)=0.3629
+  H= 7: total= 332, solved= 102, f(H)=0.3072
+  H= 8: total= 313, solved=  83, f(H)=0.2652
+  H= 9: total= 294, solved=  64, f(H)=0.2177
+  H=10: total= 274, solved=  44, f(H)=0.1606
+  H=11: total= 258, solved=  28, f(H)=0.1085
+  H=12: total= 247, solved=  17, f(H)=0.0688
+  H=13: total= 237, solved=   7, f(H)=0.0295
+  H=14: total= 234, solved=   4, f(H)=0.0171
+  H=15: total= 230, solved=   0, f(H)=0.0000
+  MONOTONE NON-INCREASING in H: True
+  H-zero (smallest H where NEVER-bin SOLVED=0): 15
+
+=== Cross-seed structural properties ===
+[H1] Strict monotonicity on every seed: True
+[H2] h(15) = 0 EXACTLY on every seed (h_zero=15): True
+[H3] h(8) range: min=0.2209, max=0.2894, range=0.0685
+[H4] CV(h(H)) across seeds: {1: 0.07437436461874476, 2: 0.08503645859013764, 3: 0.10017452810218616, 4: 0.1331089744868819, 5: 0.13586286264307573, 6: 0.10348496592496895, 7: 0.12686902626747532, 8: 0.13437144224350414, 9: 0.19281348621544014, 10: 0.2638632563193782, 11: 0.3224046324268578, 12: 0.3944439765578349, 13: 0.5499233913473427, 14: 0.3826506882468009, 15: 0}
+[H5] h(1) > h(8) strictly on every seed: True
+[H6] Pearson h(H) S1-S2: 0.9927, S1-S3: 0.9967, S2-S3: 0.9943
+
+=== H-coverage: smallest H such that 90% of SOLVED trajectories have first-fire < H ===
+  S1: n_solved=339, h_90=11, h_95=13, h_99=15
+  S2: n_solved=379, h_90=12, h_95=14, h_99=15
+  S3: n_solved=370, h_90=11, h_95=12, h_99=15
+
+=== Replicating C62 finding at H=8 ===
+  S1: NEVER-bin (H=8) total=335, solved=74, frac=0.2209
+  S2: NEVER-bin (H=8) total=311, solved=90, frac=0.2894
+  S3: NEVER-bin (H=8) total=313, solved=83, frac=0.2652
+  S1: |computed - C62 reported| = 0.0001
+  S2: |computed - C62 reported| = 0.0004
+  S3: |computed - C62 reported| = 0.0002
+
+=== Hypothesis verdicts ===
+  H1 strict monotonicity: True
+  H2 h(15)=0 exact: True
+  H3 h(8) cross-seed range: 0.0685
+  H5 h(1) > h(8) strictly: True
+  H6 h(H) cross-seed Pearson: S1-S2=0.9927, S1-S3=0.9967, S2-S3=0.9943
+
+Wrote 56 records to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run64_c64_horizon_cutoff.jsonl
+
+=== C64 EXPERIMENT COMPLETE ===
