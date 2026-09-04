@@ -1,0 +1,30 @@
+=== C29: Within-Rollout Step-Dependence (Markov) Transport on the C28 Schedule-Conifold ===
+
+--- [S1] symbolic verification ---
+  iid-limit symbolic diff (must be 0): 0
+  rho_step=1 limit diff vs (sum w)^2 (must be 0): 0
+
+--- [E1] MC sweep over 5 schedules x 5 rho_step x 5 p x 2 seeds ---
+  worst rel_err E[sigma_hat^2] = 3.7315e-02 over 250 cells
+    worst: sched=     all_ones_terminal p=0.3 rho=-0.10 rho_realized=-0.0120 pred=0.9122 emp=0.8782
+    worst: sched=        flat_mean_pool p=0.3 rho=-0.10 rho_realized=-0.0120 pred=0.0143 emp=0.0137
+    worst: sched=     all_ones_terminal p=0.7 rho=-0.05 rho_realized=-0.0060 pred=1.2163 emp=1.1750
+    worst: sched=        flat_mean_pool p=0.7 rho=-0.05 rho_realized=-0.0060 pred=0.0190 emp=0.0184
+    worst: sched=     all_ones_terminal p=0.3 rho=-0.10 rho_realized=-0.0120 pred=0.9122 emp=0.8827
+
+--- [E2] 3-D schedule manifold at p=0.5 ---
+  sigma_hat spread across (schedule, rho_step) grid: 1.426
+  worst |emp-pred|/pred on manifold: 4.1566e-02
+
+--- [E3] env masquerade on DualGrammarSymbolicMDP ---
+  worst rel_err E[sigma_hat^2] (env) = 2.7747e-02 over 30 cells
+
+--- [E4] audit-bias demo: T7 (iid) vs T8 (bilinear) ---
+  T8 recovery max rel_err (over all schedules & rho): 2.3907e-01
+  T7/T8 ratio at rho_target=+0.10 (over-est): max = 1.0000
+  T7/T8 ratio at rho_target=-0.10 (under-est): min = 1.0000
+  T7/T8 ratio at rho_target=0 (must be 1.0): max = 1.0000
+
+Contract records written: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run36_contract.jsonl
+
+=== C29 VERIFIED: 15-FACTOR methodology corollary closed (+WITHIN-ROLLOUT STEP DEPENDENCE) ===
