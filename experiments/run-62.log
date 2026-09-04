@@ -1,0 +1,104 @@
+======================================================================
+C62 K-HIERARCHY x OUTCOME-POPULATION CROSS-JOINT TEST
+======================================================================
+C62 promotes the JOINT FREE VARIABLE (K-hierarchy refinement x outcome-population
+axis) on the C50-C61 conifold. C61 found 2 OPPOSITE-SIGN cells on the cross-
+population (sname, pair) joint table on S3 (4,5) and (5,6). C62 tests whether
+those OPPOSITE-SIGN cells are K-STABLE under K in {2,3,4,5} (C50 hierarchy axis).
+
+======================================================================
+STEP 1: per-seed per-K per-bin per-step action distribution
+======================================================================
+  S1 K=2: bins=[261, 339]
+  S1 K=3: bins=[335, 186, 79]
+  S1 K=4: bins=[335, 107, 79, 79]
+  S1 K=5: bins=[335, 107, 79, 38, 41]
+  S2 K=2: bins=[221, 379]
+  S2 K=3: bins=[311, 174, 115]
+  S2 K=4: bins=[311, 105, 69, 115]
+  S2 K=5: bins=[311, 105, 69, 74, 41]
+  S3 K=2: bins=[230, 370]
+  S3 K=3: bins=[313, 181, 106]
+  S3 K=4: bins=[313, 101, 80, 106]
+  S3 K=5: bins=[313, 101, 80, 58, 48]
+
+======================================================================
+STEP 3: C62 primary -- per-(sname, K) MIXED-pair classification
+======================================================================
+
+  S1 K=2 bin SOLVED-fractions: [0.0, 1.0] classes: ['U', 'S']
+
+  S2 K=2 bin SOLVED-fractions: [0.0, 1.0] classes: ['U', 'S']
+
+  S3 K=2 bin SOLVED-fractions: [0.0, 1.0] classes: ['U', 'S']
+
+  S1 K=3 bin SOLVED-fractions: [0.221, 1.0, 1.0] classes: ['U', 'S', 'S']
+
+  S2 K=3 bin SOLVED-fractions: [0.289, 1.0, 1.0] classes: ['U', 'S', 'S']
+
+  S3 K=3 bin SOLVED-fractions: [0.265, 1.0, 1.0] classes: ['U', 'S', 'S']
+
+  S1 K=4 bin SOLVED-fractions: [0.221, 1.0, 1.0, 1.0] classes: ['U', 'S', 'S', 'S']
+
+  S2 K=4 bin SOLVED-fractions: [0.289, 1.0, 1.0, 1.0] classes: ['U', 'S', 'S', 'S']
+
+  S3 K=4 bin SOLVED-fractions: [0.265, 1.0, 1.0, 1.0] classes: ['U', 'S', 'S', 'S']
+
+  S1 K=5 bin SOLVED-fractions: [0.221, 1.0, 1.0, 1.0, 1.0] classes: ['U', 'S', 'S', 'S', 'S']
+
+  S2 K=5 bin SOLVED-fractions: [0.289, 1.0, 1.0, 1.0, 1.0] classes: ['U', 'S', 'S', 'S', 'S']
+
+  S3 K=5 bin SOLVED-fractions: [0.265, 1.0, 1.0, 1.0, 1.0] classes: ['U', 'S', 'S', 'S', 'S']
+
+======================================================================
+STEP 4: C61 OPPOSITE-SIGN cells under K-hierarchy refinement
+======================================================================
+
+  C62 OPPOSITE-SIGN STABILITY TABLE (per-(sname, K) MIXED-pair JSD_t at C61 axes):
+  (sname,K)     n_mixed   mixed_pair    T17       JSD_t5    JSD_t6    locus
+  (S1,2)             1  (0,1)           0.5814    0.0606    0.1000       6
+  (S1,3)             2  (0,2)           1.3027    0.1180    0.3213       7
+  (S1,4)             3  (0,3)           1.3027    0.1180    0.3213       7
+  (S1,5)             4  (0,4)           1.1295    0.0176    0.3213       7
+  (S2,2)             1  (0,1)           0.5231    0.0951    0.0636       5
+  (S2,3)             2  (0,2)           1.3355    0.2251    0.2696       7
+  (S2,4)             3  (0,3)           1.3355    0.2251    0.2696       7
+  (S2,5)             4  (0,4)           1.0352    0.0194    0.2696       7
+  (S3,2)             1  (0,1)           0.5617    0.0782    0.0921       6
+  (S3,3)             2  (0,2)           1.2876    0.1453    0.2922       7
+  (S3,4)             3  (0,3)           1.2876    0.1453    0.2922       7
+  (S3,5)             4  (0,4)           1.0604    0.0111    0.2922       7
+
+======================================================================
+STEP 5: HYPOTHESIS TESTS
+======================================================================
+  [H1] K-symbolic theorem (iid-on-policy): {'K=2': 0.0002386072040100923, 'K=3': 0.0004142078612434589, 'K=4': 0.0006526143602216677, 'K=5': 0.0012261944995735582}
+    PASS (threshold: max < 0.005 nats)
+  [H2] S3 (5,6) MIXED-pair JSD_t6 >= JSD_t5 (cross-population K-joint stability):
+    S3 K=2: JSD_t5=0.0782, JSD_t6=0.0921, t6-t5=+0.0139
+    S3 K=3: JSD_t5=0.1453, JSD_t6=0.2922, t6-t5=+0.1469
+    S3 K=4: JSD_t5=0.1453, JSD_t6=0.2922, t6-t5=+0.1469
+    S3 K=5: JSD_t5=0.0111, JSD_t6=0.2922, t6-t5=+0.2811
+    PASS (S3 t6 >= t5 on all K)
+  [H3] K=3 == K=4 EXACTLY for max MIXED-pair T17 (C50 extension):
+    S1: K=3 T17=1.30273, K=4 T17=1.30273, EXACT: True
+    S2: K=3 T17=1.33548, K=4 T17=1.33548, EXACT: True
+    S3: K=3 T17=1.28759, K=4 T17=1.28759, EXACT: True
+    PASS
+  [H4] K=5 < K=4 max MIXED-pair T17 (split penalty extends to cross-population):
+    S1: K=4 T17=1.30273, K=5 T17=1.12952, K5<K4: True
+    S2: K=4 T17=1.33548, K=5 T17=1.03523, K5<K4: True
+    S3: K=4 T17=1.28759, K=5 T17=1.06044, K5<K4: True
+    PASS
+  [H5] Synthetic null (real T17 / synth max >= 50x structural evidence):
+    S1: max_real=1.303, max_synth=0.00123, ratio=1062.4x
+    S2: max_real=1.335, max_synth=0.00123, ratio=1089.1x
+    S3: max_real=1.288, max_synth=0.00123, ratio=1050.1x
+    PASS
+
+======================================================================
+STEP 6: C62 STRUCTURAL FINDING
+======================================================================
+
+=== C62 SUMMARY: 5/5 hypotheses PASS ===
+=== Outputs written to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run62_c62_k_outcome_joint.jsonl ===
