@@ -1,8 +1,8 @@
 # Autoresearch Research Dashboard: invariant-metric-pathology
 
-**Runs:** 43 | **Kept:** 43 | **Discarded:** 0 | **Crashed:** 0 (1 in-flight crash recovered same-run at iter 9)
+**Runs:** 44 | **Kept:** 44 | **Discarded:** 0 | **Crashed:** 0 (1 in-flight crash recovered same-run at iter 9)
 **Baseline:** novelty_score: 50.0pts (#1)
-**Best:** novelty_score: **99.0pts** (#25–#42, +98.0%)
+**Best:** novelty_score: **99.0pts** (#25–#44, +98.0%)
 
 | # | novelty_score | status | description |
 |---|---------------|--------|-------------|
@@ -48,5 +48,7 @@
 | 40 | 99.0pts | keep | C33 Audit-Signature Closure on the 18-Axis Methodology Conifold (19-factor) |
 | 41 | 99.0pts | keep | C34 Finite-G Audit Selection-Bias on Real Trained-Policy Rollouts (20-factor) |
 | 42 | 99.0pts | keep | C35 Joint Schedule × AR(1) Kernel Audit Recovery — Non-Factorability (21-factor) |
+| 43 | 99.0pts | keep | C36 Live-Policy Empirical Sandwich & Signal-Window Audit on Real Trained-Policy Rollouts (22-factor) |
+| 44 | 99.0pts | keep | C37 Multi-Seed Reproducibility of the C36 Live-Policy Empirical Sandwich (23-factor) |
 
-**Latest:** 22-factor methodology corollary closed (+LIVE-POLICY EMPIRICAL SANDWICH).
+**Latest:** 23-factor methodology corollary closed (+MULTI-SEED STRUCTURAL REPRODUCIBILITY); cross-seed CV<0.20 on every arm-statistic except G-floor-flagged QUANTILE.
