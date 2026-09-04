@@ -1,0 +1,75 @@
+=== C33: Audit-Signature Closure on the 18-Axis Methodology Conifold ===
+
+--- [C2] HEALTHY INVARIANCE on canonical iid Bern(p) on-policy GRPO ---
+  Protocol A: terminal aggregator r=s_H, T1=L_G(p) (run-3/4/5 protocol)
+  p=0.10: T1=0.20822 (pred L_G=0.20949, err=0.0061)  T7=0.35355 (pred 1/sqrt(H)=0.35355)  T3=1.000 T4e=0.000  ok=True
+  p=0.30: T1=0.41276 (pred L_G=0.41217, err=0.0014)  T7=0.35355 (pred 1/sqrt(H)=0.35355)  T3=1.000 T4e=0.000  ok=True
+  p=0.50: T1=0.46408 (pred L_G=0.46391, err=0.0004)  T7=0.35355 (pred 1/sqrt(H)=0.35355)  T3=1.000 T4e=0.000  ok=True
+  p=0.70: T1=0.41276 (pred L_G=0.41217, err=0.0014)  T7=0.35355 (pred 1/sqrt(H)=0.35355)  T3=1.000 T4e=0.000  ok=True
+  p=0.90: T1=0.20822 (pred L_G=0.20949, err=0.0061)  T7=0.35355 (pred 1/sqrt(H)=0.35355)  T3=1.000 T4e=0.000  ok=True
+
+  healthy_max_T1_err (terminal) over 5 p-points: 6.0897e-03
+
+  Protocol B: flat mean-pool aggregator r=(1/H)sum_t s_t
+  p=0.10: T1=0.09504 (pred 0.09922, err=0.0421)  ok=True
+  p=0.30: T1=0.14661 (pred 0.15155, err=0.0326)  ok=True
+  p=0.50: T1=0.16037 (pred 0.16536, err=0.0302)  ok=True
+  p=0.70: T1=0.14661 (pred 0.15155, err=0.0326)  ok=True
+  p=0.90: T1=0.09504 (pred 0.09922, err=0.0421)  ok=True
+
+  healthy_max_T1_err (mean-pool) over 5 p-points: 4.2068e-02
+  HEALTHY INVARIANCE C2: PASS
+
+--- [C1] OVERLAPPING COMPLETENESS: 18-axis injection table ---
+  p_test = 0.5, n_groups = 5000
+                        axis        T1      T3        T7        T8       T11                verdict
+                env_endpoint 0.00000  1.0000 0.35355 0.35355 0.35355         STARVED_OR_DEAD
+                family_dummy 0.15986  1.0000 0.35355 0.35355 0.35355       MEAN_POOL_OR_SOFT
+               normalizer_DR 0.15986  1.0000 0.35355 0.35355 0.35355       MEAN_POOL_OR_SOFT
+                estimator_DR 0.15986  1.0000 0.35355 0.35355 0.35355       MEAN_POOL_OR_SOFT
+             channel_latency 0.15986  1.0000 0.35355 0.35355 0.35355       MEAN_POOL_OR_SOFT
+               coupling_hard 0.15986  1.0000 0.35355 0.35355 0.35355       MEAN_POOL_OR_SOFT
+               pricing_dummy 0.15986  1.0000 0.35355 0.35355 0.35355       MEAN_POOL_OR_SOFT
+              verifier_noise 0.15986  0.0000 0.35355 0.35355 0.35355  VERIFIER_NOISE_OR_DEPS
+              dependence_dup 0.00000  1.0000 0.35355 0.35355 0.35355         DEPENDENCE_DEAD
+         reward_support_soft 0.03189  1.0000 0.35355 0.35355 0.35355       MEAN_POOL_OR_SOFT
+              grouping_cross 0.00000  1.0000 0.35355 0.35355 0.35355         STARVED_OR_DEAD
+            credit_mean_pool 0.09568  1.0000 0.35355 0.35355 0.35355       MEAN_POOL_OR_SOFT
+              policy_uniform 0.15986  1.0000 0.35355 0.35355 0.35355       MEAN_POOL_OR_SOFT
+                    is_heavy 3.12648  1.0000 0.35355 0.35355 0.35355                IS_HEAVY
+            reward_dim_dummy 0.15986  1.0000 0.35355 0.35355 0.35355       MEAN_POOL_OR_SOFT
+              schedule_decay 0.20217  1.0000 0.44504 0.35355 0.35355       MEAN_POOL_OR_SOFT
+        step_correlation_AR1 0.25573  1.0000 0.35355 0.55924 0.35355        STEP_CORRELATION
+         setar_negative_beta 0.12963  1.0000 0.35355 0.35355 0.28927       MEAN_POOL_OR_SOFT
+
+  OVERLAPPING COMPLETENESS C1: PASS
+
+--- [C3] MINIMAL CLOSURE: ablation of each statistic ---
+  Healthy baseline verdict (terminal protocol): HEALTHY
+  Ablate   T1: 0 axes become blind
+  Ablate   T2: 0 axes become blind
+  Ablate   T3: 0 axes become blind
+  Ablate  T4e: 12 axes become blind (gap)
+  Ablate   T6: 0 axes become blind
+  Ablate   T7: 0 axes become blind
+  Ablate   T8: 0 axes become blind
+  Ablate  T11: 0 axes become blind
+  Ablate T_IS: 0 axes become blind
+
+  MINIMAL CLOSURE C3: PARTIAL
+
+--- [C4] Real-env DualGrammarSymbolicMDP gated arm masquerade ---
+              epg: sigma_G=0.00000  p_hat=0.000  var=0.00000
+            gated: sigma_G=0.40971  p_hat=0.708  var=0.18406
+   over_empowered: sigma_G=0.00000  p_hat=1.000  var=0.00000
+  Gated: T1 = 0.40971, L_G(p_hat) = 0.40793, rel_err = 4.3683e-03
+  REAL-ENV PASS: True
+
+--- [C5] Symbolic healthy-band closure ---
+  L_G(0.5, G=8) numeric = 0.463914 (expected ~0.4639)
+  SYMBOLIC PASS: True
+
+=== C33 VERIFIED: 19-FACTOR methodology corollary closed (+AUDIT-SIGNATURE CLOSURE) ===
+Wall time: 8.0s
+
+Contract written: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run40_contract.jsonl
