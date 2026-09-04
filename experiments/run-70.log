@@ -1,0 +1,72 @@
+[C70] contrast pairs: 91 (all C(14, 2))
+[S1] loaded 600 trajs: SOLVED=339 UNSOLVED=261
+  F_dist (SOLVED first-infer_C timing) = [60.0, 47.0, 39.0, 40.0, 23.0, 15.0, 25.0, 16.0, 18.0, 15.0, 13.0, 5.0, 8.0, 6.0, 9.0, 0.0]
+  G_dist (UNSOLVED first-infer_C timing) = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 261.0]
+  G_dist never-bin ratio: 1.0000
+[S2] loaded 600 trajs: SOLVED=379 UNSOLVED=221
+  F_dist (SOLVED first-infer_C timing) = [51.0, 54.0, 39.0, 30.0, 34.0, 40.0, 22.0, 19.0, 12.0, 14.0, 18.0, 10.0, 13.0, 14.0, 9.0, 0.0]
+  G_dist (UNSOLVED first-infer_C timing) = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 221.0]
+  G_dist never-bin ratio: 1.0000
+[S3] loaded 600 trajs: SOLVED=370 UNSOLVED=230
+  F_dist (SOLVED first-infer_C timing) = [57.0, 44.0, 40.0, 40.0, 33.0, 25.0, 29.0, 19.0, 19.0, 20.0, 16.0, 11.0, 10.0, 3.0, 4.0, 0.0]
+  G_dist (UNSOLVED first-infer_C timing) = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 230.0]
+  G_dist never-bin ratio: 1.0000
+
+[C70] 273 (seed, pair) cells computed
+
+=== H1: F-ONLY cross-step H² > 0 on |a-b|>0 cells: 273/273 PASS ===
+=== H2: FG_a/F_F > 5x on cells: 149/273 PASS; median ratio = 6.27x ===
+
+=== H3: F-ONLY H²/TVD vs |a-b| monotonicity ===
+  F-ONLY bucket-means Spearman(|a-b|, mean(H²/TVD on F-F)): 1.0000 (on 13 buckets)
+  [S1] Pearson(|a-b|, log(H²/TVD on F-F)) raw = 0.9054
+  [S2] Pearson(|a-b|, log(H²/TVD on F-F)) raw = 0.8855
+  [S3] Pearson(|a-b|, log(H²/TVD on F-F)) raw = 0.8990
+=== H3: bucket-means Spearman > 0.9: True ===
+
+=== H4: cross-metric Spearman on F-ONLY cross-step ===
+  [S1] Spearman(TVD,L1)=1.0000, Spearman(H²,TVD)=0.9807 -> PASS=True
+  [S2] Spearman(TVD,L1)=1.0000, Spearman(H²,TVD)=0.9829 -> PASS=True
+  [S3] Spearman(TVD,L1)=1.0000, Spearman(H²,TVD)=0.9706 -> PASS=True
+
+=== H5: G-ONLY cross-step H² = 0 EXACTLY: 273/273 PASS ===
+  G-degenerate seeds: ['S1', 'S2', 'S3']
+
+=== SYNTHETIC IID-ON-POLICY NULL ===
+  synth F(t<=6): mean=0.663, std=0.017
+  synth F(t<=12): mean=0.868, std=0.013
+
+=== F-ONLY H²/TVD by |a-b| bucket ===
+  |a-b|  n   H²/TVD mean
+    1    39  0.108
+    2    36  0.202
+    3    33  0.286
+    4    30  0.368
+    5    27  0.445
+    6    24  0.521
+    7    21  0.597
+    8    18  0.677
+    9    15  0.760
+   10    12  0.846
+   11     9  0.937
+   12     6  1.044
+   13     3  1.168
+
+=== CROSS-POPULATION DOMINANCE (FG_a / F_F) by |a-b| bucket ===
+  |a-b|  n   median(FG_a/F_F)
+    1    39  233.37x
+    2    36  52.32x
+    3    33  22.92x
+    4    30  11.17x
+    5    27  6.54x
+    6    24  4.23x
+    7    21  2.43x
+    8    18  1.67x
+    9    15  1.24x
+   10    12  0.74x
+   11     9  0.53x
+   12     6  0.30x
+   13     3  0.16x
+
+[C70] elapsed: 0.22s
+[C70] wrote /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run70_c70_fg_contrast_pair.jsonl
