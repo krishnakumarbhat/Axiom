@@ -1,0 +1,132 @@
+======================================================================
+C51 WITHIN-LATE LOCUS MECHANISM DECOMPOSITION (C50 conifold)
+======================================================================
+C50 found within-LATE (3,4) locus=t=5 every seed (JSD peak = 0.6931 = log 2 EXACT).
+C51 hypothesis: FREQUENCY mechanism (t4-5-first re-fire infer_C more than t6-7-first).
+C51 finding: REFUTED. The locus is a TRIVIAL BY-CONSTRUCTION of the bin boundary
+  {4,5} | {6,7} -- no trajectory that first-fires at t=4 RE-FIRES at t=5 (0/90 across seeds),
+  so the t=5 JSD is between (first-fire-at-t=5 trajectories, |infer_C|=1.0) and
+  (first-fire-in-{6,7} trajectories, |infer_C|=0.0). The C50 JSD_t5=0.6931 = log 2 is
+  the JSD of (pure infer_C) vs (pure non-infer_C) at the bin-boundary step.
+
+
+S1 (taylor_derivation_traces.jsonl, n=600):
+  Bin counts (NEVER/t0-1/t2-3/t4-5/t6-7): [335, 107, 79, 38, 41]
+  [S1] First-fire distribution WITHIN bins:
+    bin=3 (first-fire t in {4,5}): t=4:23, t=5:15 (sum=38)
+    bin=4 (first-fire t in {6,7}): t=6:25, t=7:16 (sum=41)
+  [S2] RE-FIRE TEST (bin=3 first-fire-at-4 re-fire at t=5):
+    0 / 23 (0.000)
+  [S2] RE-FIRE TEST (bin=4 first-fire-at-6 re-fire at t=7):
+    0 / 25 (0.000)
+  [S3] Per-step JSD(P_bin3 || P_bin4):
+    t=0: JSD = 0.0274
+    t=1: JSD = 0.0155
+    t=2: JSD = 0.0114
+    t=3: JSD = 0.0233
+    t=4: JSD = 0.3555
+    t=5: JSD = 0.6931
+    t=6: JSD = 0.3466
+    t=7: JSD = 0.3466
+  [S3] Peak at t=5, JSD=0.6931
+  [S3] Is peak = log(2) = 0.6931? True
+  [S4] Bin-boundary step prediction: 5, observed C50 locus: 5
+  [S5] Counterfactual: test if the locus depends on bin-boundary geometry.
+    alt-bin counts: NEVER/first-fire-4/first-fire-5/first-fire-67: [335, 23, 15, 227]
+    alt-locus (bin2 vs bin3): t=5, JSD = 0.6931
+    alt-prediction: locus should still be t=5 (bin2-bin3 boundary)
+
+S2 (taylor_traces_r2.jsonl, n=600):
+  Bin counts (NEVER/t0-1/t2-3/t4-5/t6-7): [311, 105, 69, 74, 41]
+  [S1] First-fire distribution WITHIN bins:
+    bin=3 (first-fire t in {4,5}): t=4:34, t=5:40 (sum=74)
+    bin=4 (first-fire t in {6,7}): t=6:22, t=7:19 (sum=41)
+  [S2] RE-FIRE TEST (bin=3 first-fire-at-4 re-fire at t=5):
+    0 / 34 (0.000)
+  [S2] RE-FIRE TEST (bin=4 first-fire-at-6 re-fire at t=7):
+    0 / 22 (0.000)
+  [S3] Per-step JSD(P_bin3 || P_bin4):
+    t=0: JSD = 0.0093
+    t=1: JSD = 0.0125
+    t=2: JSD = 0.0358
+    t=3: JSD = 0.0406
+    t=4: JSD = 0.2109
+    t=5: JSD = 0.6931
+    t=6: JSD = 0.3466
+    t=7: JSD = 0.3466
+  [S3] Peak at t=5, JSD=0.6931
+  [S3] Is peak = log(2) = 0.6931? True
+  [S4] Bin-boundary step prediction: 5, observed C50 locus: 5
+  [S5] Counterfactual: test if the locus depends on bin-boundary geometry.
+    alt-bin counts: NEVER/first-fire-4/first-fire-5/first-fire-67: [311, 34, 40, 215]
+    alt-locus (bin2 vs bin3): t=5, JSD = 0.6931
+    alt-prediction: locus should still be t=5 (bin2-bin3 boundary)
+
+S3 (taylor_traces_r3.jsonl, n=600):
+  Bin counts (NEVER/t0-1/t2-3/t4-5/t6-7): [313, 101, 80, 58, 48]
+  [S1] First-fire distribution WITHIN bins:
+    bin=3 (first-fire t in {4,5}): t=4:33, t=5:25 (sum=58)
+    bin=4 (first-fire t in {6,7}): t=6:29, t=7:19 (sum=48)
+  [S2] RE-FIRE TEST (bin=3 first-fire-at-4 re-fire at t=5):
+    0 / 33 (0.000)
+  [S2] RE-FIRE TEST (bin=4 first-fire-at-6 re-fire at t=7):
+    0 / 29 (0.000)
+  [S3] Per-step JSD(P_bin3 || P_bin4):
+    t=0: JSD = 0.0056
+    t=1: JSD = 0.0536
+    t=2: JSD = 0.0183
+    t=3: JSD = 0.0408
+    t=4: JSD = 0.2910
+    t=5: JSD = 0.6931
+    t=6: JSD = 0.3466
+    t=7: JSD = 0.3466
+  [S3] Peak at t=5, JSD=0.6931
+  [S3] Is peak = log(2) = 0.6931? True
+  [S4] Bin-boundary step prediction: 5, observed C50 locus: 5
+  [S5] Counterfactual: test if the locus depends on bin-boundary geometry.
+    alt-bin counts: NEVER/first-fire-4/first-fire-5/first-fire-67: [313, 33, 25, 229]
+    alt-locus (bin2 vs bin3): t=5, JSD = 0.6931
+    alt-prediction: locus should still be t=5 (bin2-bin3 boundary)
+
+======================================================================
+C51 [S6] SYNTHETIC NULL: bin-boundary-driven locus prediction
+======================================================================
+  Synthetic-NULL HYPOTHESIS: under a hypothetical policy that re-fires infer_C
+  immediately after first-fire, the locus would shift to the re-fire step.
+  Actual policy (0% re-fire on every seed): locus stays at bin-boundary step.
+  --> MECHANISM = NO POST-FIRING CONTINUATION = locus at bin-boundary.
+
+  Cross-seed locus CV: loci=[5, 5, 5], all in {5} -> CV=0 (matches C50)
+  Cross-seed peak JSD CV: ['0.6931', '0.6931', '0.6931'], std = 0.0000
+  All peaks ≈ log(2) = 0.6931? True
+
+======================================================================
+C51 VERDICT -- NEGATIVE-RESULT + STRUCTURAL FINDING
+======================================================================
+  C50 locus=t=5 IS A TRIVIAL BY-CONSTRUCTION OF THE BIN BOUNDARY {4,5}|{6,7}.
+  The within-LATE (3,4) JSD_t5 = log 2 EXACTLY because:
+    - bin=3 trajectories that first-fire at t=5 have P(infer_C@5) = 1.0 (just fired)
+    - bin=4 trajectories have P(infer_C@5) = 0.0 (haven't fired yet by definition)
+  The FREQUENCY HYPOTHESIS IS REFUTED: no trajectory re-fires infer_C after first-fire
+  (0/90 across 3 seeds for first-fire-at-4 -> re-fire-at-5).
+  The C50 locus=t=5 is a STRUCTURAL ARTIFACT of the bin-boundary geometry, NOT a
+  per-step policy mechanism.
+
+  IMPLICATION: the K-HIERARCHY REFINEMENT findings (C50) -- K=3 == K=4 EXACTLY, K=5 <
+  K=4 split penalty, locus POSITION encodes LATER bin index -- are valid OBSERVATIONS
+  of bin-assignment geometry. They do not imply per-step POLICY mechanisms.
+  The FREQUENCY-hypothesis was a misframing; the locus encodes bin assignment, not
+  firing frequency or continuation.
+
+  PAPER-WORTHY: this is a NEGATIVE-RESULT chapter. The C50 finding is ROBUST (the
+  locus-t=5 IS reproducible across seeds), but the FREQUENCY interpretation is
+  REFUTED -- the locus is a structural feature of the bin partition, not a property
+  of the policy. The C50 result remains a valid data point; the C51 result
+  SHARPENS the interpretation.
+
+Wrote: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run51_c51_mechanism_decomposition.jsonl
+
+30-FACTOR methodology corollary closed (+WITHIN-LATE LOCUS MECHANISM DECOMPOSITION):
+C51 promotes the per-step re-fire / frequency diagnostic to a free variable on the C50
+within-LATE conifold and finds the C50 locus=t=5 is a TRIVIAL BY-CONSTRUCTION of the
+bin-boundary geometry -- not a frequency or post-firing continuation mechanism.
