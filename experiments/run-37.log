@@ -1,0 +1,38 @@
+=== C30: Within-Rollout AR(1) Markov Credit Dependence ===
+
+--- [S1] symbolic verification ---
+  gamma=0 limit diff vs C28 (must be 0): 0
+  gamma=1 limit diff vs p(1-p)*(sum w)^2 (must be 0): 0
+  spike-schedule invariance diff (must be 0): 0
+  two-spike schedule diff (must be 0): 0
+
+--- [E1] MC sweep over 6 schedules × 5 gamma × 5 p × 2 seeds ---
+  worst rel_err E[sigma_hat^2] = 8.0553e-03 over 300 cells
+    worst: sched=     all_ones_terminal p=0.3 gamma=0.25 pred=2.2867 emp=2.3051
+    worst: sched=        flat_mean_pool p=0.3 gamma=0.25 pred=0.0357 emp=0.0360
+    worst: sched=   back_loaded_geom_07 p=0.3 gamma=0.25 pred=0.5106 emp=0.5144
+    worst: sched=     all_ones_terminal p=0.7 gamma=0.75 pred=6.3215 emp=6.3610
+    worst: sched=        flat_mean_pool p=0.7 gamma=0.75 pred=0.0988 emp=0.0994
+
+--- [E2] 3-D schedule manifold at p=0.5 ---
+  sigma_hat spread across (schedule, gamma) grid: 3.096
+  worst |emp-pred|/pred on manifold: 3.3338e-02
+
+--- [E3] env masquerade on DualGrammarSymbolicMDP ---
+  worst rel_err E[sigma_hat^2] (env) = 7.5785e-03 over 36 cells
+
+--- [E4] audit-bias demo: T7 (iid) vs T9 (AR(1)) ---
+  T7/T9 ratio by schedule × gamma:
+         all_ones_terminal: gamma=[0.0, 0.25, 0.5, 0.75, 0.9] ratios=['1.000', '0.802', '0.632', '0.482', '0.402']
+            flat_mean_pool: gamma=[0.0, 0.25, 0.5, 0.75, 0.9] ratios=['1.000', '0.802', '0.632', '0.482', '0.402']
+      front_loaded_geom_07: gamma=[0.0, 0.25, 0.5, 0.75, 0.9] ratios=['1.000', '0.839', '0.696', '0.565', '0.492']
+       back_loaded_geom_07: gamma=[0.0, 0.25, 0.5, 0.75, 0.9] ratios=['1.000', '0.839', '0.696', '0.565', '0.492']
+                 spike_mid: gamma=[0.0, 0.25, 0.5, 0.75, 0.9] ratios=['1.000', '1.000', '1.000', '1.000', '1.000']
+             two_spike_0_7: gamma=[0.0, 0.25, 0.5, 0.75, 0.9] ratios=['1.000', '1.000', '0.996', '0.939', '0.822']
+  T9 recovery max rel_err (over all schedules & gamma): 3.3338e-02
+  T7/T9 at gamma=0.9, non-spike min ratio: 0.4021
+  spike_mid max |T7/T9 - 1| over all gamma: 0.0000e+00
+
+Contract records written: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run37_contract.jsonl
+
+=== C30 VERIFIED: 16-FACTOR methodology corollary closed (+WITHIN-ROLLOUT AR(1) MARKOV DEPENDENCE) ===
