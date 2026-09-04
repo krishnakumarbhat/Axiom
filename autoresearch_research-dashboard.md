@@ -1,8 +1,8 @@
 # Autoresearch Research Dashboard: invariant-metric-pathology
 
-**Runs:** 44 | **Kept:** 44 | **Discarded:** 0 | **Crashed:** 0 (1 in-flight crash recovered same-run at iter 9)
+**Runs:** 46 | **Kept:** 46 | **Discarded:** 0 | **Crashed:** 0 (1 in-flight crash recovered same-run at iter 9)
 **Baseline:** novelty_score: 50.0pts (#1)
-**Best:** novelty_score: **99.0pts** (#25–#44, +98.0%)
+**Best:** novelty_score: **99.0pts** (#25–#46, +98.0%)
 
 | # | novelty_score | status | description |
 |---|---------------|--------|-------------|
@@ -50,5 +50,7 @@
 | 42 | 99.0pts | keep | C35 Joint Schedule × AR(1) Kernel Audit Recovery — Non-Factorability (21-factor) |
 | 43 | 99.0pts | keep | C36 Live-Policy Empirical Sandwich & Signal-Window Audit on Real Trained-Policy Rollouts (22-factor) |
 | 44 | 99.0pts | keep | C37 Multi-Seed Reproducibility of the C36 Live-Policy Empirical Sandwich (23-factor) |
+| 45 | 99.0pts | keep | C45 Audit-T13 Null Result — Within-Group Action-Diversity is a STRUCTURAL NULL (24-factor) |
+| 46 | 99.0pts | keep | C46 Negative-Result Chapter — Provable-Minimality of C33 Closure Extended (T14/T15/T16) (25-factor) |
 
-**Latest:** 23-factor methodology corollary closed (+MULTI-SEED STRUCTURAL REPRODUCIBILITY); cross-seed CV<0.20 on every arm-statistic except G-floor-flagged QUANTILE.
+**Latest:** 25-factor methodology corollary closed (+AUDIT-NEGATIVE-RESULT CHAPTER); C46 GENERAL THEOREM proven (symbolic): any f(a_1,...,a_G) is conditionally independent of sigma given m under iid Categorical x Bern; real Qwen2.5-Math-1.5B policy is OUTCOME-CONDITIONAL (JSD=0.0628) so T15/T16 correlate with sigma on real policy because POLICY-side structure (learned when to apply infer_C) — NOT audit signal. T4e remains the irreducible core of C33 audit closure.
