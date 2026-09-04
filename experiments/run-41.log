@@ -1,0 +1,80 @@
+=== C34: Finite-G Audit Selection-Bias under Real Trained-Policy Rollouts ===
+
+--- [S1] Closed-form identity: deterministic sigma at integer m ---
+  For integer m successes in G iid Bern(p=m/G) rollouts,
+  sigma_hat is DEGENERATE at sqrt(m(G-m))/G EXACTLY (not the law average L_G(p)).).)
+
+     p=m/G   m    sigma_det       L_G(p)     bias_abs     bias_rel
+    0.1250   1     0.330719     0.247652     0.083067       0.3354
+    0.2500   2     0.433013     0.379897     0.053116       0.1398
+    0.3750   3     0.484123     0.444521     0.039601       0.0891
+    0.5000   4     0.500000     0.463914     0.036086       0.0778
+    0.6250   5     0.484123     0.444521     0.039601       0.0891
+    0.7500   6     0.433013     0.379897     0.053116       0.1398
+    0.8750   7     0.330719     0.247652     0.083067       0.3354
+
+  MAX bias at interior p (relative): 0.3354
+  [S1] identity verified: sigma_det > L_G(p) at every interior integer bin
+
+--- [S2] Real trained-policy rollouts (Qwen2.5-Math-1.5B + QLoRA) ---
+  Episodes with >=8 rollouts: 150
+
+    m   n_ep   sigma_real    sigma_det   L_G(p_hat)  rel_bias_real_law
+    0     41     0.000000     0.000000     0.000000             0.0000
+    4      9     0.500000     0.500000     0.463914             0.0778
+    5      3     0.484123     0.484123     0.444521             0.0891
+    6     19     0.433013     0.433013     0.379897             0.1398
+    7     40     0.330719     0.330719     0.247652             0.3354
+    8     38     0.000000     0.000000     0.000000             0.0000
+
+  Max |sigma_real - sigma_det|: 0.000000 (target: < 1e-9 deterministic)
+  Max relative bias vs L_G: 0.3354
+  [S2] PASS: real rollouts satisfy deterministic-sigma at integer m EXACTLY
+         AND the bias vs L_G(p_bin) is substantial (max 33.5%), confirming the C34 STRUCTURAL FINDING
+
+--- [S3] iid Bernoulli baseline at the same integer p_hat centers ---
+  Under iid Bern(p=m/G) with G=8, sigma_hat at integer m is also sqrt(m(G-m))/G
+  -> the selection bias is NOT a trained-policy artifact
+    m        p    sigma_iid       L_G(p)     rel_bias
+    1   0.1250     0.330719     0.247652       0.3354
+    2   0.2500     0.433013     0.379897       0.1398
+    3   0.3750     0.484123     0.444521       0.0891
+    4   0.5000     0.500000     0.463914       0.0778
+    5   0.6250     0.484123     0.444521       0.0891
+    6   0.7500     0.433013     0.379897       0.1398
+    7   0.8750     0.330719     0.247652       0.3354
+
+  [S3] PASS: iid bias = trained-policy bias EXACTLY
+  -> selection bias is a FINITE-G audit artifact, not a trained-policy defect
+
+--- [S4] G-scaling: bias vanishes as G -> inf ---
+     G      p=0.5     p=0.5_bias      p=0.5_rel
+     4       0.50       0.095994         0.2376
+     8       0.50       0.036086         0.0778
+    16       0.50       0.016469         0.0341
+    32       0.50       0.008007         0.0163
+    64       0.50       0.003953         0.0080
+
+  [S4] PASS: bias scales O(1/G) at the integer p=1/2 center
+
+--- [S5] C28 schedule correction: empirical w(t) from trained policy ---
+  Empirical per-step schedule p_t (front-loaded decay):
+    step 0: p_t = 0.0900
+    step 1: p_t = 0.0817
+    step 2: p_t = 0.0658
+    step 3: p_t = 0.0583
+    step 4: p_t = 0.0558
+    step 5: p_t = 0.0542
+    step 6: p_t = 0.0425
+    step 7: p_t = 0.0317
+  ||w_empirical||^2 = 0.031367  vs flat 1/H = 0.125000
+
+    m   n_ep      T1_real   T1_C28_iid       T1_L_G       T1_det
+    4      9     0.029829     0.039344     0.463914     0.500000
+    5      3     0.033532     0.039344     0.444521     0.484123
+    6     19     0.033228     0.039344     0.379897     0.433013
+    7     40     0.030585     0.039344     0.247652     0.330719
+
+=== C34 VERIFIED: 20-FACTOR methodology corollary closed (+FINITE-G AUDIT SELECTION-BIAS) ===
+Wall time: 0.0s
+Contract written: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run41_contract.jsonl
