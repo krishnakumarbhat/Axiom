@@ -1,0 +1,114 @@
+=== C56 Entropy-Source Decomposition on the C55 Conifold ===
+Strategy: WITHIN-STEP ENTROPY-SOURCE DECOMPOSITION (action-concentration ×
+          effective-number-of-actions × per-action redistribution)
+Basin diagnostic (from C55): sign(H_solved[5] - H_solved[6]) > 0
+
+=== [S1] Per-step entropy decomposition per seed (solved only) ===
+
+  S1 n_solved=339
+    t=0 n=339 H=1.9354 max_p=0.177 argmax=infer_C(0.177) Gini=0.080 Simpson=0.146 eff_n=6.927/7
+    t=1 n=279 H=1.9227 max_p=0.194 argmax=simplify(0.194) Gini=0.121 Simpson=0.149 eff_n=6.840/7
+    t=2 n=232 H=1.9327 max_p=0.177 argmax=cancel(0.177) Gini=0.092 Simpson=0.147 eff_n=6.908/7
+    t=3 n=193 H=1.9045 max_p=0.207 argmax=infer_C(0.207) Gini=0.163 Simpson=0.155 eff_n=6.716/7
+    t=4 n=153 H=1.9362 max_p=0.183 argmax=simplify(0.183) Gini=0.077 Simpson=0.146 eff_n=6.932/7
+    t=5 n=130 H=1.8857 max_p=0.223 argmax=factor_terms(0.223) Gini=0.189 Simpson=0.159 eff_n=6.591/7
+    t=6 n=115 H=1.8879 max_p=0.217 argmax=infer_C(0.217) Gini=0.191 Simpson=0.159 eff_n=6.606/7
+    t=7 n= 90 H=1.9217 max_p=0.178 argmax=infer_C(0.178) Gini=0.117 Simpson=0.149 eff_n=6.833/7
+
+  S2 n_solved=379
+    t=0 n=379 H=1.9375 max_p=0.169 argmax=factor_terms(0.169) Gini=0.072 Simpson=0.145 eff_n=6.942/7
+    t=1 n=328 H=1.9348 max_p=0.180 argmax=simplify(0.180) Gini=0.084 Simpson=0.146 eff_n=6.923/7
+    t=2 n=274 H=1.9402 max_p=0.168 argmax=factor(0.168) Gini=0.054 Simpson=0.144 eff_n=6.960/7
+    t=3 n=235 H=1.9335 max_p=0.191 argmax=factor_terms(0.191) Gini=0.083 Simpson=0.147 eff_n=6.913/7
+    t=4 n=205 H=1.9394 max_p=0.166 argmax=infer_C(0.166) Gini=0.064 Simpson=0.145 eff_n=6.955/7
+    t=5 n=171 H=1.8942 max_p=0.234 argmax=infer_C(0.234) Gini=0.169 Simpson=0.158 eff_n=6.647/7
+    t=6 n=131 H=1.9279 max_p=0.176 argmax=together(0.176) Gini=0.105 Simpson=0.148 eff_n=6.875/7
+    t=7 n=109 H=1.9034 max_p=0.211 argmax=factor(0.211) Gini=0.163 Simpson=0.155 eff_n=6.708/7
+
+  S3 n_solved=370
+    t=0 n=370 H=1.9393 max_p=0.168 argmax=together(0.168) Gini=0.064 Simpson=0.145 eff_n=6.954/7
+    t=1 n=313 H=1.9407 max_p=0.176 argmax=simplify(0.176) Gini=0.053 Simpson=0.144 eff_n=6.964/7
+    t=2 n=269 H=1.9293 max_p=0.186 argmax=together(0.186) Gini=0.092 Simpson=0.147 eff_n=6.885/7
+    t=3 n=229 H=1.9298 max_p=0.175 argmax=infer_C(0.175) Gini=0.100 Simpson=0.147 eff_n=6.888/7
+    t=4 n=189 H=1.9261 max_p=0.180 argmax=factor(0.180) Gini=0.110 Simpson=0.148 eff_n=6.863/7
+    t=5 n=156 H=1.9352 max_p=0.173 argmax=expand(0.173) Gini=0.079 Simpson=0.146 eff_n=6.925/7
+    t=6 n=131 H=1.9050 max_p=0.221 argmax=infer_C(0.221) Gini=0.159 Simpson=0.155 eff_n=6.719/7
+    t=7 n=102 H=1.8983 max_p=0.216 argmax=simplify(0.216) Gini=0.171 Simpson=0.156 eff_n=6.674/7
+
+=== [H1] Basin decomposition: per-action redistribution at t=5 vs t=6 ===
+  Basin diagnostic per seed:
+    S1: H[5]=1.8857 H[6]=1.8879 diff=-0.0023 in_basin=False
+    S2: H[5]=1.8942 H[6]=1.9279 diff=-0.0337 in_basin=False
+    S3: H[5]=1.9352 H[6]=1.9050 diff=+0.0302 in_basin=True
+
+  Per-action delta (p_t5 - p_t6) per seed (sorted by |delta| desc):
+    S1: factor_terms=+0.145 infer_C=-0.102 factor=-0.061 simplify=+0.057 expand=-0.034 cancel=-0.025 together=+0.019
+    S2: infer_C=+0.066 expand=-0.029 cancel=+0.026 factor_terms=-0.019 together=-0.018 simplify=-0.014 factor=-0.012
+    S3: together=-0.061 infer_C=-0.061 expand=+0.059 factor=+0.037 factor_terms=+0.022 cancel=+0.014 simplify=-0.008
+
+=== [H2] Basin entropy excess at t=5 carried by which action(s)? ===
+    S1 entropy-contribution delta at t5-vs-t6 (sorted by |delta|):
+      factor_terms: contrib5=+0.3347 contrib6=+0.1994 delta=+0.1353
+      infer_C: contrib5=+0.2492 contrib6=+0.3318 delta=-0.0826
+      simplify: contrib5=+0.2945 contrib6=+0.2358 delta=+0.0587
+      expand: contrib5=+0.1716 contrib6=+0.2245 delta=-0.0529
+      factor: contrib5=+0.2660 contrib6=+0.3164 delta=-0.0504
+    S2 entropy-contribution delta at t5-vs-t6 (sorted by |delta|):
+      expand: contrib5=+0.1864 contrib6=+0.2293 delta=-0.0428
+      infer_C: contrib5=+0.3398 contrib6=+0.2996 delta=+0.0402
+      cancel: contrib5=+0.2756 contrib6=+0.2481 delta=+0.0274
+      factor_terms: contrib5=+0.2441 contrib6=+0.2650 delta=-0.0209
+      together: contrib5=+0.2914 contrib6=+0.3054 delta=-0.0140
+    S3 entropy-contribution delta at t5-vs-t6 (sorted by |delta|):
+      expand: contrib5=+0.3036 contrib6=+0.2481 delta=+0.0554
+      together: contrib5=+0.2564 contrib6=+0.3109 delta=-0.0545
+      factor: contrib5=+0.2633 contrib6=+0.2190 delta=+0.0444
+      infer_C: contrib5=+0.2934 contrib6=+0.3338 delta=-0.0404
+      factor_terms: contrib5=+0.2986 contrib6=+0.2800 delta=+0.0186
+
+=== [H3] Cross-seed invariance of per-axis decomposition ===
+  t=5 per-axis CV across seeds:
+    H: S1=1.8857 S2=1.8942 S3=1.9352 mean=1.9050 CV=0.011
+    max_p: S1=0.2231 S2=0.2339 S3=0.1731 mean=0.2100 CV=0.126
+    Gini: S1=0.1890 S2=0.1688 S3=0.0788 mean=0.1455 CV=0.329
+    Simpson: S1=0.1593 S2=0.1577 S3=0.1460 mean=0.1543 CV=0.039
+    eff_n: S1=6.5908 S2=6.6469 S3=6.9254 mean=6.7210 CV=0.022
+    renyi2_eff_n: S1=6.2779 S2=6.3416 S3=6.8514 mean=6.4903 CV=0.040
+    renyi05_eff_n: S1=6.7813 S2=6.8167 S3=6.9627 mean=6.8536 CV=0.011
+  t=6 per-axis CV across seeds:
+    H: S1=1.8879 S2=1.9279 S3=1.9050 mean=1.9069 CV=0.009
+    max_p: S1=0.2174 S2=0.1756 S3=0.2214 mean=0.2048 CV=0.101
+    Gini: S1=0.1913 S2=0.1047 S3=0.1592 mean=0.1517 CV=0.236
+    Simpson: S1=0.1592 S2=0.1478 S3=0.1551 mean=0.1540 CV=0.030
+    eff_n: S1=6.6057 S2=6.8749 S3=6.7195 mean=6.7334 CV=0.016
+    renyi2_eff_n: S1=6.2827 S2=6.7643 S3=6.4491 mean=6.4987 CV=0.031
+    renyi05_eff_n: S1=6.7946 S2=6.9357 S3=6.8593 mean=6.8632 CV=0.008
+
+=== [H4] Synthetic iid-on-policy null (H steps = 8) ===
+  t=0 synth H=1.9452 max_p=0.151 Gini=0.020 Simpson=0.143 eff_n=6.995/7
+  t=1 synth H=1.9454 max_p=0.152 Gini=0.017 Simpson=0.143 eff_n=6.996/7
+  t=2 synth H=1.9452 max_p=0.150 Gini=0.021 Simpson=0.143 eff_n=6.995/7
+  t=3 synth H=1.9455 max_p=0.149 Gini=0.016 Simpson=0.143 eff_n=6.997/7
+  t=4 synth H=1.9445 max_p=0.159 Gini=0.029 Simpson=0.143 eff_n=6.990/7
+  t=5 synth H=1.9455 max_p=0.148 Gini=0.014 Simpson=0.143 eff_n=6.997/7
+  t=6 synth H=1.9453 max_p=0.150 Gini=0.019 Simpson=0.143 eff_n=6.996/7
+  t=7 synth H=1.9452 max_p=0.152 Gini=0.021 Simpson=0.143 eff_n=6.995/7
+  synth H[5]-H[6] = +0.0002 (real S3 diff: +0.0302)
+
+=== [H5] Subsample counterfactual: resample S3 to match S1's n=339 ===
+  S3 n_solved=370, S1 n_solved=339
+  Subsample-of-S3 to n=339, 20 trials: basin-preserved in 20/20 trials
+  (expect: 20/20 if basin is seed-intrinsic)
+
+  Reverse test: bootstrap S1 up to n=370 (S3 size), 20 trials:
+  Bootstrap-of-S1 to n=370, 20 trials: basin-preserved in 9/20 trials
+  (expect: 0/20 — S1 stays in no-flip basin)
+
+=== [H6] Basin diagnostic robustness to entropy-estimator choice ===
+  Per estimator, basin-preserved (sign>0) per seed:
+    Shannon H                     : S1=False S2=False S3=True
+    Renyi-2 H                     : S1=False S2=False S3=True
+    Simpson-1-Simpson             : S1=False S2=False S3=True
+    Hill-N1 (eff_n)               : S1=False S2=False S3=True
+
+=== Outputs written to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run56_c56_entropy_source_decomposition.jsonl ===
