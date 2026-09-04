@@ -1,6 +1,6 @@
 # Autoresearch Research Dashboard: invariant-metric-pathology
 
-**Runs:** 47 | **Kept:** 47 | **Discarded:** 0 | **Crashed:** 0 (1 in-flight crash recovered same-run at iter 9)
+**Runs:** 48 | **Kept:** 48 | **Discarded:** 0 | **Crashed:** 0 (1 in-flight crash recovered same-run at iter 9)
 **Baseline:** novelty_score: 50.0pts (#1)
 **Best:** novelty_score: **99.0pts** (#25–#46, +98.0%)
 
@@ -53,5 +53,7 @@
 | 45 | 99.0pts | keep | C45 Audit-T13 Null Result — Within-Group Action-Diversity is a STRUCTURAL NULL (24-factor) |
 | 46 | 99.0pts | keep | C46 Negative-Result Chapter — Provable-Minimality of C33 Closure Extended (T14/T15/T16) (25-factor) |
 | 47 | 99.0pts | keep | C47 Per-Step Outcome-Conditional Decomposition on the C46 Real-Policy Violation Channel (26-factor) |
+| 48 | 99.0pts | keep | C48 Multi-Seed Structural Reproducibility of the C47 Per-Step Outcome-Conditional Localization (27-factor) |
 
 **Latest:** 26-factor methodology corollary closed (+PER-STEP OUTCOME-CONDITIONAL LOCALIZATION); C47 TRANSITIVE THEOREM proven (symbolic + MC): under iid-on-policy, per-step JSD_t = 0 EXACTLY for every t (direct corollary of C46 GENERAL THEOREM applied per step); real Qwen2.5-Math-1.5B policy outcome-conditional signal is BACK-LOADED (locus t=5, back:front ratio = 1.31), refuting the C35 front-loaded schedule hypothesis at the outcome-conditional axis (C35 was on w(t) = P(infer_C at t | solved), C47 is on q_infer_C[t] = P(infer_C at t | solved) - P(infer_C at t | unsolved)). Real T17 = 0.515 nats vs synthetic max 0.003 nats (157x ratio). T17 = sum_t JSD_t is a new candidate audit statistic with PROVABLE CI under iid-on-policy and STRONG diagnostic on outcome-conditional policies.
+**Latest:** 27-factor methodology corollary closed (+MULTI-SEED STRUCTURAL REPRODUCIBILITY OF PER-STEP OUTCOME-CONDITIONAL LOCALIZATION); C48 promotes the JOINT (per-step t, training seed s) as free variables on the C47 conifold. [H1] C47 REPRODUCES PER-SEED (all 3 seeds PASS): S1 T17=0.581 Locus t=6 back:front=1.153; S2 T17=0.523 Locus t=5 back:front=1.313; S3 T17=0.562 Locus t=6 back:front=1.359. [H2] C46 TRANSITIVE PER-SEED (all 3 PASS): within-INT corr S1=-0.51/S2=-0.64/S3=-0.49 — real policy violates iid-on-policy at per-step granularity on EVERY seed. [H3] CROSS-SEED INVARIANCE: loci in {t=5, t=6} stable late window; CV(back:front)=0.069 < 0.20; CV(T17 aggregate)=0.044 < 0.20; per-step CV(JSD_t) in {0.011..0.203} all < 0.25; per-step CV(q_infer_C[t]) in {0.028..0.288} — t=5 CV=0.288 is the LOC-HOP STEP (S1+S3 locus at t=6, S2 at t=5 — STRUCTURAL boundary case). [H4] SYNTHETIC NULL PASS: min real/synth ratio = 81.3x on every seed. C47 finding sharpened to "back-loaded outcome-conditional signal with locus in stable late window {t=5, t=6}" — STRUCTURAL property of real LLM policies trained on the task, NOT single-seed artifact.
