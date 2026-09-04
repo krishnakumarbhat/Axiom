@@ -1,6 +1,6 @@
 # Autoresearch Research Dashboard: invariant-metric-pathology
 
-**Runs:** 42 | **Kept:** 42 | **Discarded:** 0 | **Crashed:** 0 (1 in-flight crash recovered same-run at iter 9)
+**Runs:** 43 | **Kept:** 43 | **Discarded:** 0 | **Crashed:** 0 (1 in-flight crash recovered same-run at iter 9)
 **Baseline:** novelty_score: 50.0pts (#1)
 **Best:** novelty_score: **99.0pts** (#25–#42, +98.0%)
 
@@ -49,4 +49,4 @@
 | 41 | 99.0pts | keep | C34 Finite-G Audit Selection-Bias on Real Trained-Policy Rollouts (20-factor) |
 | 42 | 99.0pts | keep | C35 Joint Schedule × AR(1) Kernel Audit Recovery — Non-Factorability (21-factor) |
 
-**Latest:** 21-factor methodology corollary closed (+JOINT SCHEDULE × KERNEL NON-FACTORABILITY).
+**Latest:** 22-factor methodology corollary closed (+LIVE-POLICY EMPIRICAL SANDWICH).
