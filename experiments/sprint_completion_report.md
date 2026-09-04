@@ -49,3 +49,10 @@ chunked position-gathered loss · prompt truncation (400→150 chars).
 ## Open / handed to driver
 - GPU run completes ~3.5 h; success criterion: policy (not luck) solves as θ ratchets.
 - Autonomous loop on run-30/C23 (process-reward transport); Papers 2/3 refresh if C23+ lands.
+
+## Addendum 2026-09-04 — C31 fine-theta verdict (runs 2–3 complete)
+- Chain done 03:35 UTC; 600 traces/run; GPU idle.
+- Coarse (R1): interior 26%, θ 0.50–1.00, 339 solves. Fine (R2/R3): interior
+  30/32%, θ 0.45–0.55, 379/370 solves, both seeds agree.
+- Verdict: finer steps damp the oscillation and raise interior occupancy;
+  p* still not pinned — tax reduced, not repealed. Folded into Paper 3 §5.

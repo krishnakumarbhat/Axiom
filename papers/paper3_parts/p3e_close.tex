@@ -59,8 +59,11 @@ control; traces stream to \texttt{outputs/taylor\_derivation\_traces.jsonl}.
 Run 1 (150 episodes, coarse $\pm 0.10/0.15$ steps): saturation/starvation
 bang-bang oscillation with interior crossings ($\sigma{=}0.43$), solve rate
 $0.50{\to}0.25$ over 600 traces --- the C2/C7 control limitation demonstrated
-at LLM scale. Runs 2--3 (fine $\pm 0.05$ steps, seeds $\{42,1337\}$) test
-oscillation damping.
+at LLM scale. Runs 2--3 (fine $\pm 0.05$ steps, seeds $\{42,1337\}$) confirm
+damping: $\theta$ band tightens $0.50$--$1.00 \to 0.45$--$0.55$, interior
+occupancy $26\% \to 30/32\%$, solves $339 \to 379/370$ both seeds. Finer
+control buys interior occupancy but does not pin $p^\star$: the detection
+tax is reduced, not repealed.
 \emph{Frontier:} the autonomous loop's next node is C23 process-reward
 credit-assignment transport --- outcome-vs-step reward is the last untested
 structural assumption.
