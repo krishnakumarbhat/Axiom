@@ -1,0 +1,67 @@
+[C69] contrast pairs: 91 (all C(14, 2))
+[S1] loaded 600 trajs: SOLVED=339 UNSOLVED=261
+[S2] loaded 600 trajs: SOLVED=379 UNSOLVED=221
+[S3] loaded 600 trajs: SOLVED=370 UNSOLVED=230
+
+[C69] 273 (seed, pair) cells computed
+
+=== H1: L1 > H2 per cell: 273/273 PASS ===
+=== H2: BC smallest per cell (BC<H2, BC<TVD, BC<L1): 273/273 PASS ===
+
+=== H3: H2/TVD ratio vs |a-b| monotonicity per seed ===
+  [S1] Pearson(|a-b|, log(H2/TVD)) raw = 0.3861 > 0.9: False
+  [S2] Pearson(|a-b|, log(H2/TVD)) raw = 0.2886 > 0.9: False
+  [S3] Pearson(|a-b|, log(H2/TVD)) raw = 0.3932 > 0.9: False
+  bucket-means Spearman(|a-b|, mean(H2/TVD)): 0.9945 (on 13 buckets)
+
+=== H4: cross-metric Spearman ===
+  [S1] Spearman(TVD,L1)=1.0000, Spearman(H2,BC)=0.9998 -> PASS=True
+  [S2] Spearman(TVD,L1)=1.0000, Spearman(H2,BC)=0.9998 -> PASS=True
+  [S3] Spearman(TVD,L1)=1.0000, Spearman(H2,BC)=0.9995 -> PASS=True
+
+=== H5: short-range / long-range regime transition ===
+  short-range (|a-b|≤6): 84/189 have rank L1>TVD>H2>BC
+  long-range (|a-b|>6): 69/84 have rank L1>H2>TVD>BC
+
+=== CROSS-METRIC RATIO BY |a-b| BUCKET ===
+  |a-b|  n   H2/TVD mean    BC/TVD mean
+    1    39  1.026        0.561
+    2    36  1.024        0.561
+    3    33  1.030        0.565
+    4    30  1.037        0.571
+    5    27  1.046        0.579
+    6    24  1.068        0.594
+    7    21  1.076        0.602
+    8    18  1.089        0.615
+    9    15  1.125        0.644
+   10    12  1.157        0.670
+   11     9  1.201        0.708
+   12     6  1.294        0.784
+   13     3  1.457        0.922
+
+=== SYNTHETIC IID-ON-POLICY NULL ===
+  Synthetic iid-on-policy H2/TVD ratio by |a-b| (N=1000, 50 trials):
+  |a-b|=  1: synth H2/TVD = 0.064 (real: 1.026)
+  |a-b|=  2: synth H2/TVD = 0.064 (real: 1.024)
+  |a-b|=  3: synth H2/TVD = 0.067 (real: 1.030)
+  |a-b|=  4: synth H2/TVD = 0.067 (real: 1.037)
+  |a-b|=  5: synth H2/TVD = 0.068 (real: 1.046)
+  |a-b|=  6: synth H2/TVD = 0.066 (real: 1.068)
+  |a-b|=  7: synth H2/TVD = 0.064 (real: 1.076)
+  |a-b|=  8: synth H2/TVD = 0.065 (real: 1.089)
+  |a-b|=  9: synth H2/TVD = 0.064 (real: 1.125)
+  |a-b|= 10: synth H2/TVD = 0.068 (real: 1.157)
+  |a-b|= 11: synth H2/TVD = 0.067 (real: 1.201)
+  |a-b|= 12: synth H2/TVD = 0.067 (real: 1.294)
+  |a-b|= 13: synth H2/TVD = 0.063 (real: 1.457)
+  Real min H2/TVD: 1.024 vs synthetic max: 0.068 -> real/synth ratio: 15.0x
+
+=== HYPOTHESIS VERDICTS ===
+  H1_L1_largest_per_cell: {'pass_count': 273, 'total_count': 273, 'pass': True}
+  H2_BC_smallest_per_cell: {'pass_count': 273, 'total_count': 273, 'pass': True}
+  H3_H2_TVD_ratio_monotonic_in_distance: {'pearson_per_seed_raw': {'S1': 0.3861297137470171, 'S2': 0.28862605904033534, 'S3': 0.39324716836785906}, 'bucket_spearman': 0.9945054945054945, 'pass_per_seed': {'S1': False, 'S2': False, 'S3': False}, 'pass': False}
+  H4_cross_metric_spearman: {'pass_per_seed': {'S1': True, 'S2': True, 'S3': True}, 'spearman_per_seed': {'S1': {'hellinger2_vs_bhattacharyya': 0.9998088867654085, 'hellinger2_vs_tvd': 0.9667940754897276, 'hellinger2_vs_l1': 0.9667940754897276, 'bhattacharyya_vs_tvd': 0.9674311196050327, 'bhattacharyya_vs_l1': 0.9674311196050327, 'tvd_vs_l1': 1.0}, 'S2': {'hellinger2_vs_bhattacharyya': 0.9998407389711738, 'hellinger2_vs_tvd': 0.9572065615543877, 'hellinger2_vs_l1': 0.9572065615543877, 'bhattacharyya_vs_tvd': 0.9568243350852047, 'bhattacharyya_vs_l1': 0.9568243350852047, 'tvd_vs_l1': 1.0}, 'S3': {'hellinger2_vs_bhattacharyya': 0.999490364707756, 'hellinger2_vs_tvd': 0.9479694218824654, 'hellinger2_vs_l1': 0.9479694218824654, 'bhattacharyya_vs_tvd': 0.9455168020385412, 'bhattacharyya_vs_l1': 0.9455168020385412, 'tvd_vs_l1': 1.0}}, 'pass': True}
+  H5_two_regime_rank_ordering: {'short_range_pass': 84, 'short_range_total': 189, 'long_range_pass': 69, 'long_range_total': 84, 'transition_threshold': 6}
+
+wrote /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run69_c69_contrast_pair_metric.jsonl
+elapsed: 0.1s
