@@ -1,0 +1,59 @@
+[S1] loaded 600 trajs: SOLVED=339 UNSOLVED=261
+  [S1/hellinger2] computing empirical metric, matched-sample, iid null...
+  [S1/hellinger2] tau_env=3.352 H2_monotone=True H3_ms_monotone=False H4_real>>null=True term_val=2.0
+  [S1/bhattacharyya] computing empirical metric, matched-sample, iid null...
+  [S1/bhattacharyya] tau_env=inf H2_monotone=True H3_ms_monotone=False H4_real>>null=False term_val=inf
+  [S1/tvd] computing empirical metric, matched-sample, iid null...
+  [S1/tvd] tau_env=1.760 H2_monotone=True H3_ms_monotone=False H4_real>>null=True term_val=1.0
+  [S1/l1] computing empirical metric, matched-sample, iid null...
+  [S1/l1] tau_env=1.760 H2_monotone=True H3_ms_monotone=False H4_real>>null=True term_val=2.0
+  [S1/kl] computing empirical metric, matched-sample, iid null...
+  [S1/kl] tau_env=nan H2_monotone=True H3_ms_monotone=True H4_real>>null=False term_val=inf
+[S2] loaded 600 trajs: SOLVED=379 UNSOLVED=221
+  [S2/hellinger2] computing empirical metric, matched-sample, iid null...
+  [S2/hellinger2] tau_env=3.766 H2_monotone=True H3_ms_monotone=False H4_real>>null=True term_val=2.0
+  [S2/bhattacharyya] computing empirical metric, matched-sample, iid null...
+  [S2/bhattacharyya] tau_env=inf H2_monotone=True H3_ms_monotone=False H4_real>>null=False term_val=inf
+  [S2/tvd] computing empirical metric, matched-sample, iid null...
+  [S2/tvd] tau_env=1.680 H2_monotone=True H3_ms_monotone=False H4_real>>null=True term_val=1.0
+  [S2/l1] computing empirical metric, matched-sample, iid null...
+  [S2/l1] tau_env=1.680 H2_monotone=True H3_ms_monotone=False H4_real>>null=True term_val=2.0
+  [S2/kl] computing empirical metric, matched-sample, iid null...
+  [S2/kl] tau_env=nan H2_monotone=True H3_ms_monotone=True H4_real>>null=False term_val=inf
+[S3] loaded 600 trajs: SOLVED=370 UNSOLVED=230
+  [S3/hellinger2] computing empirical metric, matched-sample, iid null...
+  [S3/hellinger2] tau_env=1.952 H2_monotone=True H3_ms_monotone=False H4_real>>null=True term_val=2.0
+  [S3/bhattacharyya] computing empirical metric, matched-sample, iid null...
+  [S3/bhattacharyya] tau_env=inf H2_monotone=True H3_ms_monotone=False H4_real>>null=False term_val=inf
+  [S3/tvd] computing empirical metric, matched-sample, iid null...
+  [S3/tvd] tau_env=2.491 H2_monotone=True H3_ms_monotone=False H4_real>>null=True term_val=1.0
+  [S3/l1] computing empirical metric, matched-sample, iid null...
+  [S3/l1] tau_env=2.491 H2_monotone=True H3_ms_monotone=False H4_real>>null=True term_val=2.0
+  [S3/kl] computing empirical metric, matched-sample, iid null...
+  [S3/kl] tau_env=nan H2_monotone=True H3_ms_monotone=True H4_real>>null=False term_val=inf
+
+=== CROSS-METRIC SIGNAL PROFILE ===
+  [S1] per-metric mean t=0..13 (matched-sample): {'hellinger2': 0.3083252263321598, 'bhattacharyya': 0.17333243179247787, 'tvd': 0.28113355227148334, 'l1': 0.5626666666666666, 'kl': nan}
+  [S2] per-metric mean t=0..13 (matched-sample): {'hellinger2': 0.2751425950138251, 'bhattacharyya': 0.15616524120624883, 'tvd': 0.26194182288299933, 'l1': 0.5237724628312864, 'kl': nan}
+  [S3] per-metric mean t=0..13 (matched-sample): {'hellinger2': 0.3490204468644955, 'bhattacharyya': 0.20200362955626064, 'tvd': 0.3080913043478261, 'l1': 0.6151093167701863, 'kl': nan}
+  cross-metric Spearman (pooled across seeds):
+    hellinger2 vs bhattacharyya: 1.000
+    hellinger2 vs tvd: 1.000
+    hellinger2 vs l1: 1.000
+    hellinger2 vs kl: nan
+    bhattacharyya vs tvd: 1.000
+    bhattacharyya vs l1: 1.000
+    bhattacharyya vs kl: nan
+    tvd vs l1: 1.000
+    tvd vs kl: nan
+    l1 vs kl: nan
+
+=== HYPOTHESIS VERDICTS ===
+  H1_tau_envelope_lt_1.5x: 0/15
+  H2_n_S_monotone: 15/15
+  H3_matched_sample_monotone: 3/15
+  H4_real_dominates_null_t14: 9/15
+  H5_cross_metric_spearman_all_positive: True
+
+wrote /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run68_c68_metric_generalization.jsonl
+elapsed: 10.3s
