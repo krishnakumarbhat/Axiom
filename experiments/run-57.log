@@ -1,0 +1,97 @@
+=== C57 Sample-Size Basin-Transition Threshold on the C56 Conifold ===
+N_GRID = [300, 320, 340, 360, 380, 400, 420, 450, 500, 600, 800]
+N_TRIALS = 50
+
+  S1: n_solved=339 vocab_size=7
+  S2: n_solved=379 vocab_size=7
+  S3: n_solved=370 vocab_size=7
+
+=== [S1] Bootstrap-S1 / Bootstrap-S2 / Bootstrap-S3 (with replacement) ===
+  S1 n= 300 (sub): basin_frac=0.400 mean_diff=-0.00428 std_diff=0.01636
+  S1 n= 320 (sub): basin_frac=0.480 mean_diff=-0.00031 std_diff=0.01105
+  S1 n= 340 (boot): basin_frac=0.600 mean_diff=+0.00776 std_diff=0.04958
+  S1 n= 360 (boot): basin_frac=0.520 mean_diff=+0.00806 std_diff=0.04238
+  S1 n= 380 (boot): basin_frac=0.520 mean_diff=+0.00136 std_diff=0.04170
+  S1 n= 400 (boot): basin_frac=0.480 mean_diff=-0.00702 std_diff=0.03533
+  S1 n= 420 (boot): basin_frac=0.440 mean_diff=-0.00366 std_diff=0.03885
+  S1 n= 450 (boot): basin_frac=0.460 mean_diff=-0.00179 std_diff=0.03798
+  S1 n= 500 (boot): basin_frac=0.560 mean_diff=+0.00113 std_diff=0.04038
+  S1 n= 600 (boot): basin_frac=0.380 mean_diff=-0.00080 std_diff=0.03214
+  S1 n= 800 (boot): basin_frac=0.480 mean_diff=-0.00275 std_diff=0.03091
+
+  S2 n= 300 (sub): basin_frac=0.020 mean_diff=-0.03162 std_diff=0.01639
+  S2 n= 320 (sub): basin_frac=0.000 mean_diff=-0.03536 std_diff=0.01344
+  S2 n= 340 (sub): basin_frac=0.000 mean_diff=-0.03215 std_diff=0.01081
+  S2 n= 360 (sub): basin_frac=0.000 mean_diff=-0.03465 std_diff=0.00654
+  S2 n= 380 (boot): basin_frac=0.280 mean_diff=-0.02373 std_diff=0.03303
+  S2 n= 400 (boot): basin_frac=0.280 mean_diff=-0.02259 std_diff=0.03664
+  S2 n= 420 (boot): basin_frac=0.140 mean_diff=-0.02941 std_diff=0.02727
+  S2 n= 450 (boot): basin_frac=0.080 mean_diff=-0.03357 std_diff=0.02963
+  S2 n= 500 (boot): basin_frac=0.140 mean_diff=-0.03012 std_diff=0.02778
+  S2 n= 600 (boot): basin_frac=0.160 mean_diff=-0.02721 std_diff=0.03018
+  S2 n= 800 (boot): basin_frac=0.100 mean_diff=-0.03246 std_diff=0.02261
+
+  S3 n= 300 (sub): basin_frac=0.980 mean_diff=+0.03349 std_diff=0.01078
+  S3 n= 320 (sub): basin_frac=1.000 mean_diff=+0.03399 std_diff=0.01093
+  S3 n= 340 (sub): basin_frac=1.000 mean_diff=+0.02857 std_diff=0.00731
+  S3 n= 360 (sub): basin_frac=1.000 mean_diff=+0.02917 std_diff=0.00448
+  S3 n= 380 (boot): basin_frac=0.800 mean_diff=+0.03178 std_diff=0.03122
+  S3 n= 400 (boot): basin_frac=0.960 mean_diff=+0.03881 std_diff=0.02374
+  S3 n= 420 (boot): basin_frac=0.880 mean_diff=+0.03440 std_diff=0.03242
+  S3 n= 450 (boot): basin_frac=0.940 mean_diff=+0.04348 std_diff=0.03506
+  S3 n= 500 (boot): basin_frac=0.920 mean_diff=+0.03420 std_diff=0.02667
+  S3 n= 600 (boot): basin_frac=0.860 mean_diff=+0.02684 std_diff=0.02400
+  S3 n= 800 (boot): basin_frac=0.920 mean_diff=+0.03561 std_diff=0.02273
+
+=== [S3] Basin-transition threshold (first n with basin_frac >= 0.50, monotone non-decrease) ===
+  S1: n_thresh_50=380 n_thresh_25=340 basin_frac_at_n_native=0.48
+  S2: n_thresh_50=None n_thresh_25=None basin_frac_at_n_native=0.1
+  S3: n_thresh_50=340 n_thresh_25=340 basin_frac_at_n_native=0.92
+
+=== [S4] Mechanism: std_diff trajectory as function of n (variance reduction rate) ===
+  S1 n= 300 std(H5-H6)=0.01636
+  S1 n= 320 std(H5-H6)=0.01105
+  S1 n= 340 std(H5-H6)=0.04958
+  S1 n= 360 std(H5-H6)=0.04238
+  S1 n= 380 std(H5-H6)=0.04170
+  S1 n= 400 std(H5-H6)=0.03533
+  S1 n= 420 std(H5-H6)=0.03885
+  S1 n= 450 std(H5-H6)=0.03798
+  S1 n= 500 std(H5-H6)=0.04038
+  S1 n= 600 std(H5-H6)=0.03214
+  S1 n= 800 std(H5-H6)=0.03091
+  S2 n= 300 std(H5-H6)=0.01639
+  S2 n= 320 std(H5-H6)=0.01344
+  S2 n= 340 std(H5-H6)=0.01081
+  S2 n= 360 std(H5-H6)=0.00654
+  S2 n= 380 std(H5-H6)=0.03303
+  S2 n= 400 std(H5-H6)=0.03664
+  S2 n= 420 std(H5-H6)=0.02727
+  S2 n= 450 std(H5-H6)=0.02963
+  S2 n= 500 std(H5-H6)=0.02778
+  S2 n= 600 std(H5-H6)=0.03018
+  S2 n= 800 std(H5-H6)=0.02261
+  S3 n= 300 std(H5-H6)=0.01078
+  S3 n= 320 std(H5-H6)=0.01093
+  S3 n= 340 std(H5-H6)=0.00731
+  S3 n= 360 std(H5-H6)=0.00448
+  S3 n= 380 std(H5-H6)=0.03122
+  S3 n= 400 std(H5-H6)=0.02374
+  S3 n= 420 std(H5-H6)=0.03242
+  S3 n= 450 std(H5-H6)=0.03506
+  S3 n= 500 std(H5-H6)=0.02667
+  S3 n= 600 std(H5-H6)=0.02400
+  S3 n= 800 std(H5-H6)=0.02273
+
+=== [S5] Cross-seed S1 vs S2 threshold comparison ===
+  S1_50=380 S2_50=None — cannot compute ratio
+
+=== HYPOTHESES ===
+  [H1] S1 basin at n=300: 0.400 <= 0.30 -> FAIL
+  [H2] S1 basin at n=400: 0.480 >= 0.10 -> PASS
+  [H3] S3 basin at n=300: 0.980 >= 0.80 -> PASS
+  [H4] S2 basin at n=400: 0.280 >= 0.10 -> PASS
+  [H5] S1 n_thresh_50 well-defined: 380 -> PASS
+  [H6] S1 vs S2 threshold ratio: None < 0.30 -> FAIL
+
+=== Outputs written to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run57_c57_sample_size_threshold.jsonl ===
