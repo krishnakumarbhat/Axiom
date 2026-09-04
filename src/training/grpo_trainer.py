@@ -132,7 +132,7 @@ def train(args) -> int:
     from transformers import BitsAndBytesConfig
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    logf = open(os.path.join(OUT_DIR, "training.log"), "a")
+    logf = open(args.log_file, "a")
     def log(msg):
         line = f"[{datetime.now(timezone.utc).isoformat()}] {msg}"
         print(line, flush=True)
@@ -176,7 +176,7 @@ def train(args) -> int:
     opt = torch.optim.AdamW(model.parameters(), lr=1e-4)
     rng = random.Random(args.seed)
     theta = args.initial_theta
-    traces = open(TRACES, "a")
+    traces = open(args.trace_out, "a")
     solved_dumped = os.path.exists(SUCCESS_MD)
     step = 0
     t0 = time.time()
@@ -220,9 +220,9 @@ def train(args) -> int:
         gc.collect()
         if (ep + 1) % 10 == 0:
             if t1 == 0:
-                theta = max(0.05, theta - 0.10)
+                theta = max(0.05, theta - args.theta_down)
             elif t1 >= 0.95:
-                theta = theta + 0.15
+                theta = theta + args.theta_up
             log(f"ep={ep+1}/{args.episodes} T1={t1:.3f} sig={sig:.4f} "
                 f"theta={theta:.2f} loss={float(loss) if loss is not None else 0:.4f} "
                 f"vram={torch.cuda.memory_allocated()/1e9:.2f}GB "
@@ -243,6 +243,11 @@ def main(argv=None) -> int:
     p.add_argument("--episodes", type=int, default=150)
     p.add_argument("--env-mode", default="gated_etg")
     p.add_argument("--initial-theta", type=float, default=0.50)
+    p.add_argument("--theta-down", type=float, default=0.10)
+    p.add_argument("--theta-up", type=float, default=0.15)
+    p.add_argument("--trace-out", default=TRACES)
+    p.add_argument("--log-file",
+                   default=os.path.join(OUT_DIR, "training.log"))
     p.add_argument("--output-dir", default=OUT_DIR)
     p.add_argument("--seed", type=int, default=42)
     args = p.parse_args(argv)
