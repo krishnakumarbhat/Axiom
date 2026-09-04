@@ -1,0 +1,132 @@
+=== C65 First-Infer_C Timing Distribution Cross-Population Generalization on the C64 Conifold ===
+
+--- S1: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/taylor_derivation_traces.jsonl ---
+  n_total=600, n_solved=339, n_unsolved=261
+  SOLVED first-fire (excluding None): min=0, max=14, mean=4.242, n=339
+  SOLVED never-fired: 0
+  UNSOLVED first-fire (excluding None): min=NA, max=NA, mean=NA, n=0
+  UNSOLVED never-fired: 261
+  H= 1: F(H)=0.3156, G(H)=0.0000, gap=+0.3156
+  H= 2: F(H)=0.4307, G(H)=0.0000, gap=+0.4307
+  H= 3: F(H)=0.5487, G(H)=0.0000, gap=+0.5487
+  H= 4: F(H)=0.6165, G(H)=0.0000, gap=+0.6165
+  H= 5: F(H)=0.6608, G(H)=0.0000, gap=+0.6608
+  H= 6: F(H)=0.7345, G(H)=0.0000, gap=+0.7345
+  H= 7: F(H)=0.7817, G(H)=0.0000, gap=+0.7817
+  H= 8: F(H)=0.8348, G(H)=0.0000, gap=+0.8348
+  H= 9: F(H)=0.8791, G(H)=0.0000, gap=+0.8791
+  H=10: F(H)=0.9174, G(H)=0.0000, gap=+0.9174
+  H=11: F(H)=0.9322, G(H)=0.0000, gap=+0.9322
+  H=12: F(H)=0.9558, G(H)=0.0000, gap=+0.9558
+  H=13: F(H)=0.9735, G(H)=0.0000, gap=+0.9735
+  H=14: F(H)=1.0000, G(H)=0.0000, gap=+1.0000
+  H=15: F(H)=1.0000, G(H)=0.0000, gap=+1.0000
+  UNSOLVED raw first-fire distribution (0..14): [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0)]
+  SOLVED raw first-fire distribution (0..14): [(0, 60), (1, 47), (2, 39), (3, 40), (4, 23), (5, 15), (6, 25), (7, 16), (8, 18), (9, 15), (10, 13), (11, 5), (12, 8), (13, 6), (14, 9)]
+  F(t) saturated at H=14, G(t) saturated at H=None
+  UNSOLVED never-fired fraction (constant): 1.0000
+
+--- S2: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/taylor_traces_r2.jsonl ---
+  n_total=600, n_solved=379, n_unsolved=221
+  SOLVED first-fire (excluding None): min=0, max=14, mean=4.747, n=379
+  SOLVED never-fired: 0
+  UNSOLVED first-fire (excluding None): min=NA, max=NA, mean=NA, n=0
+  UNSOLVED never-fired: 221
+  H= 1: F(H)=0.2770, G(H)=0.0000, gap=+0.2770
+  H= 2: F(H)=0.3799, G(H)=0.0000, gap=+0.3799
+  H= 3: F(H)=0.4591, G(H)=0.0000, gap=+0.4591
+  H= 4: F(H)=0.5488, G(H)=0.0000, gap=+0.5488
+  H= 5: F(H)=0.6544, G(H)=0.0000, gap=+0.6544
+  H= 6: F(H)=0.7124, G(H)=0.0000, gap=+0.7124
+  H= 7: F(H)=0.7625, G(H)=0.0000, gap=+0.7625
+  H= 8: F(H)=0.7942, G(H)=0.0000, gap=+0.7942
+  H= 9: F(H)=0.8311, G(H)=0.0000, gap=+0.8311
+  H=10: F(H)=0.8786, G(H)=0.0000, gap=+0.8786
+  H=11: F(H)=0.9050, G(H)=0.0000, gap=+0.9050
+  H=12: F(H)=0.9393, G(H)=0.0000, gap=+0.9393
+  H=13: F(H)=0.9763, G(H)=0.0000, gap=+0.9763
+  H=14: F(H)=1.0000, G(H)=0.0000, gap=+1.0000
+  H=15: F(H)=1.0000, G(H)=0.0000, gap=+1.0000
+  UNSOLVED raw first-fire distribution (0..14): [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0)]
+  SOLVED raw first-fire distribution (0..14): [(0, 51), (1, 54), (2, 39), (3, 30), (4, 34), (5, 40), (6, 22), (7, 19), (8, 12), (9, 14), (10, 18), (11, 10), (12, 13), (13, 14), (14, 9)]
+  F(t) saturated at H=14, G(t) saturated at H=None
+  UNSOLVED never-fired fraction (constant): 1.0000
+
+--- S3: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/taylor_traces_r3.jsonl ---
+  n_total=600, n_solved=370, n_unsolved=230
+  SOLVED first-fire (excluding None): min=0, max=14, mean=4.422, n=370
+  SOLVED never-fired: 0
+  UNSOLVED first-fire (excluding None): min=NA, max=NA, mean=NA, n=0
+  UNSOLVED never-fired: 230
+  H= 1: F(H)=0.2730, G(H)=0.0000, gap=+0.2730
+  H= 2: F(H)=0.3811, G(H)=0.0000, gap=+0.3811
+  H= 3: F(H)=0.4892, G(H)=0.0000, gap=+0.4892
+  H= 4: F(H)=0.5784, G(H)=0.0000, gap=+0.5784
+  H= 5: F(H)=0.6459, G(H)=0.0000, gap=+0.6459
+  H= 6: F(H)=0.7243, G(H)=0.0000, gap=+0.7243
+  H= 7: F(H)=0.7757, G(H)=0.0000, gap=+0.7757
+  H= 8: F(H)=0.8270, G(H)=0.0000, gap=+0.8270
+  H= 9: F(H)=0.8811, G(H)=0.0000, gap=+0.8811
+  H=10: F(H)=0.9243, G(H)=0.0000, gap=+0.9243
+  H=11: F(H)=0.9541, G(H)=0.0000, gap=+0.9541
+  H=12: F(H)=0.9811, G(H)=0.0000, gap=+0.9811
+  H=13: F(H)=0.9892, G(H)=0.0000, gap=+0.9892
+  H=14: F(H)=1.0000, G(H)=0.0000, gap=+1.0000
+  H=15: F(H)=1.0000, G(H)=0.0000, gap=+1.0000
+  UNSOLVED raw first-fire distribution (0..14): [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0), (9, 0), (10, 0), (11, 0), (12, 0), (13, 0), (14, 0)]
+  SOLVED raw first-fire distribution (0..14): [(0, 57), (1, 44), (2, 40), (3, 40), (4, 33), (5, 25), (6, 29), (7, 19), (8, 19), (9, 20), (10, 16), (11, 11), (12, 10), (13, 3), (14, 4)]
+  F(t) saturated at H=14, G(t) saturated at H=None
+  UNSOLVED never-fired fraction (constant): 1.0000
+
+=== Cross-seed structural properties ===
+[H1] SOLVED F(t) cross-seed Pearson: S1-S2=0.9957, S1-S3=0.9987, S2-S3=0.9966
+  H1 PASS: True
+[H2] UNSOLVED G(t) = 0 EXACTLY on every (seed, H): True
+  Per seed: unsolved_never/n_unsol = [('S1', 261, 261), ('S2', 221, 221), ('S3', 230, 230)]
+  S1: max |gap(H)| over H in [1,15] = 1.0000, gap(H=8) = 0.8348
+  S2: max |gap(H)| over H in [1,15] = 1.0000, gap(H=8) = 0.7942
+  S3: max |gap(H)| over H in [1,15] = 1.0000, gap(H=8) = 0.8270
+[H3] T19 cross-population diagnostic: max gap > 0.05 on every seed: True
+[H4] G(t) saturates earlier than F(t) on every seed: True
+  S1: gap signs (pos/neg/zero) = (15/0/0), consistent: True
+  S2: gap signs (pos/neg/zero) = (15/0/0), consistent: True
+  S3: gap signs (pos/neg/zero) = (15/0/0), consistent: True
+[H5] T19 gap-sign consistent across H (>=12/15 same-sign): True
+[H6] T19 at H=8 gap > 0.05 on every seed: True
+
+=== Synthetic iid null: per-trajectory P(no-fire in 15 steps) under various q ===
+  S1: real never-fired fraction (UNSOLVED) = 1.0000
+    q=0.1429: P(no-fire in 15)=0.0990, expected never-fired count=25.8
+    q=0.0667: P(no-fire in 15)=0.3553, expected never-fired count=92.7
+    q=0.0500: P(no-fire in 15)=0.4633, expected never-fired count=120.9
+    q=0.1000: P(no-fire in 15)=0.2059, expected never-fired count=53.7
+    q=0.2000: P(no-fire in 15)=0.0352, expected never-fired count=9.2
+  S2: real never-fired fraction (UNSOLVED) = 1.0000
+    q=0.1429: P(no-fire in 15)=0.0990, expected never-fired count=21.9
+    q=0.0667: P(no-fire in 15)=0.3553, expected never-fired count=78.5
+    q=0.0500: P(no-fire in 15)=0.4633, expected never-fired count=102.4
+    q=0.1000: P(no-fire in 15)=0.2059, expected never-fired count=45.5
+    q=0.2000: P(no-fire in 15)=0.0352, expected never-fired count=7.8
+  S3: real never-fired fraction (UNSOLVED) = 1.0000
+    q=0.1429: P(no-fire in 15)=0.0990, expected never-fired count=22.8
+    q=0.0667: P(no-fire in 15)=0.3553, expected never-fired count=81.7
+    q=0.0500: P(no-fire in 15)=0.4633, expected never-fired count=106.6
+    q=0.1000: P(no-fire in 15)=0.2059, expected never-fired count=47.4
+    q=0.2000: P(no-fire in 15)=0.0352, expected never-fired count=8.1
+  S1: P(all 261 UNSOLVED never fire | q=1/7) = 8.004212e-263
+  S2: P(all 221 UNSOLVED never fire | q=1/7) = 1.178670e-222
+  S3: P(all 230 UNSOLVED never fire | q=1/7) = 1.080378e-231
+[H8] Synthetic null: P(all UNSOLVED never fire | q=1/7) < 0.001 on every seed: True
+
+=== Headline C65 findings ===
+H1 SOLVED F(t) cross-seed Pearson > 0.95: True (reproduces C64)
+H2 UNSOLVED G(t) cross-seed Pearson > 0.95: True (NEW structural finding on UNSOLVED)
+H3 T19 cross-population diagnostic gap > 0.05: True
+H4 G(t) saturates earlier than F(t): True
+H5 T19 gap-sign consistent: True
+H6 T19 at H=8 diagnostic gap > 0.05: True
+H8 P(all UNSOLVED never fire | iid) < 0.001 on every seed: True
+
+Wrote 60 records to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run65_c65_cross_population_timing.jsonl
+
+=== C65 EXPERIMENT COMPLETE ===
