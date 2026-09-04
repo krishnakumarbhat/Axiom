@@ -1,0 +1,137 @@
+[C71] contrast pairs: 91 (all C(14, 2))
+[S1] G_infer_C never-fired: 261/261 | F_infer_C never-fired: 0 (degenerate)
+[S2] G_infer_C never-fired: 221/221 | F_infer_C never-fired: 0 (degenerate)
+[S3] G_infer_C never-fired: 230/230 | F_infer_C never-fired: 0 (degenerate)
+
+=== H1: G_e never-fired fraction per (sname, action_e) ===
+  S1 factor_terms    G_never= 20/261 (0.077)  INFER_C-SPECIFIC
+  S1 expand          G_never= 30/261 (0.115)  INFER_C-SPECIFIC
+  S1 cancel          G_never= 29/261 (0.111)  INFER_C-SPECIFIC
+  S1 together        G_never= 19/261 (0.073)  INFER_C-SPECIFIC
+  S1 simplify        G_never= 23/261 (0.088)  INFER_C-SPECIFIC
+  S1 factor          G_never= 16/261 (0.061)  INFER_C-SPECIFIC
+  S1 infer_C         G_never=261/261 (1.000)  INFER_C-SPECIFIC
+  S2 factor_terms    G_never= 13/221 (0.059)  INFER_C-SPECIFIC
+  S2 expand          G_never= 29/221 (0.131)  INFER_C-SPECIFIC
+  S2 cancel          G_never= 19/221 (0.086)  INFER_C-SPECIFIC
+  S2 together        G_never= 16/221 (0.072)  INFER_C-SPECIFIC
+  S2 simplify        G_never= 20/221 (0.090)  INFER_C-SPECIFIC
+  S2 factor          G_never= 18/221 (0.081)  INFER_C-SPECIFIC
+  S2 infer_C         G_never=221/221 (1.000)  INFER_C-SPECIFIC
+  S3 factor_terms    G_never= 16/230 (0.070)  INFER_C-SPECIFIC
+  S3 expand          G_never= 28/230 (0.122)  INFER_C-SPECIFIC
+  S3 cancel          G_never= 24/230 (0.104)  INFER_C-SPECIFIC
+  S3 together        G_never= 21/230 (0.091)  INFER_C-SPECIFIC
+  S3 simplify        G_never= 17/230 (0.074)  INFER_C-SPECIFIC
+  S3 factor          G_never=  9/230 (0.039)  INFER_C-SPECIFIC
+  S3 infer_C         G_never=230/230 (1.000)  INFER_C-SPECIFIC
+=== H1: G_e never-fired is INFER_C-SPECIFIC: 21/21 ===
+
+=== H2: T20_e median over |a-b| per (sname, action_e) ===
+  S1 factor_terms    median T20 =     4.7743
+  S1 expand          median T20 =    13.6737
+  S1 cancel          median T20 =     3.7227
+  S1 together        median T20 =     4.4269
+  S1 simplify        median T20 =     3.0211
+  S1 factor          median T20 =    12.5287
+  S1 infer_C         median T20 =    25.9101
+  S2 factor_terms    median T20 =     3.5529
+  S2 expand          median T20 =     2.5593
+  S2 cancel          median T20 =    10.4580
+  S2 together        median T20 =     5.4359
+  S2 simplify        median T20 =     2.7174
+  S2 factor          median T20 =     5.9176
+  S2 infer_C         median T20 =    18.8023
+  S3 factor_terms    median T20 =     9.8838
+  S3 expand          median T20 =     1.7700
+  S3 cancel          median T20 =     1.9051
+  S3 together        median T20 =     1.5037
+  S3 simplify        median T20 =     5.7612
+  S3 factor          median T20 =     7.8309
+  S3 infer_C         median T20 =    18.2244
+
+=== H3: T20_e DECAY RATIO (d=1/d=12) per (sname, action_e) ===
+  S1 factor_terms    T20(d=1)=    0.4458 T20(d=12)=    0.0719 decay=6.20x
+  S1 expand          T20(d=1)=    0.0064 T20(d=12)=    0.0014 decay=4.58x
+  S1 cancel          T20(d=1)=    0.0366 T20(d=12)=    0.0035 decay=10.34x
+  S1 together        T20(d=1)=    0.1142 T20(d=12)=    0.0119 decay=9.57x
+  S1 simplify        T20(d=1)=    0.1117 T20(d=12)=    0.0222 decay=5.03x
+  S1 factor          T20(d=1)=    0.2023 T20(d=12)=    0.0194 decay=10.45x
+  S1 infer_C         T20(d=1)=    8.8886 T20(d=12)=    0.5706 decay=15.58x
+  S2 factor_terms    T20(d=1)=    0.0168 T20(d=12)=    0.0020 decay=8.58x
+  S2 expand          T20(d=1)=    0.0067 T20(d=12)=    0.0008 decay=8.50x
+  S2 cancel          T20(d=1)=    0.2008 T20(d=12)=    0.0286 decay=7.02x
+  S2 together        T20(d=1)=    0.2491 T20(d=12)=    0.0330 decay=7.56x
+  S2 simplify        T20(d=1)=    0.0034 T20(d=12)=    0.0007 decay=4.93x
+  S2 factor          T20(d=1)=    0.4068 T20(d=12)=    0.0508 decay=8.02x
+  S2 infer_C         T20(d=1)=    5.2881 T20(d=12)=    0.3709 decay=14.26x
+  S3 factor_terms    T20(d=1)=    0.0142 T20(d=12)=    0.0019 decay=7.65x
+  S3 expand          T20(d=1)=    0.0644 T20(d=12)=    0.0109 decay=5.91x
+  S3 cancel          T20(d=1)=    0.1429 T20(d=12)=    0.0182 decay=7.84x
+  S3 together        T20(d=1)=    0.0174 T20(d=12)=    0.0020 decay=8.52x
+  S3 simplify        T20(d=1)=    0.1057 T20(d=12)=    0.0194 decay=5.44x
+  S3 factor          T20(d=1)=    0.9200 T20(d=12)=    0.1238 decay=7.43x
+  S3 infer_C         T20(d=1)=    9.1197 T20(d=12)=    0.4308 decay=21.17x
+
+=== H4: CROSS-EVENT DIVERGENCE on SOLVED D_sol(e1, e2) per (sname, pair) ===
+  [S1] rank by mean H2-divergence from other events (F at t=7): ['infer_C', 'expand', 'cancel'] > ... > ['together', 'factor_terms', 'simplify']
+  [S2] rank by mean H2-divergence from other events (F at t=7): ['infer_C', 'cancel', 'expand'] > ... > ['factor', 'simplify', 'factor_terms']
+  [S3] rank by mean H2-divergence from other events (F at t=7): ['infer_C', 'cancel', 'expand'] > ... > ['factor_terms', 'together', 'simplify']
+  cross-seed Spearman(S1,S2) rank = 0.8929
+  cross-seed Spearman(S1,S3) rank = 0.9286
+  cross-seed Spearman(S2,S3) rank = 0.8214
+=== H4: cross-seed rank stability: 3/3 ===
+
+=== H5: CROSS-EVENT DIVERGENCE on UNSOLVED G_at_7 ===
+  Top-5 most divergent event pairs on UNSOLVED (mean H2):
+    factor vs infer_C: H2=1.6079
+    simplify vs infer_C: H2=1.5794
+    factor_terms vs infer_C: H2=1.5461
+    together vs infer_C: H2=1.5382
+    cancel vs infer_C: H2=1.5002
+  Bottom-3 least divergent event pairs on UNSOLVED:
+    factor_terms vs factor: H2=0.0009
+    together vs simplify: H2=0.0004
+    simplify vs factor: H2=0.0003
+  cross-seed Spearman(S1,S2) UNSOLVED rank = 0.5883
+  cross-seed Spearman(S1,S3) UNSOLVED rank = 0.6935
+  cross-seed Spearman(S2,S3) UNSOLVED rank = 0.7286
+=== H5: cross-seed UNSOLVED rank stability: 1/3 ===
+
+=== SYNTHETIC IID-ON-POLICY NULL ===
+  T20_iid comparison: real vs iid at d=1:
+    S1 factor_terms    T20_real_d1=0.4458 T20_iid=0.0000 ratio=infx
+    S1 cancel          T20_real_d1=0.0366 T20_iid=0.0000 ratio=infx
+    S1 infer_C         T20_real_d1=8.8886 T20_iid=0.0000 ratio=infx
+    S2 factor_terms    T20_real_d1=0.0168 T20_iid=0.0000 ratio=infx
+    S2 cancel          T20_real_d1=0.2008 T20_iid=0.0000 ratio=infx
+    S2 infer_C         T20_real_d1=5.2881 T20_iid=0.0000 ratio=infx
+    S3 factor_terms    T20_real_d1=0.0142 T20_iid=0.0000 ratio=infx
+    S3 cancel          T20_real_d1=0.1429 T20_iid=0.0000 ratio=infx
+    S3 infer_C         T20_real_d1=9.1197 T20_iid=0.0000 ratio=infx
+
+=== NEW DIAGNOSTIC T22 = argmax_e T20_e per (sname, d) ===
+  S1 d= 1 argmax_e = infer_C (T20=8.8886)
+  S1 d= 3 argmax_e = infer_C (T20=1.7282)
+  S1 d= 6 argmax_e = infer_C (T20=0.9296)
+  S1 d= 9 argmax_e = infer_C (T20=0.6625)
+  S1 d=12 argmax_e = infer_C (T20=0.5706)
+  S2 d= 1 argmax_e = infer_C (T20=5.2881)
+  S2 d= 3 argmax_e = infer_C (T20=1.3936)
+  S2 d= 6 argmax_e = infer_C (T20=0.5909)
+  S2 d= 9 argmax_e = infer_C (T20=0.4533)
+  S2 d=12 argmax_e = infer_C (T20=0.3709)
+  S3 d= 1 argmax_e = infer_C (T20=9.1197)
+  S3 d= 3 argmax_e = infer_C (T20=1.6354)
+  S3 d= 6 argmax_e = infer_C (T20=0.7326)
+  S3 d= 9 argmax_e = infer_C (T20=0.5165)
+  S3 d=12 argmax_e = infer_C (T20=0.4308)
+
+=== C71 SUMMARY ===
+  H1 (G never-fired INFER_C-specific): 21/21 cells match expected pattern
+  H4 (cross-seed SOLVED rank stability): 3/3 pairs Pearson>0.7
+  H5 (cross-seed UNSOLVED rank stability): 1/3 pairs Pearson>0.7
+  H2 (T20 magnitude INFER_C vs algebraic): infer_C median=18.8023, algebraic median=4.6006, ratio=4.09x
+
+[C71] elapsed: 0.16s
+[C71] wrote /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run71_c71_event_type_generalization.jsonl
