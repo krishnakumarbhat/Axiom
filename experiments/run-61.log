@@ -1,0 +1,149 @@
+=== C61 Unsolved-Trajectory Contrast-Space Generalization on the C60 Conifold ===
+
+=== S1: 261 UNSOLVED traces, vocab=6 (['cancel', 'expand', 'factor', 'factor_terms', 'simplify', 'together']) ===
+=== S2: 221 UNSOLVED traces, vocab=6 (['cancel', 'expand', 'factor', 'factor_terms', 'simplify', 'together']) ===
+=== S3: 230 UNSOLVED traces, vocab=6 (['cancel', 'expand', 'factor', 'factor_terms', 'simplify', 'together']) ===
+
+=== [H1, H3] UNSOLVED REAL-POLICY HIGHER-ORDER MOMENTS ACROSS CONTRAST PAIRS (n=native+1, N=2000) ===
+
+=== S1 UNSOLVED (n=261, vocab=6) ===
+  pair  | mu_diff     | std       | SNR    | skew      | kurt      | basin_frac | sign_match
+  (0,1)  | -0.00102     | 0.01597   | 0.064 | -0.0040   | +0.4231   | 0.478      | n/a (|mu|<=thr)
+  (1,2)  | -0.00159     | 0.01488   | 0.107 | -0.0272   | +0.4471   | 0.453      | n/a (|mu|<=thr)
+  (2,3)  | -0.00152     | 0.01470   | 0.103 | -0.2259   | +0.7950   | 0.464      | n/a (|mu|<=thr)
+  (3,4)  | -0.00524     | 0.01312   | 0.399 | -0.2586   | +0.7521   | 0.343      | n/a (|mu|<=thr)
+  (4,5)  | +0.01609     | 0.01532   | 1.050 | +0.4317   | +0.6278   | 0.866      | MATCH
+  (5,6)  | -0.00694     | 0.01786   | 0.389 | -0.1312   | +0.4125   | 0.355      | n/a (|mu|<=thr)
+  (6,7)  | -0.00076     | 0.01654   | 0.046 | +0.1033   | +0.4559   | 0.478      | n/a (|mu|<=thr)
+  (0,7)  | -0.00166     | 0.01639   | 0.101 | -0.0623   | +0.6381   | 0.463      | n/a (|mu|<=thr)
+  (1,6)  | +0.00108     | 0.01592   | 0.068 | +0.0034   | +0.3108   | 0.539      | n/a (|mu|<=thr)
+  (3,5)  | +0.01095     | 0.01664   | 0.658 | +0.1907   | +1.1336   | 0.764      | MATCH
+
+=== S2 UNSOLVED (n=221, vocab=6) ===
+  pair  | mu_diff     | std       | SNR    | skew      | kurt      | basin_frac | sign_match
+  (0,1)  | -0.00058     | 0.01421   | 0.041 | -0.0916   | +0.6601   | 0.482      | n/a (|mu|<=thr)
+  (1,2)  | +0.00139     | 0.01402   | 0.099 | +0.0680   | +0.8351   | 0.538      | n/a (|mu|<=thr)
+  (2,3)  | +0.00974     | 0.01751   | 0.556 | +0.2688   | +0.7148   | 0.721      | n/a (|mu|<=thr)
+  (3,4)  | -0.00309     | 0.01913   | 0.162 | -0.1486   | +0.6995   | 0.441      | n/a (|mu|<=thr)
+  (4,5)  | +0.00563     | 0.01950   | 0.289 | +0.0570   | +0.3927   | 0.612      | n/a (|mu|<=thr)
+  (5,6)  | -0.00840     | 0.01871   | 0.449 | -0.0542   | +0.6464   | 0.320      | n/a (|mu|<=thr)
+  (6,7)  | -0.00032     | 0.01741   | 0.019 | -0.0550   | +0.8961   | 0.485      | n/a (|mu|<=thr)
+  (0,7)  | +0.00413     | 0.01570   | 0.263 | +0.0861   | +0.3709   | 0.605      | n/a (|mu|<=thr)
+  (1,6)  | +0.00496     | 0.01528   | 0.325 | +0.1048   | +0.7921   | 0.629      | n/a (|mu|<=thr)
+  (3,5)  | +0.00339     | 0.02088   | 0.162 | +0.0268   | +0.5320   | 0.571      | n/a (|mu|<=thr)
+
+=== S3 UNSOLVED (n=230, vocab=6) ===
+  pair  | mu_diff     | std       | SNR    | skew      | kurt      | basin_frac | sign_match
+  (0,1)  | -0.00068     | 0.01797   | 0.038 | +0.0454   | +0.6037   | 0.484      | n/a (|mu|<=thr)
+  (1,2)  | +0.02144     | 0.02204   | 0.973 | +0.1716   | +0.0828   | 0.837      | MATCH
+  (2,3)  | -0.00924     | 0.02385   | 0.387 | -0.1268   | +0.3370   | 0.354      | n/a (|mu|<=thr)
+  (3,4)  | -0.00700     | 0.02214   | 0.316 | -0.0593   | +0.3992   | 0.368      | n/a (|mu|<=thr)
+  (4,5)  | +0.01853     | 0.02327   | 0.796 | +0.1659   | +0.3736   | 0.797      | MATCH
+  (5,6)  | -0.02812     | 0.02150   | 1.308 | -0.2791   | +0.1341   | 0.085      | MATCH
+  (6,7)  | +0.00715     | 0.01751   | 0.408 | +0.1746   | +0.4563   | 0.656      | n/a (|mu|<=thr)
+  (0,7)  | +0.00168     | 0.01901   | 0.088 | +0.0062   | +0.6763   | 0.536      | n/a (|mu|<=thr)
+  (1,6)  | -0.00454     | 0.01607   | 0.282 | -0.2537   | +0.6276   | 0.404      | n/a (|mu|<=thr)
+  (3,5)  | +0.01203     | 0.02432   | 0.495 | -0.0757   | +0.2863   | 0.697      | MISMATCH
+
+=== [H2] KURTOSIS 6/n FORMULA ACROSS CONTRAST PAIRS (UNSOLVED synthetic iid, n_grid sweep) ===
+
+=== S1 UNSOLVED ===
+  (0,1): 3/4 within 0.5 of 6/n formula
+  (1,2): 2/4 within 0.5 of 6/n formula
+  (2,3): 2/4 within 0.5 of 6/n formula
+  (3,4): 3/4 within 0.5 of 6/n formula
+  (4,5): 3/4 within 0.5 of 6/n formula
+  (5,6): 4/4 within 0.5 of 6/n formula
+  (6,7): 2/4 within 0.5 of 6/n formula
+  (0,7): 3/4 within 0.5 of 6/n formula
+  (1,6): 2/4 within 0.5 of 6/n formula
+  (3,5): 3/4 within 0.5 of 6/n formula
+=== S2 UNSOLVED ===
+  (0,1): 2/4 within 0.5 of 6/n formula
+  (1,2): 2/4 within 0.5 of 6/n formula
+  (2,3): 3/4 within 0.5 of 6/n formula
+  (3,4): 3/4 within 0.5 of 6/n formula
+  (4,5): 2/4 within 0.5 of 6/n formula
+  (5,6): 3/4 within 0.5 of 6/n formula
+  (6,7): 3/4 within 0.5 of 6/n formula
+  (0,7): 2/4 within 0.5 of 6/n formula
+  (1,6): 2/4 within 0.5 of 6/n formula
+  (3,5): 3/4 within 0.5 of 6/n formula
+=== S3 UNSOLVED ===
+  (0,1): 2/4 within 0.5 of 6/n formula
+  (1,2): 3/4 within 0.5 of 6/n formula
+  (2,3): 3/4 within 0.5 of 6/n formula
+  (3,4): 3/4 within 0.5 of 6/n formula
+  (4,5): 3/4 within 0.5 of 6/n formula
+  (5,6): 3/4 within 0.5 of 6/n formula
+  (6,7): 1/4 within 0.5 of 6/n formula
+  (0,7): 3/4 within 0.5 of 6/n formula
+  (1,6): 3/4 within 0.5 of 6/n formula
+  (3,5): 4/4 within 0.5 of 6/n formula
+
+=== [H5] AR(1) KERNEL-CLASS DIAGNOSTIC ON UNSOLVED ===
+Test: kurtosis deviation across gamma sweep > 0.10 on each (seed, pair) cell?
+
+=== S1 UNSOLVED ===
+  9/10 contrast pairs show AR(1) diagnostic (max_dev > 0.10)
+=== S2 UNSOLVED ===
+  6/10 contrast pairs show AR(1) diagnostic (max_dev > 0.10)
+=== S3 UNSOLVED ===
+  8/10 contrast pairs show AR(1) diagnostic (max_dev > 0.10)
+
+=== [H4] UNSOLVED CONTRAST-SPACE STRUCTURE ===
+Each (seed, pair) cell classified by SNR into INFORMATIVE / AGNOSTIC
+
+  S1 UNSOLVED: 2 INFORMATIVE / 8 AGNOSTIC contrast pairs
+  S2 UNSOLVED: 0 INFORMATIVE / 10 AGNOSTIC contrast pairs
+  S3 UNSOLVED: 4 INFORMATIVE / 6 AGNOSTIC contrast pairs
+
+=== UNSOLVED CROSS-SEED TOTAL: 6 INFORMATIVE / 24 AGNOSTIC ===
+
+=== [H6] CROSS-POPULATION JOINT DIAGNOSTIC: SOLVED vs UNSOLVED per (seed, pair) ===
+=== S1 ===
+  (0,1): SOLVED mu=+0.01464 snr=0.874 | UNSOLVED mu=-0.00102 snr=0.064 | UNSOLVED-AGNOSTIC
+  (1,2): SOLVED mu=-0.00828 snr=0.421 | UNSOLVED mu=-0.00159 snr=0.107 | UNSOLVED-AGNOSTIC
+  (2,3): SOLVED mu=+0.03105 snr=1.199 | UNSOLVED mu=-0.00152 snr=0.103 | UNSOLVED-AGNOSTIC
+  (3,4): SOLVED mu=-0.02801 snr=0.994 | UNSOLVED mu=-0.00524 snr=0.399 | UNSOLVED-AGNOSTIC
+  (4,5): SOLVED mu=+0.05438 snr=1.567 | UNSOLVED mu=+0.01609 snr=1.050 | SAME-SIGN
+  (5,6): SOLVED mu=+0.00069 snr=0.014 | UNSOLVED mu=-0.00694 snr=0.389 | UNSOLVED-AGNOSTIC
+  (6,7): SOLVED mu=-0.02548 snr=0.588 | UNSOLVED mu=-0.00076 snr=0.046 | UNSOLVED-AGNOSTIC
+  (0,7): SOLVED mu=+0.03837 snr=1.252 | UNSOLVED mu=-0.00166 snr=0.101 | UNSOLVED-AGNOSTIC
+  (1,6): SOLVED mu=+0.05012 snr=1.323 | UNSOLVED mu=+0.00108 snr=0.068 | UNSOLVED-AGNOSTIC
+  (3,5): SOLVED mu=+0.02629 snr=0.663 | UNSOLVED mu=+0.01095 snr=0.658 | SAME-SIGN
+=== S2 ===
+  (0,1): SOLVED mu=+0.00385 snr=0.303 | UNSOLVED mu=-0.00058 snr=0.041 | UNSOLVED-AGNOSTIC
+  (1,2): SOLVED mu=-0.00330 snr=0.263 | UNSOLVED mu=+0.00139 snr=0.099 | UNSOLVED-AGNOSTIC
+  (2,3): SOLVED mu=+0.00853 snr=0.542 | UNSOLVED mu=+0.00974 snr=0.556 | UNSOLVED-AGNOSTIC
+  (3,4): SOLVED mu=-0.00409 snr=0.253 | UNSOLVED mu=-0.00309 snr=0.162 | UNSOLVED-AGNOSTIC
+  (4,5): SOLVED mu=+0.04893 snr=1.719 | UNSOLVED mu=+0.00563 snr=0.289 | UNSOLVED-AGNOSTIC
+  (5,6): SOLVED mu=-0.02878 snr=0.876 | UNSOLVED mu=-0.00840 snr=0.449 | UNSOLVED-AGNOSTIC
+  (6,7): SOLVED mu=+0.03143 snr=0.853 | UNSOLVED mu=-0.00032 snr=0.019 | UNSOLVED-AGNOSTIC
+  (0,7): SOLVED mu=+0.05534 snr=1.659 | UNSOLVED mu=+0.00413 snr=0.263 | UNSOLVED-AGNOSTIC
+  (1,6): SOLVED mu=+0.02090 snr=0.900 | UNSOLVED mu=+0.00496 snr=0.325 | UNSOLVED-AGNOSTIC
+  (3,5): SOLVED mu=+0.04345 snr=1.570 | UNSOLVED mu=+0.00339 snr=0.162 | UNSOLVED-AGNOSTIC
+=== S3 ===
+  (0,1): SOLVED mu=+0.00027 snr=0.024 | UNSOLVED mu=-0.00068 snr=0.038 | UNSOLVED-AGNOSTIC
+  (1,2): SOLVED mu=+0.01302 snr=0.879 | UNSOLVED mu=+0.02144 snr=0.973 | SAME-SIGN
+  (2,3): SOLVED mu=+0.00129 snr=0.067 | UNSOLVED mu=-0.00924 snr=0.387 | UNSOLVED-AGNOSTIC
+  (3,4): SOLVED mu=+0.00651 snr=0.304 | UNSOLVED mu=-0.00700 snr=0.316 | UNSOLVED-AGNOSTIC
+  (4,5): SOLVED mu=-0.00572 snr=0.238 | UNSOLVED mu=+0.01853 snr=0.796 | OPPOSITE-SIGN
+  (5,6): SOLVED mu=+0.03353 snr=1.067 | UNSOLVED mu=-0.02812 snr=1.308 | OPPOSITE-SIGN
+  (6,7): SOLVED mu=+0.01342 snr=0.310 | UNSOLVED mu=+0.00715 snr=0.408 | UNSOLVED-AGNOSTIC
+  (0,7): SOLVED mu=+0.06311 snr=1.775 | UNSOLVED mu=+0.00168 snr=0.088 | UNSOLVED-AGNOSTIC
+  (1,6): SOLVED mu=+0.04930 snr=1.673 | UNSOLVED mu=-0.00454 snr=0.282 | UNSOLVED-AGNOSTIC
+  (3,5): SOLVED mu=+0.00136 snr=0.065 | UNSOLVED mu=+0.01203 snr=0.495 | SAME-SIGN
+
+=== CROSS-POPULATION SUMMARY: 4 SAME-SIGN / 2 OPPOSITE-SIGN / 24 UNSOLVED-AGNOSTIC ===
+
+=== HYPOTHESES ===
+  [H1] skew-sign transfer (LARGE-MU/HIGH-SNR scope): 5/6 PASS, large-mu fails=0 -> PASS
+  [H2] kurtosis 6/n formula transfer (UNSOLVED): small_n=38, large_n=0 -> PASS
+  [H3] C58 3-zone invariant under UNSOLVED: basin_frac>0.5 iff mu_diff>0: 6/6 -> PASS
+  [H4] UNSOLVED contrast-space structure: seeds with BOTH classes: 2/3 -> FAIL
+  [H5] AR(1) kernel diagnostic transfer to UNSOLVED: 10/10 -> PASS
+  [H6] cross-population joint: same=4 opposite=2 -> PASS
+
+=== C61 SUMMARY: 5/6 hypotheses PASS ===
+=== Outputs written to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run61_c61_unsolved_contrast_space.jsonl ===
