@@ -1,0 +1,107 @@
+=== C60 Cross-Step Skew-Sign Rule Generalization on the C59 Conifold ===
+
+=== [H1, H3] REAL-POLICY HIGHER-ORDER MOMENTS ACROSS CONTRAST PAIRS (n=native+1, N=2000) ===
+
+=== S1 (n=339, vocab=7) ===
+  pair  | mu_diff     | std       | SNR    | skew      | kurt      | basin_frac | sign_match
+  (0,1)  | +0.01464     | 0.01675   | 0.874 | +0.3276   | +0.3466   | 0.815      | MATCH
+  (1,2)  | -0.00828     | 0.01964   | 0.421 | -0.0528   | +0.3838   | 0.330      | n/a (|mu|<=thr)
+  (2,3)  | +0.03105     | 0.02589   | 1.199 | +0.2051   | +0.2611   | 0.889      | MATCH
+  (3,4)  | -0.02801     | 0.02817   | 0.994 | -0.2037   | +0.5780   | 0.149      | MATCH
+  (4,5)  | +0.05438     | 0.03470   | 1.567 | +0.4596   | +0.9509   | 0.955      | MATCH
+  (5,6)  | +0.00069     | 0.04939   | 0.014 | +0.1084   | +0.4159   | 0.510      | n/a (|mu|<=thr)
+  (6,7)  | -0.02548     | 0.04331   | 0.588 | +0.0012   | +0.0744   | 0.272      | MISMATCH
+  (0,7)  | +0.03837     | 0.03065   | 1.252 | +0.6500   | +0.5395   | 0.918      | MATCH
+  (1,6)  | +0.05012     | 0.03788   | 1.323 | +0.5475   | +0.4210   | 0.925      | MATCH
+  (3,5)  | +0.02629     | 0.03965   | 0.663 | +0.0476   | +0.3374   | 0.743      | MATCH
+
+=== S2 (n=379, vocab=7) ===
+  pair  | mu_diff     | std       | SNR    | skew      | kurt      | basin_frac | sign_match
+  (0,1)  | +0.00385     | 0.01274   | 0.303 | +0.0998   | +0.5851   | 0.629      | n/a (|mu|<=thr)
+  (1,2)  | -0.00330     | 0.01257   | 0.263 | -0.1426   | +0.2730   | 0.402      | n/a (|mu|<=thr)
+  (2,3)  | +0.00853     | 0.01573   | 0.542 | +0.2387   | +0.7481   | 0.711      | n/a (|mu|<=thr)
+  (3,4)  | -0.00409     | 0.01617   | 0.253 | -0.0748   | +0.7877   | 0.408      | n/a (|mu|<=thr)
+  (4,5)  | +0.04893     | 0.02847   | 1.719 | +0.4214   | +0.3542   | 0.968      | MATCH
+  (5,6)  | -0.02878     | 0.03286   | 0.876 | -0.1041   | +0.4957   | 0.175      | MATCH
+  (6,7)  | +0.03143     | 0.03686   | 0.853 | +0.4636   | +0.8842   | 0.809      | MATCH
+  (0,7)  | +0.05534     | 0.03337   | 1.659 | +0.8266   | +1.2674   | 0.981      | MATCH
+  (1,6)  | +0.02090     | 0.02321   | 0.900 | +0.6770   | +0.9335   | 0.833      | MATCH
+  (3,5)  | +0.04345     | 0.02767   | 1.570 | +0.3912   | +0.1915   | 0.958      | MATCH
+
+=== S3 (n=370, vocab=7) ===
+  pair  | mu_diff     | std       | SNR    | skew      | kurt      | basin_frac | sign_match
+  (0,1)  | +0.00027     | 0.01100   | 0.024 | +0.0698   | +0.8535   | 0.501      | n/a (|mu|<=thr)
+  (1,2)  | +0.01302     | 0.01482   | 0.879 | +0.1503   | +0.3331   | 0.821      | MATCH
+  (2,3)  | +0.00129     | 0.01911   | 0.067 | +0.1479   | +0.5279   | 0.527      | n/a (|mu|<=thr)
+  (3,4)  | +0.00651     | 0.02143   | 0.304 | +0.2378   | +0.6021   | 0.618      | n/a (|mu|<=thr)
+  (4,5)  | -0.00572     | 0.02404   | 0.238 | +0.0373   | +0.3230   | 0.390      | n/a (|mu|<=thr)
+  (5,6)  | +0.03353     | 0.03143   | 1.067 | +0.2551   | +0.1953   | 0.866      | MATCH
+  (6,7)  | +0.01342     | 0.04321   | 0.310 | +0.1220   | +0.2902   | 0.623      | MATCH
+  (0,7)  | +0.06311     | 0.03556   | 1.775 | +0.7117   | +0.7266   | 0.989      | MATCH
+  (1,6)  | +0.04930     | 0.02946   | 1.673 | +0.6371   | +0.6966   | 0.980      | MATCH
+  (3,5)  | +0.00136     | 0.02083   | 0.065 | +0.3558   | +0.7935   | 0.505      | n/a (|mu|<=thr)
+
+=== [H2] KURTOSIS 6/n FORMULA ACROSS CONTRAST PAIRS (synthetic iid, n_grid sweep) ===
+
+=== S1 ===
+  (0,1): 3/4 within 0.5 of 6/n formula
+  (1,2): 3/4 within 0.5 of 6/n formula
+  (2,3): 3/4 within 0.5 of 6/n formula
+  (3,4): 3/4 within 0.5 of 6/n formula
+  (4,5): 4/4 within 0.5 of 6/n formula
+  (5,6): 4/4 within 0.5 of 6/n formula
+  (6,7): 4/4 within 0.5 of 6/n formula
+  (0,7): 2/4 within 0.5 of 6/n formula
+  (1,6): 4/4 within 0.5 of 6/n formula
+  (3,5): 4/4 within 0.5 of 6/n formula
+=== S2 ===
+  (0,1): 2/4 within 0.5 of 6/n formula
+  (1,2): 3/4 within 0.5 of 6/n formula
+  (2,3): 3/4 within 0.5 of 6/n formula
+  (3,4): 3/4 within 0.5 of 6/n formula
+  (4,5): 4/4 within 0.5 of 6/n formula
+  (5,6): 3/4 within 0.5 of 6/n formula
+  (6,7): 4/4 within 0.5 of 6/n formula
+  (0,7): 3/4 within 0.5 of 6/n formula
+  (1,6): 4/4 within 0.5 of 6/n formula
+  (3,5): 4/4 within 0.5 of 6/n formula
+=== S3 ===
+  (0,1): 2/4 within 0.5 of 6/n formula
+  (1,2): 4/4 within 0.5 of 6/n formula
+  (2,3): 3/4 within 0.5 of 6/n formula
+  (3,4): 3/4 within 0.5 of 6/n formula
+  (4,5): 3/4 within 0.5 of 6/n formula
+  (5,6): 3/4 within 0.5 of 6/n formula
+  (6,7): 4/4 within 0.5 of 6/n formula
+  (0,7): 3/4 within 0.5 of 6/n formula
+  (1,6): 3/4 within 0.5 of 6/n formula
+  (3,5): 3/4 within 0.5 of 6/n formula
+
+=== [H5] AR(1) KERNEL-CLASS DIAGNOSTIC GENERALIZATION ===
+Test: kurtosis deviation across gamma sweep > 0.10 on each (seed, pair) cell?
+
+=== S1 ===
+  9/10 contrast pairs show AR(1) diagnostic (max_dev > 0.10)
+=== S2 ===
+  8/10 contrast pairs show AR(1) diagnostic (max_dev > 0.10)
+=== S3 ===
+  10/10 contrast pairs show AR(1) diagnostic (max_dev > 0.10)
+
+=== [H4] CONTRAST-SPACE STRUCTURE ===
+Each (seed, pair) cell classified by SNR into BASIN-INFORMATIVE / BASIN-AGNOSTIC
+
+  S1: 8 INFORMATIVE / 2 AGNOSTIC contrast pairs
+  S2: 6 INFORMATIVE / 4 AGNOSTIC contrast pairs
+  S3: 5 INFORMATIVE / 5 AGNOSTIC contrast pairs
+
+=== CROSS-SEED TOTAL: 19 INFORMATIVE / 11 AGNOSTIC ===
+
+=== HYPOTHESES ===
+  [H1] skew-sign generalizes to informative pairs (|mu|>0.01): 18/19 PASS, fails=1 (large-mu/high-snr: 0; small-mu/low-snr: 1) -> PASS
+  [H2] kurtosis 6/n formula generalization (REFINED — large-n bound 0.7): small_n fails=22, large_n fails=0 -> PASS
+  [H3] C58 3-zone invariant under pair: basin_frac>0.5 iff mu_diff>0 on |mu|>0.01: 19/19 -> PASS
+  [H4] Contrast-space structure: seeds with BOTH informative and agnostic pairs: 3/3 -> PASS
+  [H5] AR(1) kernel diagnostic generalization: 8/10 contrast pairs universal -> PASS
+
+=== C60 SUMMARY: 5/5 hypotheses PASS ===
+=== Outputs written to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run60_c60_cross_step_skew_sign.jsonl ===
