@@ -88,16 +88,11 @@ never asking whether the variance carries causal content. Our shootout
 (\S\ref{sec:shootout}) shows two such methods reporting maximal health
 exactly where true accuracy is zero.
 
-\paragraph{Estimator variants.} RLOO \citep{ahmadian2024rloo} replaces the
-normalized advantage with a leave-one-out baseline. Symbolically,
-$\hat{A}^{\mathrm{RLOO}}_i = \frac{G}{G-1}(r_i-\bar r)$: a positive rescaling
-of the centered advantage, hence policy-gradient-identical to it. The
-normalizer class collapses to exactly two PG-distinct elements,
-$\sigma$-normalized vs.\ centered-unnormalized, with different endpoint
-geometry: GRPO holds a flat conditional plateau ending in a cliff while the
-centered head decays smoothly as $p(1-p)(G-1)/G$. Endpoint annihilation is
-class-universal. The audit therefore reports per-head energies and a
-normalizer recommendation, rather than assuming one head.
+\paragraph{Estimator variants.} RLOO \citep{ahmadian2024rloo} is a positive
+rescaling of the centered advantage, hence policy-gradient-identical to it:
+the normalizer class has exactly two PG-distinct elements with different
+endpoint geometry (GRPO plateau-plus-cliff vs.\ smooth centered decay).
+The audit reports per-head energies rather than assuming one head.
 
 \paragraph{Change detection in RL.} CUSUM-style detection appears in
 nonstationary RL for policy switching, never grounded in an exact
@@ -263,18 +258,24 @@ remedy ``re-verify with odd-$k$ majority ($\times 6.9$ shrinkage at $k=5$)''
 and $\hat\varepsilon = 0.48$. One dashboard number conflates the two; the
 triplet prescribes opposite fixes.
 
-\section{The eight-factor structural methodology}
+\section{The sixteen-factor structural methodology}
 Every premise the signal surface \eqref{eq:law} rests on was promoted to a
 free variable and law-ed. Table~\ref{tab:factors} is the resulting
 checklist; an audit (or a paper) that leaves a row unexamined inherits its
-blind spot.
+blind spot. Rows 9--16 (credit assignment through AR(1) kernels) extend the
+surface off its 1-D manifold: per-step weight schedules bend it into the
+2-D cone $\hat\sigma^2 = p(1-p)(G-1)/G \cdot \|w\|_2^2$, step correlation
+bends the cone up or down, and only flat schedules recover the 1-D law ---
+so the audit reports the schedule norm and the aggregator fingerprint
+alongside the triplet.
 
 \begin{table}[t]
 \centering
-\caption{The eight closed assumption rows. Each was a free variable in at
-least one verified run; each carries a cheap audit gate.}
+\caption{The sixteen closed assumption rows. Rows 1--8: estimator and
+verifier structure. Rows 9--16: credit-assignment and rollout structure
+(C23--C30). Each carries a cheap audit gate.}
 \label{tab:factors}
-\footnotesize
+\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lll}
 \toprule
 \# & Factor & Audit gate \\
@@ -287,6 +288,14 @@ least one verified run; each carries a cheap audit gate.}
 6 & Within-group dependence ($\rho$) & dup-hash rate $T_2$ \\
 7 & Reward support (binary vs.\ atom-free) & plateau flag $T_4$ + re-score \\
 8 & Group assignment (within vs.\ cross-prompt) & integrity rate $T_5$ \\
+9 & Credit aggregator (terminal/OR/mean-pool) & aggregator fingerprint $T_9$ \\
+10 & Policy class ($\varepsilon$-greedy/softmax) & $q_{\mathrm{eff}}$ transport check \\
+11 & Behavior policy (off-policy IS weights) & IS-dispersion gate \\
+12 & Reward dimension (scalarize-first protocol) & per-dim additivity audit \\
+13 & Weight schedule ($\|w\|_2^2$ cone coordinate) & schedule-norm report \\
+14 & Within-rollout step dependence & copula-pair correction \\
+15 & AR(1) credit kernel ($\gamma$-bilinear $S_\gamma$) & kernel-fit gate \\
+16 & Audit quartet completeness (fingerprint set) & quartet coverage check \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -367,6 +376,16 @@ $\{42,1337\}$); numeric scores differ only in the third decimal by Monte
 Carlo noise. The harness is deterministic given the seed, and the audit
 itself is a pure function of its input file, so the full table regenerates
 byte-identically from \texttt{experiments/shootout\_acr\_rlzvp.py}.
+
+\paragraph{LLM-scale validation.} A Qwen2.5-Math-1.5B NF4 QLoRA GRPO run
+(150 episodes, $G{=}4$, audit-driven $\theta$ control) reproduces the
+control theory live: coarse $\pm 0.10/0.15$ gate steps bang-bang oscillate
+between saturation ($T_1{=}1$, $\sigma{=}0$) and starvation ($T_1{=}0$,
+$\sigma{=}0$), with gradient signal only at interior crossings
+($\sigma{=}0.43$); solve rate decays $0.50{\to}0.25$. The audit's verdict
+stream on the run's own traces is the first demonstration that the triplet
+diagnoses a training run while it trains --- and that the controller it
+advises needs finer steps (a live C31 test is running).
 
 \section{Controller economics: CUSUM vs.\ the window tax}
 An audit that only labels the present wastes the past: controllers that
@@ -493,12 +512,8 @@ deterministic re-scoring against the canonical outcome; mid-threshold
 binarization manufactures the signal it pretends to measure.
 \end{enumerate}
 
-\paragraph{Future work.} Three extensions are queued with their experiments
-specified: the LLM-scale QLoRA row (the collapse theorem is
-approximator-free, but the recovery demonstration should be repeated at
-scale); discrete-support verifier transport (Likert scales, where the
-exchangeable-moment identity holds but the cliff analysis changes);
-and fuzzy-domain audits (code-execution verifiers, LLM judges), where C18's
+\paragraph{Future work.} Discrete-support verifier transport (Likert
+scales) and fuzzy-domain audits (code execution, LLM judges), where C18's
 observational equivalence is the warning label and C21 the stepping stone.
 
 \bibliographystyle{plainnat}

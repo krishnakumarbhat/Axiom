@@ -20,14 +20,14 @@ variant specified); 5-point horizon grid; four degraded novelty sweeps
 verifier support open; fuzzy-domain extension future. Full ledger in
 \texttt{papers/supplementary/S3\_limitations.md}.
 
-\subsection{Equations ledger (28 rows)}
+\subsection{Equations ledger (36 rows)}
 Every theorem maps to one ledger row verified symbolically
 (\texttt{sp.simplify} $\equiv 0$) and by Monte Carlo (within $4\,$SE):
-Thm~1 \#1, Thm~3 \#2, Thm~4 \#3, M2 \#4, C1 \#5, M4 \#6, L1--L3 \#7, C2 \#8,
-C3 \#9, C4 \#10, C5 \#11, C6 \#12, C7 \#13, C8 \#14, C9 \#15, C10 \#16,
-C11 \#17, C12 \#18, C13 \#19, C14 \#20, C15 \#21, C16 \#22, C17 \#23,
-C18 \#24, C19 \#25, C20 \#26, C21 \#27, C22 \#28. Cross-reference table in
-\texttt{papers/supplementary/S4\_equations\_ledger.md}.
+Thm~1 \#1 through C22 \#28 as before, plus C23 \#29 through C30 \#37
+(credit aggregator, fingerprints, policy class, IS transport, scalarization,
+schedule cone, step dependence, AR(1) kernel). Cross-reference table in
+\texttt{papers/supplementary/S4\_equations\_ledger.md}; live rows in
+\texttt{equations.md}.
 
 \subsection{Overnight sprint results (September 2026)}
 \emph{Audit wiring:} \texttt{src/diagnostic/audit.py} upgraded to the
@@ -56,6 +56,11 @@ $\sigma_{\min} = 0.351$, over-empowered $\sigma_{\max} = 0$ at $p = 1$.
 \emph{GPU thread:} Qwen2.5-Math-1.5B NF4 QLoRA GRPO trainer
 (\texttt{src/training/grpo\_trainer.py}) with audit-driven difficulty
 control; traces stream to \texttt{outputs/taylor\_derivation\_traces.jsonl}.
+Run 1 (150 episodes, coarse $\pm 0.10/0.15$ steps): saturation/starvation
+bang-bang oscillation with interior crossings ($\sigma{=}0.43$), solve rate
+$0.50{\to}0.25$ over 600 traces --- the C2/C7 control limitation demonstrated
+at LLM scale. Runs 2--3 (fine $\pm 0.05$ steps, seeds $\{42,1337\}$) test
+oscillation damping.
 \emph{Frontier:} the autonomous loop's next node is C23 process-reward
 credit-assignment transport --- outcome-vs-step reward is the last untested
 structural assumption.

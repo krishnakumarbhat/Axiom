@@ -1,0 +1,38 @@
+\section{Theory chain III: credit assignment to the 3-D manifold (runs 30--37)}
+\label{sec:theory3}
+Rows \#1--\#29 assume terminal aggregate reward. Real PRM systems emit
+per-step credit plus an aggregator; runs 30--37 promote the whole
+credit-assignment channel to free variables.
+
+\paragraph{C23 aggregator transport (run 30).}
+For any 2-atom aggregator,
+$\mathbb{E}[\hat\sigma] = a \cdot L_G(T(p))$ with $T(p)$ a Bernstein
+polynomial in the atom weights; shape invariance holds iff $a_k = k/H$
+(the identity aggregator). Mean-pool flattens the surface ($\sigma = 0$
+exact at constant credit) and OR-transports horizontally via the run-21
+fire law. Same rollouts, three aggregators, three audit verdicts.
+
+\paragraph{C24--C27 (runs 31--34).}
+The C20 triplet is incomplete on the PRM channel: aggregator fingerprints
+T4a--e separate terminal/OR/mean-pool (one-sided miss rate $\sim 10^{-250}$).
+Policy classes ($\varepsilon$-greedy, softmax-$Q$) absorb into
+$q_{\mathrm{eff}}$ and the run-11 fire law --- invariance, not a new axis.
+Off-policy IS correction transports exactly
+($\mathrm{Var}(r^w)$ closed form; on-policy limit recovers all prior rows).
+Multi-dim rewards must scalarize \emph{first} (post-standardization std is
+trivially $1.0$); independent dims add variance exactly
+($1.83\%$ worst error on the real env).
+
+\paragraph{C28--C30 (runs 35--37).}
+The weight schedule $w(t)$ bends the surface off its manifold:
+$\mathbb{E}[\hat\sigma^2] = p(1-p)\,\|w\|_2^2\,(G-1)/G$ --- the 1-D C15 law
+holds \emph{only} for flat schedules (C15 breaks: $8\times$ spread at one
+$p$). Exchangeable step correlation bends the 2-D cone up or down; the AR(1)
+kernel gives $\mathrm{Var}(\sum w_t s_t) = p(1-p)\,(\|w\|_2^2 + 2S_\gamma(w))$
+with $\gamma$-weighted bilinear $S_\gamma$ (binary marginals stay bounded:
+no $1/(1-\gamma)$). The C28 audit statistic $T_7 = \|w\|_2$ is biased under
+AR(1) (ratio $1.000{\to}0.402$ across $\gamma$); $T_9 =
+\sqrt{\|w\|_2^2+2S_\gamma(w)}$ recovers it --- the first strictly-detectable
+audit-bias finding. The sixteen-factor corollary closes; the surface is
+3-D in general, 1-D only on the $(\gamma{=}0)\cup(\text{spike})$ section.
+Run 38 (AR($k$) kernels) is in flight as this monograph compiles.
