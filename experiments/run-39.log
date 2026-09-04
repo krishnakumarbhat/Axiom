@@ -1,0 +1,94 @@
+/media/pope/projecteo/github_proj/a_resume/Axiom/experiments/run-39_c32_threshold_ar_kernel.py:136: RuntimeWarning: divide by zero encountered in divide
+  v_left = v_left / (pi @ v_left)  # normalize so that pi . v = 1
+/media/pope/projecteo/github_proj/a_resume/Axiom/experiments/run-39_c32_threshold_ar_kernel.py:137: RuntimeWarning: invalid value encountered in matmul
+  cov += (ev ** k) * (pi @ v_left) * (v_left @ s_vec) * Es
+=== C32: Threshold-AR (SETAR) Bernoulli Kernel Transport ===
+
+--- [S1] symbolic iid limit verification (beta=0) ---
+  At (alpha, beta)=(0.5, 0): P =
+[[0.37754067 0.         0.62245933 0.        ]
+ [0.37754067 0.         0.62245933 0.        ]
+ [0.         0.37754067 0.         0.62245933]
+ [0.         0.37754067 0.         0.62245933]]
+  Stationary: [0.14253696 0.23500371 0.23500371 0.38745562] (should be uniform since chain is iid)
+  E[s] = 0.622459 (should equal sigmoid(0.5) = 0.622459)
+
+--- [S2] damped oscillation: lag-k autocov signs ---
+    beta    alpha      lag-1      lag-2      lag-3      lag-4  flip?
+   -3.00   0.0000   -0.20668    0.20668   -0.18708    0.17821    YES
+   -2.00  -0.0000   -0.15374    0.15374   -0.11709    0.10313    YES
+   -1.00  -0.0000   -0.07512    0.07512   -0.03472    0.02538    YES
+   -0.50   0.0000   -0.03489    0.03489   -0.00854    0.00532    YES
+    0.00   0.0000    0.00000    0.00000    0.00000    0.00000     no
+    0.50   0.0000    0.02727   -0.02727   -0.00668    0.00252    YES
+    1.00   0.0000    0.04692   -0.04692   -0.02168    0.00583    YES
+    2.00  -0.0000    0.06895   -0.06895   -0.05251    0.00626    YES
+    3.00   0.0000    0.07789   -0.07789   -0.07050    0.00334    YES
+
+--- [E1] MC sweep: T11 audit statistic recovery ---
+  Worst rel_err E[sigma_hat^2] over 300 cells: 1.1925e-02
+
+--- [E2] T7/T11 audit-bias headline ---
+                 schedule     beta     p   T7/T11  sign-flip lag-1  sign-flip lag-2
+        all_ones_terminal    -3.00  0.30   1.0000         -0.08679          0.14435
+        all_ones_terminal    -3.00  0.50   1.0000         -0.20668          0.20668
+        all_ones_terminal    -3.00  0.70   1.0000         -0.08679          0.14435
+        all_ones_terminal     0.00  0.30   1.0000          0.00000          0.00000
+        all_ones_terminal     0.00  0.50   1.0000          0.00000          0.00000
+        all_ones_terminal     0.00  0.70   1.0000          0.00000          0.00000
+        all_ones_terminal     3.00  0.30   1.0000          0.07038         -0.04846
+        all_ones_terminal     3.00  0.50   1.0000          0.07789         -0.07789
+        all_ones_terminal     3.00  0.70   1.0000          0.07038         -0.04846
+           flat_mean_pool    -3.00  0.30   0.9011         -0.08679          0.14435
+           flat_mean_pool    -3.00  0.50   2.0389         -0.20668          0.20668
+           flat_mean_pool    -3.00  0.70   0.9011         -0.08679          0.14435
+           flat_mean_pool     0.00  0.30   1.0000          0.00000          0.00000
+           flat_mean_pool     0.00  0.50   1.0000          0.00000          0.00000
+           flat_mean_pool     0.00  0.70   1.0000          0.00000          0.00000
+           flat_mean_pool     3.00  0.30   0.9784          0.07038         -0.04846
+           flat_mean_pool     3.00  0.50   1.0800          0.07789         -0.07789
+           flat_mean_pool     3.00  0.70   0.9784          0.07038         -0.04846
+     front_loaded_geom_07    -3.00  0.30   0.9892         -0.08679          0.14435
+     front_loaded_geom_07    -3.00  0.50   1.7221         -0.20668          0.20668
+     front_loaded_geom_07    -3.00  0.70   0.9892         -0.08679          0.14435
+     front_loaded_geom_07     0.00  0.30   1.0000          0.00000          0.00000
+     front_loaded_geom_07     0.00  0.50   1.0000          0.00000          0.00000
+     front_loaded_geom_07     0.00  0.70   1.0000          0.00000          0.00000
+     front_loaded_geom_07     3.00  0.30   0.9406          0.07038         -0.04846
+     front_loaded_geom_07     3.00  0.50   1.0017          0.07789         -0.07789
+     front_loaded_geom_07     3.00  0.70   0.9406          0.07038         -0.04846
+      back_loaded_geom_07    -3.00  0.30   0.9892         -0.08679          0.14435
+      back_loaded_geom_07    -3.00  0.50   1.7221         -0.20668          0.20668
+      back_loaded_geom_07    -3.00  0.70   0.9892         -0.08679          0.14435
+      back_loaded_geom_07     0.00  0.30   1.0000          0.00000          0.00000
+      back_loaded_geom_07     0.00  0.50   1.0000          0.00000          0.00000
+      back_loaded_geom_07     0.00  0.70   1.0000          0.00000          0.00000
+      back_loaded_geom_07     3.00  0.30   0.9406          0.07038         -0.04846
+      back_loaded_geom_07     3.00  0.50   1.0017          0.07789         -0.07789
+      back_loaded_geom_07     3.00  0.70   0.9406          0.07038         -0.04846
+                spike_mid    -3.00  0.30   1.0000         -0.08679          0.14435
+                spike_mid    -3.00  0.50   1.0000         -0.20668          0.20668
+                spike_mid    -3.00  0.70   1.0000         -0.08679          0.14435
+                spike_mid     0.00  0.30   1.0000          0.00000          0.00000
+                spike_mid     0.00  0.50   1.0000          0.00000          0.00000
+                spike_mid     0.00  0.70   1.0000          0.00000          0.00000
+                spike_mid     3.00  0.30   1.0000          0.07038         -0.04846
+                spike_mid     3.00  0.50   1.0000          0.07789         -0.07789
+                spike_mid     3.00  0.70   1.0000          0.07038         -0.04846
+            two_spike_0_7    -3.00  0.30   1.1460         -0.08679          0.14435
+            two_spike_0_7    -3.00  0.50   1.5444         -0.20668          0.20668
+            two_spike_0_7    -3.00  0.70   1.1460         -0.08679          0.14435
+            two_spike_0_7     0.00  0.30   1.0000          0.00000          0.00000
+            two_spike_0_7     0.00  0.50   1.0000          0.00000          0.00000
+            two_spike_0_7     0.00  0.70   1.0000          0.00000          0.00000
+            two_spike_0_7     3.00  0.30   1.0061          0.07038         -0.04846
+            two_spike_0_7     3.00  0.50   1.0184          0.07789         -0.07789
+            two_spike_0_7     3.00  0.70   1.0061          0.07038         -0.04846
+
+--- [E3] Real-env masquerade: DualGrammarSymbolicMDP gated arm ---
+  Real-env masquerade (5 betas × 2 seeds × 1 p = 10 cells): worst rel_err = 3.8705e-02
+
+=== C32 VERIFIED: 18-FACTOR methodology corollary closed (+THRESHOLD-AR / NONLINEAR BERNOULLI KERNEL) ===
+Wall time: 47.9s
+
+Contract written: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run39_contract.jsonl
