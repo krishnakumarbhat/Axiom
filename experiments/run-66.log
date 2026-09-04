@@ -1,0 +1,100 @@
+=== C66 Per-Trajectory Action-Sequence Mechanism Decomposition on C65 Conifold ===
+
+--- S1: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/taylor_derivation_traces.jsonl ---
+  n_total=600, n_solved=339, n_unsolved=261
+  |Vocab(SOLVED)|=7, |Vocab(UNSOLVED)|=6
+  Vocab(SOLVED)=['cancel', 'expand', 'factor', 'factor_terms', 'infer_C', 'simplify', 'together']
+  Vocab(UNSOLVED)=['cancel', 'expand', 'factor', 'factor_terms', 'simplify', 'together']
+  First-action distribution SOLVED: {'simplify': 50, 'factor_terms': 44, 'infer_C': 60, 'expand': 39, 'factor': 44, 'cancel': 45, 'together': 57}
+  First-action distribution UNSOLVED: {'factor_terms': 51, 'cancel': 38, 'together': 50, 'simplify': 48, 'factor': 42, 'expand': 32}
+  First-action JSD: 0.096805 nats
+  Avg conditional transition entropy: SOLVED=1.920098, UNSOLVED=1.787119
+  Early-step (t=0..3) P(infer_C) sum: SOLVED=0.548673, UNSOLVED=0.000000
+  Per-step entropy profile (t=0..14):
+    SOLVED   : ['1.935', '1.923', '1.933', '1.904', '1.936', '1.886', '1.888', '1.922', '1.891', '1.864', '1.825', '1.659', '1.738', '1.459', '0.000']
+    UNSOLVED : ['1.779', '1.780', '1.782', '1.783', '1.788', '1.772', '1.779', '1.780', '1.775', '1.783', '1.791', '1.782', '1.774', '1.784', '1.775']
+  Per-step JSD(t) profile (t=0..14):
+    JSD : ['0.0968', '0.0951', '0.0986', '0.1280', '0.0855', '0.0874', '0.1443', '0.1032', '0.1431', '0.1724', '0.1903', '0.2364', '0.2452', '0.4111', '1.0000']
+  Per-step P(infer_C | SOLVED): ['0.1770', '0.1386', '0.1150', '0.1180', '0.0678', '0.0442', '0.0737', '0.0472', '0.0531', '0.0442', '0.0383', '0.0147', '0.0236', '0.0177', '0.0265']
+  Per-step P(infer_C | UNSOLVED): ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000']
+
+--- S2: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/taylor_traces_r2.jsonl ---
+  n_total=600, n_solved=379, n_unsolved=221
+  |Vocab(SOLVED)|=7, |Vocab(UNSOLVED)|=6
+  Vocab(SOLVED)=['cancel', 'expand', 'factor', 'factor_terms', 'infer_C', 'simplify', 'together']
+  Vocab(UNSOLVED)=['cancel', 'expand', 'factor', 'factor_terms', 'simplify', 'together']
+  First-action distribution SOLVED: {'factor_terms': 64, 'infer_C': 51, 'expand': 49, 'factor': 44, 'cancel': 51, 'simplify': 64, 'together': 56}
+  First-action distribution UNSOLVED: {'factor_terms': 35, 'expand': 30, 'factor': 39, 'simplify': 36, 'together': 43, 'cancel': 38}
+  First-action JSD: 0.075990 nats
+  Avg conditional transition entropy: SOLVED=1.927399, UNSOLVED=1.784666
+  Early-step (t=0..3) P(infer_C) sum: SOLVED=0.459103, UNSOLVED=0.000000
+  Per-step entropy profile (t=0..14):
+    SOLVED   : ['1.938', '1.935', '1.940', '1.933', '1.939', '1.894', '1.928', '1.903', '1.932', '1.901', '1.857', '1.885', '1.737', '1.265', '0.000']
+    UNSOLVED : ['1.786', '1.787', '1.786', '1.776', '1.778', '1.773', '1.782', '1.782', '1.766', '1.787', '1.741', '1.769', '1.772', '1.782', '1.784']
+  Per-step JSD(t) profile (t=0..14):
+    JSD : ['0.0760', '0.0961', '0.0803', '0.0768', '0.0941', '0.1371', '0.0918', '0.1024', '0.0915', '0.1091', '0.1931', '0.1423', '0.2337', '0.4708', '1.0000']
+  Per-step P(infer_C | SOLVED): ['0.1346', '0.1425', '0.1029', '0.0792', '0.0897', '0.1055', '0.0580', '0.0501', '0.0317', '0.0369', '0.0475', '0.0264', '0.0343', '0.0369', '0.0237']
+  Per-step P(infer_C | UNSOLVED): ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000']
+
+--- S3: /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/taylor_traces_r3.jsonl ---
+  n_total=600, n_solved=370, n_unsolved=230
+  |Vocab(SOLVED)|=7, |Vocab(UNSOLVED)|=6
+  Vocab(SOLVED)=['cancel', 'expand', 'factor', 'factor_terms', 'infer_C', 'simplify', 'together']
+  Vocab(UNSOLVED)=['cancel', 'expand', 'factor', 'factor_terms', 'simplify', 'together']
+  First-action distribution SOLVED: {'cancel': 43, 'factor_terms': 51, 'together': 62, 'expand': 58, 'simplify': 51, 'infer_C': 57, 'factor': 48}
+  First-action distribution UNSOLVED: {'simplify': 40, 'factor': 50, 'together': 41, 'expand': 31, 'cancel': 34, 'factor_terms': 34}
+  First-action JSD: 0.088819 nats
+  Avg conditional transition entropy: SOLVED=1.928449, UNSOLVED=1.780929
+  Early-step (t=0..3) P(infer_C) sum: SOLVED=0.489189, UNSOLVED=0.000000
+  Per-step entropy profile (t=0..14):
+    SOLVED   : ['1.939', '1.941', '1.929', '1.930', '1.926', '1.935', '1.905', '1.898', '1.887', '1.787', '1.734', '1.697', '1.397', '1.277', '0.000']
+    UNSOLVED : ['1.779', '1.780', '1.759', '1.768', '1.775', '1.756', '1.784', '1.776', '1.789', '1.760', '1.778', '1.786', '1.782', '1.783', '1.788']
+  Per-step JSD(t) profile (t=0..14):
+    JSD : ['0.0888', '0.0763', '0.0930', '0.1049', '0.0965', '0.1129', '0.1329', '0.1051', '0.1432', '0.2308', '0.2431', '0.2651', '0.4025', '0.4457', '1.0000']
+  Per-step P(infer_C | SOLVED): ['0.1541', '0.1189', '0.1081', '0.1081', '0.0892', '0.0676', '0.0784', '0.0514', '0.0514', '0.0541', '0.0432', '0.0297', '0.0270', '0.0081', '0.0108']
+  Per-step P(infer_C | UNSOLVED): ['0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000', '0.0000']
+
+=== C66 HYPOTHESES ===
+[H1] S1: |V_S|=7 (infer_C=True), |V_U|=6 (infer_C=False)
+[H1] S2: |V_S|=7 (infer_C=True), |V_U|=6 (infer_C=False)
+[H1] S3: |V_S|=7 (infer_C=True), |V_U|=6 (infer_C=False)
+[H1] Action-vocabulary collapse (UNSOLVED has smaller or different vocab than SOLVED): True
+[H2] S1: First-action JSD = 0.096805
+[H2] S2: First-action JSD = 0.075990
+[H2] S3: First-action JSD = 0.088819
+[H2] First-action JSD > 0.001 on every seed: True
+[H3] S1: avg conditional trans H -- SOLVED=1.9201, UNSOLVED=1.7871, |diff|=0.1330
+[H3] S2: avg conditional trans H -- SOLVED=1.9274, UNSOLVED=1.7847, |diff|=0.1427
+[H3] S3: avg conditional trans H -- SOLVED=1.9284, UNSOLVED=1.7809, |diff|=0.1475
+[H3] Avg conditional transition entropy differs by > 0.001 on every seed: True
+[H4] S1: P(infer_C, t=0..3 | SOLVED)=0.548673, |UNSOLVED)=0.000000
+[H4] S2: P(infer_C, t=0..3 | SOLVED)=0.459103, |UNSOLVED)=0.000000
+[H4] S3: P(infer_C, t=0..3 | SOLVED)=0.489189, |UNSOLVED)=0.000000
+[H4] Early-step (t=0..3) P(infer_C | UNSOLVED) = 0 EXACTLY AND P(infer_C | SOLVED) > 0: True
+[H5] S1: H_U - H_S signs = (4+/11-/00); consistent (>=10/15 same-sign): True
+[H5] S2: H_U - H_S signs = (3+/12-/00); consistent (>=10/15 same-sign): True
+[H5] S3: H_U - H_S signs = (5+/10-/00); consistent (>=10/15 same-sign): True
+[H5] H_unsolved - H_solved sign-consistent (>=10/15 same-sign) on every seed: True
+[H6] S1: max JSD(t)=1.000000, #cells with JSD > 0.005 = 15
+[H6] S2: max JSD(t)=1.000000, #cells with JSD > 0.005 = 15
+[H6] S3: max JSD(t)=1.000000, #cells with JSD > 0.005 = 15
+[H6] Per-step JSD(t) is non-trivial on at least one (seed, t) cell: True
+
+=== Cross-seed structural properties ===
+Per-step JSD profile cross-seed Pearson: S1-S2=0.9858, S1-S3=0.9823, S2-S3=0.9707
+Union of (V_S - V_U) over seeds = ['infer_C'] (should be exactly {infer_C})
+  S1: total infer_C firings -- SOLVED=339/339, UNSOLVED=0/261
+  S2: total infer_C firings -- SOLVED=379/379, UNSOLVED=0/221
+  S3: total infer_C firings -- SOLVED=370/370, UNSOLVED=0/230
+
+=== Headline C66 findings ===
+H1 Vocab collapse: True
+H2 First-action divergence: True
+H3 Transition-diversity divergence: True
+H4 Early-step policy constraint: True
+H5 Within-rollout entropy sign-consistency: True
+H6 Per-step JSD non-trivial: True
+Union of (V_S - V_U) over seeds: ['infer_C']
+
+Wrote 6 records to /media/pope/projecteo/github_proj/a_resume/Axiom/outputs/run66_c66_policy_mechanism.jsonl
+=== C66 EXPERIMENT COMPLETE ===
