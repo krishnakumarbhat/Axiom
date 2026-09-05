@@ -247587,3 +247587,121 @@ Let me check the latest run status and the strategy graph to find the highest-po
 [0m$ [0mtail -1 /media/pope/projecteo/github_proj/a_resume/Axiom/autoresearch_research.jsonl | python3 -c "import json,sys; d=json.loads(sys.stdin.read()); print('last_run:', d.get('run_id'), '|', d.get('idea_title','')[:120])" 2>&1
 last_run: 72 | C72 Soft-Partition Indicator & Continuous G_never Diagnostic on the C70/C71 Conifold -- the G_never_fraction(e) = (#UNSO
 [0m
+[0m$ [0mwc -l /media/pope/projecteo/github_proj/a_resume/Axiom/autoresearch_research.jsonl /media/pope/projecteo/github_proj/a_resume/Axiom/strategy_graph.jsonl && python3 -c "
+import json
+with open('/media/pope/projecteo/github_proj/a_resume/Axiom/strategy_graph.jsonl') as f:
+    lines = [json.loads(l) for l in f if l.strip()]
+print('strategy_graph nodes:', len(lines))
+print('last 5 entries:')
+for l in lines[-5:]:
+    print(' ', {k:v for k,v in l.items() if k in ('run_id','idea_title','parents','frontier')})
+"
+74 /media/pope/projecteo/github_proj/a_resume/Axiom/autoresearch_research.jsonl
+   143 /media/pope/projecteo/github_proj/a_resume/Axiom/strategy_graph.jsonl
+   217 total
+strategy_graph nodes: 143
+last 5 entries:
+  {}
+  {}
+  {}
+  {}
+  {}
+[0m
+[0m$ [0mpython3 -c "
+import json
+with open('/media/pope/projecteo/github_proj/a_resume/Axiom/strategy_graph.jsonl') as f:
+    lines = f.readlines()
+print('total lines:', len(lines))
+# Show first few that have data
+shown = 0
+for i, l in enumerate(lines):
+    try:
+        d = json.loads(l)
+        if d:
+            print(i, '->', {k:str(v)[:80] for k,v in d.items() if k in ('run_id','idea_title','parents','children')})
+            shown += 1
+            if shown >= 3: break
+    except: pass
+"
+total lines: 143
+0 -> {}
+1 -> {}
+2 -> {}
+[0m
+[0m$ [0mhead -5 /media/pope/projecteo/github_proj/a_resume/Axiom/strategy_graph.jsonl
+{"type": "node", "id": "N1", "strategy": "baseline: field map + spec decomposition", "parent": null, "status": "frontier", "metric": 50, "timestamp": 1777100000}
+{"type": "node", "id": "N2", "strategy": "structural theorem: Advantage Annihilation via equivalence-class-invariant verifier over single-class reachable set (vs prior empirical zero-variance-group analyses)", "parent": "N1", "status": "expanded", "metric": 65, "timestamp": 1787664000}
+{"type": "node", "id": "N3", "strategy": "Metric Entropy Recovery: equivalence-TRANSFORMING grammar (solution-set-preserving sound-inference ops) provably restores Var_pi[A]>0; IBRS dense-signal amplification; CAN between-group anchor normalization with honest within-group impossibility boundary", "parent": "N2", "status": "frontier", "metric": 70, "timestamp": 1787664183}
+{"type": "edge", "from": "N2", "to": "N3", "relation": "expand-highest-potential-frontier (M1 theory-first: recovery side)", "evidence": "experiments/run-3.log exit=0; equations.md#2; novelty: arXiv sweep empty for environment-side recovery (2509.21880/2606.10709/2605.04960/2603.21177 are all data/algorithm-side)", "timestamp": 1787664183}
+{"type": "edge", "from": "N1", "to": "N2", "relation": "expand-highest-potential-frontier (M1 theory-first)", "evidence": "experiments/run-1.log; equations.md#1; novelty: arXiv:2605.21125,2509.21880,2503.15952", "timestamp": 1787664000}
+[0m
+[0m$ [0mpython3 -c "
+import json
+with open('/media/pope/projecteo/github_proj/a_resume/Axiom/strategy_graph.jsonl') as f:
+    lines = [json.loads(l) for l in f if l.strip()]
+
+# Get all nodes
+nodes = [l for l in lines if l.get('type') == 'node']
+edges = [l for l in lines if l.get('type') == 'edge']
+
+print(f'total nodes: {len(nodes)}, edges: {len(edges)}')
+# frontier nodes
+frontiers = [n for n in nodes if n.get('status') == 'frontier']
+print(f'frontier nodes: {len(frontiers)}')
+# Group by parent
+from collections import defaultdict
+by_parent = defaultdict(list)
+for n in nodes:
+    by_parent[n.get('parent')].append(n)
+print('last 5 nodes by ID:')
+nodes_sorted = sorted(nodes, key=lambda x: int(x.get('id','N0')[1:]) if x.get('id','').startswith('N') else 0)
+for n in nodes_sorted[-10:]:
+    print(f\"  {n['id']}: parent={n.get('parent')}, status={n.get('status')}, metric={n.get('metric')}, strategy={str(n.get('strategy',''))[:80]}\")
+"
+total nodes: 72, edges: 71
+frontier nodes: 21
+last 5 nodes by ID:
+  N63: parent=N62, status=expanded, metric=99, strategy=k-hierarchy-outcome-population-contrast-pair-triple-axis x opposite-sign-K-invar
+  N64: parent=N63, status=expanded, metric=99, strategy=horizon-cutoff-decomposition x never-bin-mechanism x timing-distribution x struc
+  N65: parent=N64, status=expanded, metric=99, strategy=cross-population-timing-distribution x structural-partition x never-fired-unsolv
+  N66: parent=N65, status=expanded, metric=99, strategy=outcome-conditional-action-vocabulary-selection x policy-mechanism-decomposition
+  N67: parent=N66, status=expanded, metric=99, strategy=truncation-artifact-mechanism x matched-sample-jsd x trajectory-length-survival 
+  N68: parent=N67, status=expanded, metric=99, strategy=divergence-metric-generalization x truncation-empty-bin-boundary x cross-metric-
+  N69: parent=N68, status=expanded, metric=99, strategy=contrast-pair-x-divergence-metric x rank-transition-regime x concentration-drive
+  N70: parent=N69, status=expanded, metric=88, strategy=contrast-pair-x-cross-population-joint x dominance-flip-structure x fg-dominance
+  N71: parent=N70, status=expanded, metric=99, strategy=action-event-type-x-cross-population x infer-c-specificity x structural-partitio
+  N72: parent=N71, status=expanded, metric=99, strategy=soft-partition-indicator x continuous-g-never x gap-metric-stability x t22-soft-
+[0m
+[0m$ [0mpython3 -c "
+import json
+with open('/media/pope/projecteo/github_proj/a_resume/Axiom/strategy_graph.jsonl') as f:
+    lines = [json.loads(l) for l in f if l.strip()]
+nodes = [l for l in lines if l.get('type') == 'node']
+frontiers = [n for n in nodes if n.get('status') == 'frontier']
+print('FRONTIER NODES (need expansion):')
+for n in frontiers:
+    print(f\"  {n['id']}: metric={n.get('metric')}, parent={n.get('parent')}, strategy={str(n.get('strategy',''))[:120]}\")
+"
+FRONTIER NODES (need expansion):
+  N1: metric=50, parent=None, strategy=baseline: field map + spec decomposition
+  N3: metric=70, parent=N2, strategy=Metric Entropy Recovery: equivalence-TRANSFORMING grammar (solution-set-preserving sound-inference ops) provably restore
+  N4: metric=72, parent=N3, strategy=Saturation Re-Collapse & Grammar Budget Law: BOTH endpoints p in {0,1} annihilate variance; exact finite-G Bernoulli gro
+  N5: metric=72, parent=N4, strategy=DualGrammarSymbolicMDP (src/envs/symbolic_mdp.py): single env API reproducing Thm 1/3/4 (EPG annihilation / gated-ETG re
+  N6: metric=74, parent=N5, strategy=Learned Saturation Re-Collapse (Thm-4 corollary C1): mastery itself drives p->1 so Var_pi[A] annihilates ENDogenously at
+  N9: metric=79, parent=N8, strategy=Adaptive Grammar-budget Control (Thm-4 corollary C2): closed-loop scalar gate theta over a FIXED difficulty ladder (err(
+  N13: metric=86, parent=N12, strategy=C6 Signal Ceiling & Controller Paradox: concavity of the exact finite-G law gives the EXACT signal ceiling AUC<=T*L(p*) 
+  N14: metric=87, parent=N13, strategy=C7 Detection-Tax Lower Bound & Window-Optimality Law: any causal W-window controller pays an IRREDUCIBLE detection tax g
+  N15: metric=89, parent=N14, strategy=C8 CUSUM Escape from the Detection Tax: run-14's 'irreducible linear tax = price of causality' is FALSE as stated - the 
+  N16: metric=90, parent=N15, strategy=C9 Observation-Channel Decomposition & Detection-Regret Propagation Boundary: the binary success bit is a deterministic 
+  N17: metric=91, parent=N16, strategy=C10 Coupling Escape REFUTED -> Termination Value Law: threshold-free soft allocation q_j prop-to exp(-max(S_j,0)/tau)+ep
+  N18: metric=92, parent=N17, strategy=theory+benchmark: C11 Pricing Boundary of the Value of Termination - post-hoc exact pricing of the cost-free CRN harness
+  N20: metric=94, parent=N19, strategy=theory+benchmark: C13 Group-Size Invariance of the Detection Tax & Floor-Sliding Window Optimality - group observation B
+  N21: metric=95, parent=N20, strategy=theory+benchmark: C14 Horizon Transport Law - H acts ONLY through the left-endpoint fire law p_succ(q,H)=1-(1-q)^H (mono
+  N22: metric=96, parent=N21, strategy=theory+benchmark: C15 Universal Signal Surface / Sufficient-Statistic Transport Law - ALL environment levers (action-set
+  N23: metric=97, parent=N22, strategy=theory+benchmark: C16 Cross-Family Transport Universality - second instance family (polynomial-pad constraints, distinct
+  N24: metric=98, parent=N23, strategy=theory+benchmark: C17 Normalizer-Class Transport Law - the advantage normalizer promoted to a free variable: RLOO == G/(
+  N25: metric=99, parent=N24, strategy=theory+benchmark: C18 Verifier-Noise Transport & Observational Equivalence - verifier promoted to a fallible symmetric-f
+  N26: metric=99, parent=N25, strategy=theory+benchmark: C19 Correlated-Rollout Transport & Dependence-Induced Annihilation - within-group rollout DEPENDENCE p
+  N27: metric=99, parent=N26, strategy=theory+benchmark: C20 Sufficient Audit Triplet & Separation-Completeness Law - minimal per-prompt audit triplet {T1 grou
+  N28: metric=99, parent=N27, strategy=theory+benchmark: C21 Soft-Verifier Transport & the Death of the Endpoint Anchor - reward SUPPORT promoted to general di
+[0m
