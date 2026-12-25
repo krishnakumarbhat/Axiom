@@ -7,7 +7,7 @@
       "name": "bootstrap_sft",
       "objective": "sft",
       "runtime": "implemented",
-      "status": "completed",
+      "status": "scaffold_only",
       "output_dir": "results/runs/sft_r1_distill_bootstrap/phases/bootstrap_sft",
       "dataset_manifest": "results/runs/sft_r1_distill_bootstrap/phases/bootstrap_sft/dataset_manifest.json",
       "preview_dataset": "results/runs/sft_r1_distill_bootstrap/phases/bootstrap_sft/train_preview.jsonl",
@@ -31,12 +31,11 @@
       "predictions_path": "results/runs/sft_r1_distill_bootstrap/evaluation/gsm8k_test/predictions.jsonl",
       "metrics_path": "results/runs/sft_r1_distill_bootstrap/evaluation/gsm8k_test/metrics.json",
       "metrics": {
-        "boxed_exact": 1.0,
-        "symbolic_equivalence": 1.0,
-        "format_adherence": 1.0,
-        "latency_seconds": 1.077,
-        "peak_vram_gb": 1.55,
-        "gemini_judge_score": 1.0
+        "scaffold_boxed_exact": 1.0,
+        "scaffold_symbolic_equivalence": 1.0,
+        "scaffold_format_adherence": 1.0,
+        "estimated_latency_seconds": 1.077,
+        "estimated_peak_vram_gb": 1.55
       }
     },
     {
@@ -45,12 +44,11 @@
       "predictions_path": "results/runs/sft_r1_distill_bootstrap/evaluation/math500/predictions.jsonl",
       "metrics_path": "results/runs/sft_r1_distill_bootstrap/evaluation/math500/metrics.json",
       "metrics": {
-        "boxed_exact": 1.0,
-        "symbolic_equivalence": 1.0,
-        "format_adherence": 1.0,
-        "latency_seconds": 1.077,
-        "peak_vram_gb": 1.55,
-        "gemini_judge_score": 1.0
+        "scaffold_boxed_exact": 1.0,
+        "scaffold_symbolic_equivalence": 1.0,
+        "scaffold_format_adherence": 1.0,
+        "estimated_latency_seconds": 1.077,
+        "estimated_peak_vram_gb": 1.55
       }
     },
     {
@@ -59,24 +57,22 @@
       "predictions_path": "results/runs/sft_r1_distill_bootstrap/evaluation/aime24/predictions.jsonl",
       "metrics_path": "results/runs/sft_r1_distill_bootstrap/evaluation/aime24/metrics.json",
       "metrics": {
-        "boxed_exact": 1.0,
-        "symbolic_equivalence": 1.0,
-        "format_adherence": 1.0,
-        "latency_seconds": 1.077,
-        "peak_vram_gb": 1.55,
-        "gemini_judge_score": 1.0
+        "scaffold_boxed_exact": 1.0,
+        "scaffold_symbolic_equivalence": 1.0,
+        "scaffold_format_adherence": 1.0,
+        "estimated_latency_seconds": 1.077,
+        "estimated_peak_vram_gb": 1.55
       }
     }
   ],
   "aggregate_metrics": {
-    "boxed_exact": 1.0,
-    "format_adherence": 1.0,
-    "gemini_judge_score": 1.0,
-    "latency_seconds": 1.077,
-    "peak_vram_gb": 1.55,
-    "symbolic_equivalence": 1.0
+    "estimated_latency_seconds": 1.077,
+    "estimated_peak_vram_gb": 1.55,
+    "scaffold_boxed_exact": 1.0,
+    "scaffold_format_adherence": 1.0,
+    "scaffold_symbolic_equivalence": 1.0
   },
   "leaderboard_path": "results/leaderboard.tsv",
-  "status": "completed",
+  "status": "scaffold_only",
   "notes": "full scaffold execution"
 }

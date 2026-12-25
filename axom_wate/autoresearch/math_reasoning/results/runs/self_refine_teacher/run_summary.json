@@ -7,7 +7,7 @@
       "name": "self_refine_sft",
       "objective": "sft",
       "runtime": "implemented",
-      "status": "completed",
+      "status": "scaffold_only",
       "output_dir": "results/runs/self_refine_teacher/phases/self_refine_sft",
       "dataset_manifest": "results/runs/self_refine_teacher/phases/self_refine_sft/dataset_manifest.json",
       "preview_dataset": "results/runs/self_refine_teacher/phases/self_refine_sft/train_preview.jsonl",
@@ -31,12 +31,11 @@
       "predictions_path": "results/runs/self_refine_teacher/evaluation/gsm8k_test/predictions.jsonl",
       "metrics_path": "results/runs/self_refine_teacher/evaluation/gsm8k_test/metrics.json",
       "metrics": {
-        "boxed_exact": 1.0,
-        "symbolic_equivalence": 1.0,
-        "format_adherence": 1.0,
-        "latency_seconds": 1.286,
-        "peak_vram_gb": 1.6,
-        "gemini_judge_score": 1.0
+        "scaffold_boxed_exact": 1.0,
+        "scaffold_symbolic_equivalence": 1.0,
+        "scaffold_format_adherence": 1.0,
+        "estimated_latency_seconds": 1.286,
+        "estimated_peak_vram_gb": 1.6
       }
     },
     {
@@ -45,24 +44,22 @@
       "predictions_path": "results/runs/self_refine_teacher/evaluation/math500/predictions.jsonl",
       "metrics_path": "results/runs/self_refine_teacher/evaluation/math500/metrics.json",
       "metrics": {
-        "boxed_exact": 1.0,
-        "symbolic_equivalence": 1.0,
-        "format_adherence": 1.0,
-        "latency_seconds": 1.286,
-        "peak_vram_gb": 1.6,
-        "gemini_judge_score": 1.0
+        "scaffold_boxed_exact": 1.0,
+        "scaffold_symbolic_equivalence": 1.0,
+        "scaffold_format_adherence": 1.0,
+        "estimated_latency_seconds": 1.286,
+        "estimated_peak_vram_gb": 1.6
       }
     }
   ],
   "aggregate_metrics": {
-    "boxed_exact": 1.0,
-    "format_adherence": 1.0,
-    "gemini_judge_score": 1.0,
-    "latency_seconds": 1.286,
-    "peak_vram_gb": 1.6,
-    "symbolic_equivalence": 1.0
+    "estimated_latency_seconds": 1.286,
+    "estimated_peak_vram_gb": 1.6,
+    "scaffold_boxed_exact": 1.0,
+    "scaffold_format_adherence": 1.0,
+    "scaffold_symbolic_equivalence": 1.0
   },
   "leaderboard_path": "results/leaderboard.tsv",
-  "status": "completed",
+  "status": "scaffold_only",
   "notes": "full scaffold execution"
 }

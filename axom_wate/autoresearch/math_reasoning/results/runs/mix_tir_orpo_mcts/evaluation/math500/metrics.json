@@ -1,9 +1,7 @@
 {
-  "boxed_exact": 0.0,
-  "symbolic_equivalence": 1.0,
-  "format_adherence": 1.0,
-  "tool_exec_pass_rate": 1.0,
-  "latency_seconds": 1.696,
-  "peak_vram_gb": 2.2,
-  "gemini_judge_score": 1.0
+  "scaffold_boxed_exact": 0.0,
+  "scaffold_symbolic_equivalence": 1.0,
+  "scaffold_format_adherence": 1.0,
+  "estimated_latency_seconds": 1.696,
+  "estimated_peak_vram_gb": 2.2
 }
