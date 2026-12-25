@@ -1,4 +1,9 @@
-"""Executable local runtime for end-to-end experiment scaffolding."""
+"""Plumbing check for the experiment matrix.
+
+No model runs in this file. The "responses" are written from the answer key, so that
+configs, scorer and file formats can be tested in seconds. scripts/measure.py asks a
+real model.
+"""
 
 from __future__ import annotations
 
@@ -13,6 +18,9 @@ from .config import ExperimentConfig, PhaseConfig
 from .evaluation import aggregate_scores, extract_answer, score_response
 from .planner import build_plan
 
+
+# Status of every row that this file writes.
+SCAFFOLD_STATUS = "scaffold_only"
 
 THINK_TEMPLATES = {"math_think_boxed", "teacher_distillation", "self_refine"}
 
@@ -275,7 +283,7 @@ def execute_phase(
     _write_json(model_artifact_path, artifact_payload)
     _write_json(metrics_path, metrics)
 
-    status = "completed" if phase.runtime == "implemented" else "completed_scaffold"
+    status = SCAFFOLD_STATUS
     return PhaseExecutionResult(
         name=phase.name,
         objective=phase.objective,
@@ -300,6 +308,7 @@ def _answer_variant(experiment: ExperimentConfig, gold_answer: str) -> str:
 
 
 def _render_response(experiment: ExperimentConfig, question: str, gold_answer: str) -> str:
+    """Write the known answer in the format of a model response."""
     parts: list[str] = []
     if _uses_think_tags(experiment):
         parts.append("<think>Work through the arithmetic, then verify the final answer.</think>")
@@ -328,16 +337,15 @@ def _scaffold_peak_vram_gb(experiment: ExperimentConfig) -> float:
 
 
 def _benchmark_metrics(experiment: ExperimentConfig, scores: list[Any]) -> dict[str, float]:
+    """Numbers of the plumbing check. The names say it: no model has answered here."""
     metrics = aggregate_scores(scores)
     requested = set(experiment.evaluation.metrics)
-    filtered = {key: round(value, 4) for key, value in metrics.items() if key in requested}
+    scored = ("boxed_exact", "symbolic_equivalence", "format_adherence")
+    filtered = {f"scaffold_{key}": round(metrics[key], 4) for key in scored if key in requested}
     if "latency_seconds" in requested:
-        filtered["latency_seconds"] = _scaffold_latency_seconds(experiment)
+        filtered["estimated_latency_seconds"] = _scaffold_latency_seconds(experiment)
     if "peak_vram_gb" in requested:
-        filtered["peak_vram_gb"] = _scaffold_peak_vram_gb(experiment)
-    if "gemini_judge_score" in requested:
-        judge_score = metrics["symbolic_equivalence"] * 0.9 + metrics["format_adherence"] * 0.1
-        filtered["gemini_judge_score"] = round(min(1.0, judge_score), 4)
+        filtered["estimated_peak_vram_gb"] = _scaffold_peak_vram_gb(experiment)
     return filtered
 
 
@@ -386,6 +394,7 @@ def evaluate_experiment(
                     "question": case["question"],
                     "gold_answer": case["gold_answer"],
                     "response": response,
+                    "response_source": "answer key, not a model",
                     "score": score.__dict__,
                 }
             )
@@ -496,7 +505,7 @@ def execute_experiment(
         evaluation_results=evaluation_results,
         aggregate_metrics=aggregate_metrics,
         leaderboard_path=_relative_path(experiment, _leaderboard_path(experiment, output_root)),
-        status="completed",
+        status=SCAFFOLD_STATUS,
         notes=notes,
     )
 

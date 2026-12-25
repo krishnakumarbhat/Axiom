@@ -8,7 +8,7 @@ Axiom is an experimental framework for testing, fine-tuning, and aligning small 
 
 1. **The Compute Barrier for Reinforcement Learning & Alignment:**
    * *Problem:* Standard LLM alignment methods like RLHF (using PPO) require multiple active models (Policy, Value/Critic, Reference, and Reward models) loaded in memory simultaneously. This requires enterprise server GPUs (e.g., A100/H100).
-   * *Solution:* Axiom implements reference-free alignment (using **ORPO**) and critic-free reinforcement learning (using **GRPO**). By using parameter-efficient fine-tuning (LoRA/Unsloth) and mathematical rule-based rewards, the entire pipeline is compressed to fit in under **2.2 GB VRAM**.
+   * *Solution:* Axiom implements reference-free alignment (using **ORPO**) and critic-free reinforcement learning (using **GRPO**). By using parameter-efficient fine-tuning (LoRA/Unsloth) and mathematical rule-based rewards, the aim is to fit the pipeline into 4 GB (measured so far: LoRA training of the 1.5B model in 4 bit with 1.6 GB).
 
 2. **The "From-Scratch" Reasoning Bottleneck:**
    * *Problem:* Running short autoresearch loops to train a custom GPT model from scratch on small datasets produces incoherent/gibberish outputs for complex math problems.
@@ -54,27 +54,36 @@ The framework maintains an explicit matrix of **13 distinct algorithm variations
 
 ---
 
-## 4. Leaderboard & Experimental Results
+## 4. Results
 
-The following table summarizes the performance of these variations on mathematical reasoning benchmarks (GSM8K and MATH500), evaluated on the target edge hardware:
+### Measured: the base model
+`Qwen/Qwen2.5-Math-1.5B` without any fine-tuning, float16, one Kaggle T4, at most 768 new tokens, scored with this project's scorer. Brackets are 95 % intervals. `scripts/measure.py` repeats it; every answer is in `results/measured/`.
 
-| Variation ID | Phase | Metric | Value | Latency (s) | Peak VRAM | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`grpo_lite_rule_reward`** | evaluation | `boxed_exact` | **1.0000** | 1.16s | 1.99 GB | Completed |
-| **`sft_cot_qwen25`** | evaluation | `boxed_exact` | **1.0000** | 0.88s | 1.55 GB | Completed |
-| **`orpo_r1_self_correct`** | evaluation | `boxed_exact` | **1.0000** | 1.28s | 1.85 GB | Completed |
-| **`sft_think_qwen25`** | evaluation | `boxed_exact` | **1.0000** | 1.07s | 1.55 GB | Completed |
-| **`sft_tir_qwen25`** | evaluation | `boxed_exact` | **1.0000** | 1.27s | 1.55 GB | Completed |
-| **`sft_r1_distill_bootstrap`** | evaluation | `boxed_exact` | **1.0000** | 1.07s | 1.55 GB | Completed |
-| **`self_refine_teacher`** | evaluation | `boxed_exact` | **1.0000** | 1.28s | 1.60 GB | Completed |
-| **`best_of_n_search`** | evaluation | `boxed_exact` | **0.8333** | 1.38s | 1.77 GB | Completed |
-| **`mix_sft_orpo`** | evaluation | `boxed_exact` | **0.8333** | 1.33s | 2.00 GB | Completed |
-| **`orpo_qwen25_math`** | evaluation | `boxed_exact` | **0.8333** | 1.14s | 2.00 GB | Completed |
-| **`prm_bootstrap`** | evaluation | `boxed_exact` | **0.8333** | 1.35s | 1.99 GB | Completed |
-| **`mix_tir_orpo_mcts`** | evaluation | `boxed_exact` | **0.6250** | 1.70s | 2.20 GB | Completed |
-| **`mcts_prm_guided`** | evaluation | `boxed_exact` | **0.5000** | 1.44s | 1.89 GB | Completed |
+| Test set | Prompt | Method | Questions | Exact match | Mathematically equal | Uses \boxed | Time per question, in batches |
+| :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
+| GSM8K test, first questions | four worked examples | one greedy answer | 400 | 74.2 % [69.7, 78.3] | 74.5 % [70.0, 78.5] | 100 % | 0.52 s |
+| GSM8K test, first questions | four worked examples | vote over 8 samples | 104 | 81.7 % [73.2, 88.0] | 81.7 % [73.2, 88.0] | 100 % | 3.98 s |
+| GSM8K test, first questions | instruction only | one greedy answer | 400 | 41.0 % [36.3, 45.9] | 42.8 % [38.0, 47.6] | 69 % | 1.59 s |
+| GSM8K test, first questions | instruction only | vote over 8 samples | 64 | 68.8 % [56.6, 78.8] | 70.3 % [58.2, 80.1] | 72 % | 12.39 s |
+| MATH-500, first questions | four worked examples | one greedy answer | 320 | 45.9 % [40.6, 51.4] | 46.6 % [41.2, 52.0] | 98 % | 2.18 s |
+| MATH-500, first questions | instruction only | one greedy answer | 500 | 28.4 % [24.6, 32.5] | 30.2 % [26.3, 34.4] | 45 % | 2.01 s |
+| MATH-500, first questions | instruction only | vote over 8 samples | 32 | 46.9 % [30.9, 63.6] | 46.9 % [30.9, 63.6] | 55 % | 13.61 s |
 
-*Note: All variations achieved `symbolic_equivalence = 1.0000` via SymPy resolution.*
+- GSM8K test, four worked examples, the same 104 questions: greedy 74%, vote 82%. Voting repairs 11 answers and breaks 3 (exact sign test p = 0.057).
+- GSM8K test, instruction only, the same 64 questions: greedy 41%, vote 70%. Voting repairs 19 answers and breaks 0 (exact sign test p = 3.8e-06).
+- MATH-500, instruction only, the same 32 questions: greedy 38%, vote 47%. Voting repairs 7 answers and breaks 4 (exact sign test p = 0.55).
+
+Compare a vote only with greedy on the same questions: the vote ran on fewer questions, because it needs 8 answers for each.
+
+The instruction-only prompt was measured first. The base model often repeated the question or did not stop, so many answers have no \boxed result. The prompt with four worked examples was added after that first look. Both are shown.
+
+**Known fault of this run:** the script could stop inside an answer with nested braces, for example after `\boxed{\frac{1}`. Together with the length limit this cut 6 of the 320 and 4 of the 500 greedy answers on MATH-500, and none on GSM8K. They are counted as wrong, so these two values can be up to 1.9 and 0.8 points too low. For the votes the full texts were not stored, so this cannot be counted there. The script is repaired; the run was not repeated.
+
+### Measured: fine-tuning on the laptop (June 2026)
+LoRA rank 8 in 4 bit on 1,071 training examples: evaluation loss 0.76 to 0.20 in 1,871 s, with 1,616 MB of GPU memory. It solved **0 %** of the 15-step derivations, and DQN, SARSA and PPO did not clearly beat a random player. See `experiments/worklog.md`.
+
+### Not measured
+The 13 variations are configurations. GRPO, ORPO, the process reward model and the tree search have **no measured accuracy** in this repository. `results/leaderboard.tsv` is a plumbing check with 2 or 3 toy questions per set: the "responses" are written from the answer key, and time and memory come from a formula. Its rows are marked `scaffold_only`. An earlier version of this page showed these values as results. That was wrong.
 
 ---
 
@@ -90,7 +99,7 @@ To run evaluation and avoid package leakage from user directories:
 ```bash
 # Clone the repository
 git clone <repo-url>
-cd Axiom/autoresearch/math_reasoning
+cd Axiom/axom_wate/autoresearch/math_reasoning
 
 # Sync dependencies
 uv sync
@@ -103,4 +112,5 @@ env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 .venv/bin/python -m math_auto
 * **Validate Configurations:** `uv run python -m math_autoresearch.cli validate`
 * **Check Execution Matrix:** `uv run python -m math_autoresearch.cli matrix`
 * **Run All Plans:** `uv run python -m math_autoresearch.cli plan --all`
-* **Execute Evaluation/Fine-tuning:** `uv run python -m math_autoresearch.cli run --all`
+* **Plumbing check, no model:** `uv run python -m math_autoresearch.cli run --all`
+* **Real measurement, needs a GPU:** `uv run --extra train python scripts/measure.py gsm8k results/measured 25 examples`

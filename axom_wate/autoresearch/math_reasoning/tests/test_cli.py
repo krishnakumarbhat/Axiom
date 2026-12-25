@@ -81,7 +81,7 @@ class TestRunCommand:
         assert rc == 0
         payload = json.loads(capsys.readouterr().out)
         assert payload["variation"] == "sft_cot_qwen25"
-        assert payload["status"] == "completed"
+        assert payload["status"] == "scaffold_only"
         assert payload["aggregate_metrics"]
 
     def test_run_all(self, capsys, tmp_path):

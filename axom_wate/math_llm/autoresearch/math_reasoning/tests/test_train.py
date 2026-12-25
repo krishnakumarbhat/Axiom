@@ -38,7 +38,7 @@ class TestTrainDryRun:
         assert rc == 0
         payload = json.loads(capsys.readouterr().out)
         assert payload["variation"] == "sft_cot_qwen25"
-        assert payload["status"] == "completed"
+        assert payload["status"] == "scaffold_only"
         assert payload["evaluation_results"]
 
     def test_phase_only_execution(self, capsys, tmp_path):

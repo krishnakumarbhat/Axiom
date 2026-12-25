@@ -11,7 +11,8 @@ The goal is not to brute-force one training recipe. The goal is to maintain an e
 - A math evaluation module that scores exact answers, boxed answers, symbolic equivalence, and format adherence.
 - A Gemini-based judge scaffold for ambiguous cases.
 - A Gemini synthetic-data scaffold with local Python verification hooks.
-- A leaderboard stub in `results/leaderboard.tsv`.
+- A plumbing check in `results/leaderboard.tsv` (status `scaffold_only`: answers come from the answer key, not from a model).
+- A real measurement of the base model: `scripts/measure.py`, results in `results/measured/`.
 - A new `program.md` tuned for this math-specific autoresearch loop.
 
 ## Variation Matrix
@@ -49,7 +50,7 @@ Primary metrics:
 - `boxed_exact`: exact match on extracted `\boxed{}` answer.
 - `symbolic_equivalence`: symbolic equivalence using `sympy` and LaTeX parsing when possible.
 - `format_adherence`: whether the response followed `<think>` / tool / boxed constraints.
-- `tool_exec_pass_rate`: only for TIR-style runs.
+- `tool_exec_pass_rate`: only for TIR-style runs. At the moment it only counts answers that contain Python code; nothing is executed.
 - `latency_seconds` and `peak_vram_gb`: inference cost on constrained hardware.
 - `gemini_judge_score`: optional LLM-as-a-judge score for ambiguous outputs or faithfulness checks.
 

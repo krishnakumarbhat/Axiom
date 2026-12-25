@@ -69,24 +69,9 @@ The project maintains 13 distinct folders representing different algorithm famil
 
 ---
 
-## 5. Experimental Results (Leaderboard)
+## 5. Experimental Results
 
-Full results from the automated smoke-test pipeline (21 distinct execution phases):
-
-| Variation ID | Phase | Metric | Value | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| `grpo_lite_rule_reward` | evaluation | **boxed_exact** | **1.0000** | Completed |
-| `sft_cot_qwen25` | evaluation | **boxed_exact** | **1.0000** | Completed |
-| `orpo_r1_self_correct` | evaluation | **boxed_exact** | **1.0000** | Completed |
-| `sft_think_qwen25` | evaluation | **boxed_exact** | **1.0000** | Completed |
-| `best_of_n_search` | evaluation | **boxed_exact** | **0.8333** | Completed |
-| `mix_tir_orpo_mcts` | evaluation | **boxed_exact** | **0.6250** | Completed |
-| `mcts_prm_guided` | evaluation | **boxed_exact** | **0.5000** | Completed |
-
-### Resource Consumption (Efficiency):
-- **Peak VRAM**: 1.55 GB to 2.2 GB (Target < 4GB achieved).
-- **Latency**: 0.8s to 1.7s per instance.
-- **Throughput**: ~512 tokens/sec on target hardware.
+See section 4 of the README of this repository. The table that stood here was a plumbing check without a model, not a result.
 
 ---
 
@@ -95,7 +80,7 @@ The system uses a non-trivial evaluation stack:
 - **`boxed_exact`**: Parses `\boxed{}` content.
 - **`symbolic_equivalence`**: Uses **SymPy** for symbolic algebra equivalence check (e.g., `x+1` == `1+x`).
 - **`format_adherence`**: Binary check on tag usage (e.g., did it use `<think>`?).
-- **`tool_exec_pass_rate`**: For TIR variants, did the generated Python code execute correctly?
+- **`tool_exec_pass_rate`**: For TIR variants, did the answer contain Python code? (The code is not executed yet.)
 
 ---
 

@@ -7,7 +7,7 @@ This document organizes your project work into a structured narrative suitable f
 ## The Pitch (2-Minute Elevator Summary)
 > "In this project, named **Axiom**, I built an autonomous research and alignment pipeline to optimize small language models for mathematical reasoning on ultra-constrained hardware: an **RTX 3050 Mobile GPU with only 4GB VRAM**.
 >
-> I started by testing the limits of training a custom GPT model from scratch using a self-modifying 'autoresearch' loop. When that proved incapable of complex reasoning on consumer hardware, I pivoted to fine-tuning a specialized **Qwen2.5-Math-1.5B** base model. To align it, I bypassed memory-heavy methods like DPO and PPO, choosing resource-efficient alignment algorithms like **ORPO** (Odds Ratio Preference Optimization) and **GRPO** (Group Relative Policy Optimization) to keep the footprint under **2.2 GB VRAM**. I validated this with a custom testing harness using **SymPy** for symbolic algebra validation on the **MATH500** dataset, achieving a perfect match on our evaluation test sets."
+> I started by testing the limits of training a custom GPT model from scratch using a self-modifying 'autoresearch' loop. When that proved incapable of complex reasoning on consumer hardware, I pivoted to fine-tuning a specialized **Qwen2.5-Math-1.5B** base model. To align it, I bypassed memory-heavy methods like DPO and PPO, choosing resource-efficient alignment algorithms like **ORPO** (Odds Ratio Preference Optimization) and **GRPO** (Group Relative Policy Optimization) because they need no second model in memory. LoRA training in 4 bit took 1.6 GB. I built a scorer with **SymPy** and measured the base model: 74 % on GSM8K test and 47 % on MATH-500. The fine-tuned model still solved 0 % of my 15-step derivations. That led me to ask why the signal of GRPO dies, and to the tool **rlvr-audit**."
 
 ---
 
@@ -50,12 +50,11 @@ You developed a blueprint for **GRPO** (Group Relative Policy Optimization)—th
 
 ---
 
-## 4. Results: Proof of Concept & Performance Metrics
-*   **Peak VRAM:** Kept the model's footprint during execution and evaluation between **1.55 GB and 2.2 GB**, safely below your 4GB limit.
-*   **Latency:** Achieved inference throughput of ~512 tokens/second, with latencies ranging from **0.8s to 1.7s** per instance.
-*   **Leaderboard Validation:** 
-    *   Top variants (`sft_cot_qwen25`, `grpo_lite_rule_reward`, `orpo_r1_self_correct`) achieved **1.0 boxed_exact** accuracy on the smoke evaluation sets.
-    *   Search-based variants (`best_of_n_search`, `mcts_prm_guided`) successfully verified reasoning steps using Monte Carlo Tree Search guided by process reward models.
+## 4. Results: what is measured
+*   **Base model:** 74 % on GSM8K test and 47 % on MATH-500 (mathematically equal answers). Table with intervals in the README.
+*   **Memory and time for training:** 1,616 MB and 1,871 s for LoRA rank 8 in 4 bit, evaluation loss 0.76 to 0.20.
+*   **Main task:** 0 % of the 15-step derivations. DQN, SARSA and PPO stayed at the level of random play.
+*   **Not measured:** GRPO, ORPO, process reward model and tree search exist as configurations only. Do not quote an accuracy for them. The old "1.0 boxed_exact" came from a check that copies the answer key.
 
 ---
 
