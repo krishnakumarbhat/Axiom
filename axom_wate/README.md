@@ -61,15 +61,17 @@ The framework maintains an explicit matrix of **13 distinct algorithm variations
 
 | Test set | Prompt | Method | Questions | Exact match | Mathematically equal | Uses \boxed | Time per question, in batches |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| GSM8K test, first questions | four worked examples | one greedy answer | 400 | 74.2 % [69.7, 78.3] | 74.5 % [70.0, 78.5] | 100 % | 0.52 s |
-| GSM8K test, first questions | four worked examples | vote over 8 samples | 104 | 81.7 % [73.2, 88.0] | 81.7 % [73.2, 88.0] | 100 % | 3.98 s |
+| GSM8K test, first questions | four worked examples | one greedy answer | 400 | 74.2 % [69.7, 78.3] | 74.5 % [70.0, 78.5] | 100 % | 0.57 s |
+| GSM8K test, first questions | four worked examples | vote over 8 samples | 200 | 81.5 % [75.5, 86.3] | 81.5 % [75.5, 86.3] | 100 % | 4.49 s |
 | GSM8K test, first questions | instruction only | one greedy answer | 400 | 41.0 % [36.3, 45.9] | 42.8 % [38.0, 47.6] | 69 % | 1.59 s |
 | GSM8K test, first questions | instruction only | vote over 8 samples | 64 | 68.8 % [56.6, 78.8] | 70.3 % [58.2, 80.1] | 72 % | 12.39 s |
-| MATH-500, first questions | four worked examples | one greedy answer | 320 | 45.9 % [40.6, 51.4] | 46.6 % [41.2, 52.0] | 98 % | 2.18 s |
+| MATH-500, all questions | four worked examples | one greedy answer | 500 | 45.6 % [41.3, 50.0] | 46.4 % [42.1, 50.8] | 98 % | 2.10 s |
+| MATH-500, first questions | four worked examples | vote over 8 samples | 184 | 57.1 % [49.8, 64.0] | 57.6 % [50.4, 64.5] | 99 % | 14.14 s |
 | MATH-500, first questions | instruction only | one greedy answer | 500 | 28.4 % [24.6, 32.5] | 30.2 % [26.3, 34.4] | 45 % | 2.01 s |
 | MATH-500, first questions | instruction only | vote over 8 samples | 32 | 46.9 % [30.9, 63.6] | 46.9 % [30.9, 63.6] | 55 % | 13.61 s |
 
-- GSM8K test, four worked examples, the same 104 questions: greedy 74%, vote 82%. Voting repairs 11 answers and breaks 3 (exact sign test p = 0.057).
+- GSM8K test, four worked examples, the same 200 questions: greedy 76.5%, vote 81.5%. Voting repairs 16 answers and breaks 6 (exact sign test p = 0.053).
+- MATH-500, four worked examples, the same 184 questions: greedy 50.5%, vote 57.6%. Voting repairs 16 answers and breaks 3 (exact sign test p = 0.0044).
 - GSM8K test, instruction only, the same 64 questions: greedy 41%, vote 70%. Voting repairs 19 answers and breaks 0 (exact sign test p = 3.8e-06).
 - MATH-500, instruction only, the same 32 questions: greedy 38%, vote 47%. Voting repairs 7 answers and breaks 4 (exact sign test p = 0.55).
 
@@ -77,7 +79,7 @@ Compare a vote only with greedy on the same questions: the vote ran on fewer que
 
 The instruction-only prompt was measured first. The base model often repeated the question or did not stop, so many answers have no \boxed result. The prompt with four worked examples was added after that first look. Both are shown.
 
-**Known fault of this run:** the script could stop inside an answer with nested braces, for example after `\boxed{\frac{1}`. Together with the length limit this cut 6 of the 320 and 4 of the 500 greedy answers on MATH-500, and none on GSM8K. They are counted as wrong, so these two values can be up to 1.9 and 0.8 points too low. For the votes the full texts were not stored, so this cannot be counted there. The script is repaired; the run was not repeated.
+**Fault in the first run:** the script could stop inside an answer with nested braces, for example after `\boxed{\frac{1}`. It is repaired, and the runs with four worked examples were repeated completely; the greedy scores on the questions of the first run did not change (298 of 400 and 149 of 320). The instruction-only runs were not repeated: there the fault, together with the length limit, cut 4 of the 500 greedy answers on MATH-500, so that value can be up to 0.8 points too low.
 
 ### Measured: fine-tuning on the laptop (June 2026)
 LoRA rank 8 in 4 bit on 1,071 training examples: evaluation loss 0.76 to 0.20 in 1,871 s, with 1,616 MB of GPU memory. It solved **0 %** of the 15-step derivations, and DQN, SARSA and PPO did not clearly beat a random player. See `experiments/worklog.md`.
